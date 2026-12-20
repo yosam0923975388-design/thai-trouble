@@ -2292,6 +2292,54 @@ window.openEditHotelModal = function (hotelId) {
     };
   }
 };
+      window.openAddHotelModal = function () {
+  var list = (window.sharedData && window.sharedData.hotels) || [];
+  var html =
+    '<div class="modal-header"><h3>新增住宿</h3></div>' +
+    '<div class="modal-body">' +
+      '<label>名稱<input id="addHotelName" type="text" placeholder="例如：Introvert Haus"></label>' +
+      '<label>區域<input id="addHotelArea" type="text" placeholder="例如：尼曼區靜巷"></label>' +
+      '<label>狀態<input id="addHotelStatus" type="text" value="待確認"></label>' +
+      '<label>摘要<textarea id="addHotelSummary" rows="4" placeholder="房型、特色或備註"></textarea></label>' +
+    '</div>' +
+    '<div class="modal-footer">' +
+      '<button type="button" class="primary-btn" id="saveAddHotelBtn">新增</button>' +
+      '<button type="button" class="pill" onclick="window.closeModal && window.closeModal()">取消</button>' +
+    '</div>';
+
+  if (typeof openModal === 'function') openModal(html);
+
+  var saveBtn = document.getElementById('saveAddHotelBtn');
+  if (saveBtn) {
+    saveBtn.onclick = function () {
+      var name = (document.getElementById('addHotelName').value || '').trim();
+      if (!name) return;
+      var newHotel = {
+        id: 'h-' + Date.now(),
+        name: name,
+        area: (document.getElementById('addHotelArea').value || '').trim(),
+        status: (document.getElementById('addHotelStatus').value || '').trim() || '待確認',
+        summary: (document.getElementById('addHotelSummary').value || '').trim(),
+        updatedBy: (typeof currentUser === 'function' && currentUser()) || (typeof getRole === 'function' && getRole()) || 'LIAO'
+      };
+      if (!window.sharedData.hotels) window.sharedData.hotels = [];
+      window.sharedData.hotels.push(newHotel);
+      if (typeof persistAndSync === 'function') persistAndSync('已新增住宿');
+      if (typeof renderView === 'function') renderView(false);
+      if (typeof window.closeModal === 'function') window.closeModal();
+    };
+  }
+};
+
+window.confirmDeleteHotelModal = function (hotelId) {
+  var list = (window.sharedData && window.sharedData.hotels) || [];
+  var h = list.find(function (item) { return item.id === hotelId; });
+  if (!h) return;
+  if (!confirm('確定要刪除「' + (h.name || '這間住宿') + '」嗎？')) return;
+  window.sharedData.hotels = list.filter(function (item) { return item.id !== hotelId; });
+  if (typeof persistAndSync === 'function') persistAndSync('已刪除住宿');
+  if (typeof renderView === 'function') renderView(false);
+};
       /* ===== 各分頁渲染 ===== */
       function renderOverview() {
         var daysLeft = calcDaysLeft();
