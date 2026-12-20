@@ -2715,10 +2715,12 @@
 
       function renderHotels() {
         var cards = sharedData.hotels.map(function (h) {
-          var photoBlock = h.photo
+         var cachedHotelPhoto = (window.__photoCache && h.photoId && window.__photoCache[h.photoId]) || '';
+          var displayHotelPhoto = h.photo || cachedHotelPhoto;
+          var photoBlock = displayHotelPhoto
             ? (
                 '<div class="hotel-photo-wrap" onclick="window.openLightbox(\'' + h.id + '\')">' +
-                  '<img src="' + h.photo + '" alt="' + esc(h.name) + '" />' +
+                  '<img src="' + displayHotelPhoto + '" alt="' + esc(h.name) + '" />' +
                   '<div class="hotel-photo-actions">' +
                     '<button type="button" class="photo-mini-btn" onclick="event.stopPropagation();window.triggerPhotoUpload(\'' + h.id + '\')">更換</button>' +
                     '<button type="button" class="photo-mini-btn del" onclick="event.stopPropagation();window.confirmRemovePhotoModal(\'' + h.id + '\')">移除</button>' +
@@ -2804,6 +2806,9 @@
                 var photoKey = 'hotel-' + targetHotelId;
                 var nowTs = Date.now();
                 window.__photoCache = window.__photoCache || {};
+                if (typeof window.__savePhotoDoc === 'function') {
+                  window.__savePhotoDoc(photoKey, dataUrl, nowTs);
+                }
                 window.__photoCache[photoKey] = dataUrl;
 
                 for (var i = 0; i < sharedData.hotels.length; i++) {
@@ -3259,6 +3264,20 @@ window.closeLightbox = function () {
         setSyncPill('offline', '離線快取模式（可隨時編輯）', '');
       }
     })();
+    window.__applyRemotePhoto = (photoId, dataUrl) => {
+      window.__photoCache = window.__photoCache || {};
+      if (!dataUrl) {
+        delete window.__photoCache[photoId];
+      } else {
+        window.__photoCache[photoId] = dataUrl;
+      }
+      if (document.getElementById('mainApp')?.style.display === 'block') {
+        const activeTab = document.querySelector('.tab-btn.active')?.getAttribute('data-tab');
+        if (activeTab === 'hotels' && typeof window.switchTab === 'function') {
+          window.switchTab('hotels');
+        }
+      }
+    };
     window.__savePhotoDoc = async (photoId, dataUrl, updatedAtTs) => {
       if (!photoId || !dataUrl) return;
       try {
