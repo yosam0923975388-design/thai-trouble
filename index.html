@@ -3160,20 +3160,26 @@ window.closeLightbox = function () {
       if (isApplyingRemote) return;
       const payload = readLocalPayload();
       if (!payload) return;
+      let payloadBytes = 0;
       try {
+        const cleanData = JSON.parse(JSON.stringify(payload));
+        payloadBytes = new Blob([JSON.stringify(cleanData)]).size;
         setSyncPill('syncing', '雲端同步中...', '');
         const clientTs = Date.now();
         lastClientTs = clientTs;
         await setDoc(tripRef, {
-          data: JSON.parse(JSON.stringify(payload)),
+          data: cleanData,
           updatedBy: getRole(),
           clientTs,
           updatedAt: serverTimestamp()
         }, { merge: true });
         setSyncPill('online', '已連線即時共編', label || ('房間 ' + ROOM_ID));
       } catch (err) {
-        console.error('Firestore sync error:', err);
-        setSyncPill('offline', '雲端同步失敗（已存本機）', '');
+        console.error('Firestore sync error:', err?.code, err?.message, 'bytes:', payloadBytes, err);
+        const reason = err?.code === 'permission-denied'
+          ? '權限不足'
+          : (payloadBytes > 950000 ? '資料過大(>1MB)' : '已存本機');
+        setSyncPill('offline', '雲端同步失敗（' + reason + '）', '');
       }
     }
 
