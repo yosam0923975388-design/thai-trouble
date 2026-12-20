@@ -1508,6 +1508,56 @@
 
     .tp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .tp-time { font-weight: 800; }
+
+    /* 階段2：航班與旅宿投票 */
+    .fl-plan { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
+    .fl-title { font-weight: 900; color: var(--navy); font-size: 15px; margin-bottom: 8px; }
+    .fl-steps { display: flex; gap: 6px; margin-bottom: 10px; overflow-x: auto; }
+    .fl-step { flex: 1 0 auto; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--navy); font-size: 12px; font-weight: 800; cursor: pointer; }
+    .fl-step.on { background: linear-gradient(180deg, var(--clay-hi), #C96F4A); color: #fff; border-color: transparent; box-shadow: 0 2px 0 var(--clay-lo); }
+    .fl-dir { margin-bottom: 12px; }
+    .fl-dir-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; color: var(--navy); font-size: 13px; }
+    .fl-empty { font-size: 12px; color: var(--muted); padding: 8px 0; }
+    .fc { border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; background: #fff; }
+    .fc.chosen { border-color: #15803D; background: #F0FDF4; }
+    .fc-top, .fc-row, .hx-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .fc-top { justify-content: space-between; }
+    .fc-no { font-weight: 900; color: var(--navy); }
+    .fc-time { font-size: 18px; font-weight: 900; color: var(--navy); margin: 4px 0; }
+    .fc-tz { font-size: 10px; color: var(--muted); font-weight: 700; margin-left: 4px; }
+    .fc-meta { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    .fc-meta span { background: var(--bg); border-radius: 999px; padding: 2px 8px; }
+    .fc-row { margin-top: 6px; }
+    .fc-badge { font-size: 11px; font-weight: 800; background: #FEF3C7; color: #92400E; border-radius: 999px; padding: 2px 8px; }
+    .fc-badge.ok { background: #DCFCE7; color: #15803D; }
+    .fc-vote { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 5px 12px; font-weight: 800; color: var(--navy); cursor: pointer; }
+    .fc-vote.on { background: var(--orange-soft); border-color: var(--orange); color: var(--orange); }
+    .fc-voters { display: inline-flex; gap: 2px; }
+    .fc-by { margin-left: auto; font-size: 11px; color: var(--muted); }
+    .bk { margin-top: 8px; border: 1px dashed #15803D; border-radius: 14px; padding: 10px 12px; background: #F7FEF9; }
+    .bk-head { font-weight: 900; color: var(--navy); margin-bottom: 6px; }
+    .bk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; }
+    .bk-grid span { display: block; color: var(--muted); font-weight: 700; }
+    .bk-grid b { color: var(--navy); }
+    .bk-tz { font-size: 11px; color: var(--muted); margin: 6px 0; }
+    .bk-person { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+    .bk-name { font-size: 12px; font-weight: 800; color: var(--navy); min-width: 44px; }
+    .bk-chip { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 3px 8px; font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; }
+    .bk-chip.on { background: #15803D; color: #fff; border-color: #15803D; }
+    .hx { margin-top: 8px; border-top: 1px dashed var(--border); padding-top: 8px; }
+    .hx-price { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    .hx-price span { background: var(--bg); border-radius: 999px; padding: 3px 9px; }
+    .hx-price b { color: var(--navy); }
+    .hx-last { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--text); margin-top: 6px; }
+    .cm-list { max-height: 40vh; overflow-y: auto; margin-bottom: 10px; }
+    .cm-item { display: flex; gap: 8px; margin-bottom: 8px; font-size: 13px; }
+    .cm-t { font-size: 10px; color: var(--muted); }
+
+    .ov-stop { display: flex; align-items: center; gap: 10px; }
+    .ov-clock { margin-left: auto; font-size: 11px; font-weight: 800; color: #F3A280; }
+    .ov-leg { display: flex; align-items: center; gap: 10px; min-height: 22px; }
+    .ov-line { flex: 0 0 22px; align-self: stretch; background: linear-gradient(#fff 0 0) center/2px 100% no-repeat; opacity: 0.35; }
+    .ov-leg-txt { font-size: 11px; font-weight: 700; color: #DCE6F5; }
   </style>
 </head>
 <body>
@@ -2159,8 +2209,11 @@
             photo: (h && h.photo) ? String(h.photo) : '',
             summary: (h && h.summary) ? String(h.summary) : '尚未填寫詳細介紹。',
             createdBy: (h && h.createdBy) ? String(h.createdBy) : null,
+            ppn: (h && h.ppn) ? String(h.ppn) : '',
+            total: (h && h.total) ? String(h.total) : '',
+            votes: (h && h.votes && typeof h.votes === 'object') ? h.votes : {},
+            comments: (h && Array.isArray(h.comments)) ? h.comments : [],
             updatedBy: (h && h.updatedBy) ? String(h.updatedBy) : null,
-            updatedAt: (h && h.updatedAt) ? String(h.updatedAt) : null
           };
         });
       }
@@ -2382,7 +2435,7 @@
       };
 
       /* ----- 自動記錄「誰新增 / 編輯 / 刪除了什麼」 ----- */
-      var IGN = { updatedAt: 1, updatedBy: 1, createdBy: 1, createdAt: 1, nextDuration: 1, travelMode: 1, photoUpdatedAt: 1, photo: 1, sid: 1 };
+      var IGN = { updatedAt: 1, updatedBy: 1, createdBy: 1, createdAt: 1, nextDuration: 1, travelMode: 1, votes: 1, people: 1, hasPhoto: 1, photoId: 1, photoUpdatedAt: 1, photo: 1, sid: 1 };
       var KIND_LABEL = { spot: '行程', hotel: '住宿', check: '清單項目' };
 
       function sigOf(o, extra) {
@@ -2473,6 +2526,7 @@
                 c.item.updatedBy = me;
                 c.item.updatedAt = now;
                 ev.push({ kind: 'add', c: c });
+                if (window.__autoPhotoOnAdd && (c.kind === 'spot' || c.kind === 'hotel')) window.__autoPhotoOnAdd(c);
               } else if (p.sig !== c.sig) {
                 c.item.updatedBy = me;
                 c.item.updatedAt = now;
@@ -2820,25 +2874,404 @@
       };
 
       function dayOverviewHtml(spots) {
-        var dm = dayModeTotals(spots);
-        var bar = '';
-        if (dm) {
-          var cur = {};
-          spots.forEach(function (s, i) { if (i < spots.length - 1) { var p = legPlan(s, spots[i + 1]); if (p) cur[p.sel] = (cur[p.sel] || 0) + 1; } });
-          bar = '<div class="ov-modes">' + dm.order.map(function (m) {
-            if (m === 'flight' && dm.fail[m]) return '';
-            if (m === 'songthaew' && dm.fail[m]) return '';
-            var ok = !dm.fail[m];
-            var allOn = ok && cur[m] >= 1 && cur[m] + (cur.flight && m !== 'flight' ? cur.flight : 0) === spots.length - 1;
-            return '<button type="button" class="ov-mode' + (allOn ? ' on' : '') + (ok ? '' : ' off') + '"' + (ok ? ' onclick="window.setDayTravelMode(\'' + m + '\')"' : ' disabled') + '>' +
-              '<span class="ov-ico">' + TP_MODES[m].ico + '</span><span class="ov-min">' + (ok ? fmtShort(dm.total[m]) : '—') + '</span></button>';
-          }).join('') + '</div>';
-        }
-        var list = '<ol class="ov-stops">' + spots.map(function (s, i) {
-          return '<li><span class="ov-num">' + (i + 1) + '</span><span class="ov-name">' + esc(s.name || '') + '</span></li>';
-        }).join('') + '</ol>';
-        return bar + list;
+        var items = spots.map(function (s, i) {
+          var li = '<li class="ov-stop"><span class="ov-num">' + (i + 1) + '</span><span class="ov-name">' + esc(s.name || '') + '</span>' + (s.time ? '<span class="ov-clock">' + esc(s.time) + '</span>' : '') + '</li>';
+          if (i < spots.length - 1) {
+            var p = legPlan(s, spots[i + 1]);
+            var ico, txt;
+            if (p) { ico = TP_MODES[p.sel].ico; txt = TP_MODES[p.sel].name + ' ' + fmtShort(p.cur.min); }
+            else { var li2 = legInfo(s); ico = li2.icon; txt = s.nextDuration ? String(s.nextDuration).replace(/・.*$/, '') : ''; }
+            if (txt) li += '<li class="ov-leg"><span class="ov-line"></span><span class="ov-leg-txt">' + ico + ' ' + esc(txt) + '</span></li>';
+          }
+          return li;
+        }).join('');
+        return '<ol class="ov-stops">' + items + '</ol>';
       }
+
+      /* 每天標題：依「目前這天的站點」自動組成，改站點標題就跟著變 */
+      function autoDayTitle(spots, day) {
+        var names = (spots || []).map(function (s) {
+          return String(s.name || '').replace(/[（(][^）)]*[）)]/g, '').replace(/國際/g, '').replace(/\s+/g, ' ').trim();
+        }).filter(Boolean);
+        if (!names.length) return (day && day.title) || '尚無行程';
+        return names.length > 1 ? names[0] + ' → ' + names[names.length - 1] : names[0];
+      }
+      /* ===== 階段 2：航班候選＋投票、旅宿投票＋價格＋留言 ===== */
+      var TRIP_PEOPLE = 5, TRIP_NIGHTS = 4;
+      var FL_STEPS = ['比價中', '投票中', '已訂票', '已報到'];
+      var FL_DIR = { out: { name: '去程', route: 'TPE → CNX', date: '3/2' }, 'in': { name: '回程', route: 'CNX → TPE', date: '3/6' } };
+
+      function fnum(v) { var n = parseFloat(String(v == null ? '' : v).replace(/[^\d.]/g, '')); return isNaN(n) ? 0 : n; }
+      function money(n) { return 'NT$' + Math.round(n).toLocaleString('en-US'); }
+      function ensureFl() {
+        var f = sharedData.flights;
+        if (!f || typeof f !== 'object') f = sharedData.flights = JSON.parse(JSON.stringify(DEFAULT_FLIGHTS));
+        if (!Array.isArray(f.cands)) f.cands = [];
+        if (!f.chosen || typeof f.chosen !== 'object') f.chosen = {};
+        return f;
+      }
+      function voteCount(o) { return o && o.votes ? Object.keys(o.votes).length : 0; }
+      function votersHtml(o) {
+        var names = o && o.votes ? Object.keys(o.votes) : [];
+        return names.map(function (n) { return avatarHtml(n, 18); }).join('');
+      }
+      function fe(id) { return document.getElementById(id); }
+      function fv(id) { var e = fe(id); return e ? (e.value || '').trim() : ''; }
+      function flSave(msg) { persistAndSync(msg); renderView(false); }
+
+      /* ----- 航班 ----- */
+      function candCard(c, dir, f) {
+        var chosen = f.chosen[dir] === c.id;
+        var max = 0;
+        f.cands.forEach(function (x) { if (x.dir === dir) max = Math.max(max, voteCount(x)); });
+        var top = max > 0 && voteCount(c) === max;
+        var mine = c.votes && c.votes[currentUser()];
+        return '<div class="fc' + (chosen ? ' chosen' : '') + '">' +
+          '<div class="fc-top"><div class="fc-no">' + esc(c.airline || '') + ' ' + esc(c.no || '') + '</div>' +
+            (chosen ? '<span class="fc-badge ok">✅ 已決定</span>' : (top ? '<span class="fc-badge">🏆 最高票</span>' : '')) + '</div>' +
+          '<div class="fc-time">' + esc(c.dep || '--:--') + ' → ' + esc(c.arr || '--:--') + '<span class="fc-tz">（當地時間）</span></div>' +
+          '<div class="fc-meta">' +
+            (c.stops ? '<span>' + esc(c.stops) + '</span>' : '') +
+            (c.price ? '<span>' + esc(money(fnum(c.price))) + ' / 人</span>' : '') +
+            (c.bag ? '<span>🧳 ' + esc(c.bag) + '</span>' : '') +
+          '</div>' +
+          '<div class="fc-row">' +
+            '<button type="button" class="fc-vote' + (mine ? ' on' : '') + '" onclick="event.stopPropagation();window.voteFlight(\'' + c.id + '\')">👍 ' + voteCount(c) + '</button>' +
+            '<span class="fc-voters">' + votersHtml(c) + '</span>' +
+            '<span class="fc-by">' + (c.by ? esc(c.by) + ' 提案' : '') + '</span>' +
+          '</div>' +
+          '<div class="fc-row">' +
+            (chosen ? '<button type="button" class="pill" onclick="window.undecideFlight(\'' + dir + '\')">取消決定</button>'
+                    : '<button type="button" class="pill" onclick="window.decideFlight(\'' + c.id + '\')">決定這班</button>') +
+            '<button type="button" class="pill" onclick="window.openFlightCandModal(\'' + dir + '\',\'' + c.id + '\')">編輯</button>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function bookingHtml(dir, f) {
+        var c = f.cands.filter(function (x) { return x.id === f.chosen[dir]; })[0];
+        if (!c) return '';
+        var b = c.booking || {};
+        var people = MEMBERS.map(function (m) {
+          var st = (c.people && c.people[m]) || '';
+          var labels = { ticket: '已購票', seat: '已劃位', checkin: '已報到' };
+          return '<div class="bk-person">' + avatarHtml(m, 20) + '<span class="bk-name">' + esc(m) + '</span>' +
+            ['ticket', 'seat', 'checkin'].map(function (k) {
+              var on = (c.people && c.people[m] && c.people[m][k]);
+              return '<button type="button" class="bk-chip' + (on ? ' on' : '') + '" onclick="window.togglePerson(\'' + c.id + '\',\'' + m + '\',\'' + k + '\')">' + labels[k] + '</button>';
+            }).join('') + '</div>';
+        }).join('');
+        return '<div class="bk">' +
+          '<div class="bk-head">🎫 ' + FL_DIR[dir].name + '登機資訊</div>' +
+          '<div class="bk-grid">' +
+            '<div><span>航班</span><b>' + esc(c.airline || '') + ' ' + esc(c.no || '') + '</b></div>' +
+            '<div><span>時間</span><b>' + esc(c.dep || '--') + ' → ' + esc(c.arr || '--') + '</b></div>' +
+            '<div><span>訂位代碼</span><b>' + esc(b.code || '—') + '</b></div>' +
+            '<div><span>航廈</span><b>' + esc(b.terminal || '—') + '</b></div>' +
+            '<div><span>座位</span><b>' + esc(b.seat || '—') + '</b></div>' +
+          '</div>' +
+          '<div class="bk-tz">泰國比台灣慢 1 小時，上面時間皆為當地時間。</div>' +
+          '<div class="bk-people">' + people + '</div>' +
+          '<button type="button" class="pill" onclick="window.openBookingModal(\'' + c.id + '\')">填寫訂位代碼 / 座位 / 航廈</button>' +
+        '</div>';
+      }
+
+      function flightPlanHtml(fl) {
+        var f = ensureFl();
+        var st = f.status || '';
+        var stepper = '<div class="fl-steps">' + FL_STEPS.map(function (s) {
+          return '<button type="button" class="fl-step' + (st === s ? ' on' : '') + '" onclick="window.setFlightStatus(\'' + s + '\')">' + s + '</button>';
+        }).join('') + '</div>';
+        var blocks = ['out', 'in'].map(function (dir) {
+          var list = f.cands.filter(function (c) { return c.dir === dir; });
+          return '<div class="fl-dir"><div class="fl-dir-head"><b>' + FL_DIR[dir].name + ' ' + FL_DIR[dir].route + '・' + FL_DIR[dir].date + '</b>' +
+              '<button type="button" class="pill" onclick="window.openFlightCandModal(\'' + dir + '\')">+ 候選班機</button></div>' +
+            (list.length ? list.map(function (c) { return candCard(c, dir, f); }).join('') : '<div class="fl-empty">還沒有候選班機，按右上「+ 候選班機」新增。</div>') +
+            bookingHtml(dir, f) +
+          '</div>';
+        }).join('');
+        return '<div class="fl-plan"><div class="fl-title">航班比價與投票</div>' + stepper + blocks + '</div>';
+      }
+
+      window.setFlightStatus = function (s) {
+        var f = ensureFl(); f.status = s; f.updatedBy = currentUser(); flSave('狀態：' + s);
+      };
+      window.voteFlight = function (id) {
+        var f = ensureFl(); var c = f.cands.filter(function (x) { return x.id === id; })[0]; if (!c) return;
+        if (!c.votes) c.votes = {};
+        var me = currentUser();
+        if (c.votes[me]) delete c.votes[me]; else c.votes[me] = 1;
+        if (f.status === '比價中') f.status = '投票中';
+        f.updatedBy = me; flSave('已投票');
+      };
+      function syncNote(f, dir) {
+        var c = f.cands.filter(function (x) { return x.id === f.chosen[dir]; })[0];
+        var key = dir === 'out' ? 'outboundNote' : 'inboundNote';
+        f[key] = c ? ((c.airline || '') + ' ' + (c.no || '') + ' ' + (c.dep || '') + '–' + (c.arr || '')).trim() : '尚未填寫航班號 / 時間';
+      }
+      window.decideFlight = function (id) {
+        var f = ensureFl(); var c = f.cands.filter(function (x) { return x.id === id; })[0]; if (!c) return;
+        f.chosen[c.dir] = id; syncNote(f, c.dir);
+        if (f.chosen.out && f.chosen['in'] && (f.status === '比價中' || f.status === '投票中' || !f.status || f.status === '待補班機')) f.status = '已訂票';
+        else if (f.status === '待補班機' || f.status === '比價中') f.status = '投票中';
+        f.updatedBy = currentUser(); flSave('已決定' + FL_DIR[c.dir].name + '班機');
+      };
+      window.undecideFlight = function (dir) {
+        var f = ensureFl(); delete f.chosen[dir]; syncNote(f, dir); f.updatedBy = currentUser(); flSave('已取消決定');
+      };
+      window.togglePerson = function (id, who, k) {
+        var f = ensureFl(); var c = f.cands.filter(function (x) { return x.id === id; })[0]; if (!c) return;
+        if (!c.people) c.people = {};
+        if (!c.people[who]) c.people[who] = {};
+        c.people[who][k] = !c.people[who][k];
+        f.updatedBy = currentUser(); flSave(who + (c.people[who][k] ? ' 已完成 ' : ' 取消 ') + k);
+      };
+      window.openFlightCandModal = function (dir, id) {
+        var f = ensureFl();
+        var c = id ? f.cands.filter(function (x) { return x.id === id; })[0] : null;
+        c = c || {};
+        var v = function (k) { return esc(c[k] || ''); };
+        openModal(
+          '<h3 class="modal-title">' + (id ? '編輯' : '新增') + FL_DIR[dir].name + '候選班機</h3>' +
+          '<div class="field"><label>航空公司</label><input id="fcAir" type="text" value="' + v('airline') + '" placeholder="例如：長榮 / 星宇 / 泰獅航" /></div>' +
+          '<div class="field"><label>航班號</label><input id="fcNo" type="text" value="' + v('no') + '" placeholder="例如：BR257" /></div>' +
+          '<div class="field"><label>起飛時間（當地）</label><input id="fcDep" type="text" value="' + v('dep') + '" placeholder="例如：08:15" /></div>' +
+          '<div class="field"><label>抵達時間（當地，泰國比台灣慢 1 小時）</label><input id="fcArr" type="text" value="' + v('arr') + '" placeholder="例如：11:25" /></div>' +
+          '<div class="field"><label>價格（台幣 / 每人）</label><input id="fcPrice" type="text" value="' + v('price') + '" placeholder="例如：9800" /></div>' +
+          '<div class="field"><label>直飛或轉機</label><input id="fcStops" type="text" value="' + v('stops') + '" placeholder="直飛 / 曼谷轉機" /></div>' +
+          '<div class="field"><label>行李</label><input id="fcBag" type="text" value="' + v('bag') + '" placeholder="例如：托運 20kg + 手提 7kg" /></div>' +
+          '<div class="modal-actions">' +
+            (id ? '<button type="button" class="pill danger" id="fcDel">刪除</button>' : '') +
+            '<button type="button" class="pill" onclick="window.closeModal()">取消</button>' +
+            '<button type="button" class="primary-btn" id="fcSave">儲存並同步</button>' +
+          '</div>'
+        );
+        fe('fcSave').onclick = function () {
+          if (!fv('fcNo') && !fv('fcAir')) { toast('請至少填航空公司或航班號'); return; }
+          var o = c.id ? c : { id: uid('fc'), dir: dir, by: currentUser(), votes: {} };
+          o.airline = fv('fcAir'); o.no = fv('fcNo'); o.dep = fv('fcDep'); o.arr = fv('fcArr');
+          o.price = fv('fcPrice'); o.stops = fv('fcStops'); o.bag = fv('fcBag');
+          if (!c.id) f.cands.push(o);
+          if (f.status === '待補班機') f.status = '比價中';
+          if (f.chosen[o.dir] === o.id) syncNote(f, o.dir);
+          f.updatedBy = currentUser(); closeModal(); flSave(id ? '已更新候選班機' : '已新增候選班機');
+        };
+        if (id) fe('fcDel').onclick = function () {
+          f.cands = f.cands.filter(function (x) { return x.id !== id; });
+          if (f.chosen[dir] === id) { delete f.chosen[dir]; syncNote(f, dir); }
+          f.updatedBy = currentUser(); closeModal(); flSave('已刪除候選班機');
+        };
+      };
+      window.openBookingModal = function (id) {
+        var f = ensureFl(); var c = f.cands.filter(function (x) { return x.id === id; })[0]; if (!c) return;
+        var b = c.booking || {};
+        openModal(
+          '<h3 class="modal-title">訂位資訊</h3>' +
+          '<div class="field"><label>訂位代碼</label><input id="bkCode" type="text" value="' + esc(b.code || '') + '" /></div>' +
+          '<div class="field"><label>航廈</label><input id="bkTerm" type="text" value="' + esc(b.terminal || '') + '" /></div>' +
+          '<div class="field"><label>座位</label><input id="bkSeat" type="text" value="' + esc(b.seat || '') + '" placeholder="例如：23A–23E" /></div>' +
+          '<div class="modal-actions"><button type="button" class="pill" onclick="window.closeModal()">取消</button>' +
+          '<button type="button" class="primary-btn" id="bkSave">儲存並同步</button></div>'
+        );
+        fe('bkSave').onclick = function () {
+          c.booking = { code: fv('bkCode'), terminal: fv('bkTerm'), seat: fv('bkSeat') };
+          f.updatedBy = currentUser(); closeModal(); flSave('已更新訂位資訊');
+        };
+      };
+
+      /* ----- 旅宿：價格、投票、留言 ----- */
+      function hotelPrices(h) {
+        var ppn = fnum(h.ppn), tot = fnum(h.total);
+        if (ppn && !tot) tot = ppn * TRIP_PEOPLE * TRIP_NIGHTS;
+        if (tot && !ppn) ppn = tot / (TRIP_PEOPLE * TRIP_NIGHTS);
+        return { ppn: ppn, total: tot, per: tot / TRIP_PEOPLE };
+      }
+      function hotelExtraHtml(h) {
+        var p = hotelPrices(h);
+        var max = 0;
+        (sharedData.hotels || []).forEach(function (x) { max = Math.max(max, voteCount(x)); });
+        var top = max > 0 && voteCount(h) === max;
+        var mine = h.votes && h.votes[currentUser()];
+        var cm = Array.isArray(h.comments) ? h.comments : [];
+        return '<div class="hx">' +
+          '<div class="hx-price">' +
+            (p.total ? '<span>每人每晚 <b>' + money(p.ppn) + '</b></span><span>共 ' + TRIP_NIGHTS + ' 晚 <b>' + money(p.total) + '</b></span><span>每人約 <b>' + money(p.per) + '</b></span>'
+                     : '<span class="hx-none">尚未填價格</span>') +
+          '</div>' +
+          '<div class="hx-row">' +
+            '<button type="button" class="fc-vote' + (mine ? ' on' : '') + '" onclick="window.voteHotel(\'' + h.id + '\')">👍 ' + voteCount(h) + '</button>' +
+            (top ? '<span class="fc-badge">🏆 最高票</span>' : '') +
+            '<span class="fc-voters">' + votersHtml(h) + '</span>' +
+            '<button type="button" class="pill" onclick="window.openHotelPriceModal(\'' + h.id + '\')">價格</button>' +
+            ((h.photoId || h.photo) ? '' : '<button type="button" class="pill" onclick="window.autoPhotoHotel(\'' + h.id + '\')">🔎 自動找照片</button>') +
+            '<button type="button" class="pill" onclick="window.openHotelCommentModal(\'' + h.id + '\')">💬 ' + cm.length + '</button>' +
+          '</div>' +
+          (cm.length ? '<div class="hx-last">' + avatarHtml(cm[cm.length - 1].by, 18) + '<span><b>' + esc(cm[cm.length - 1].by) + '</b> ' + esc(cm[cm.length - 1].text) + '</span></div>' : '') +
+        '</div>';
+      }
+      function hotelById(id) { return (sharedData.hotels || []).filter(function (x) { return x.id === id; })[0]; }
+      window.voteHotel = function (id) {
+        var h = hotelById(id); if (!h) return;
+        if (!h.votes) h.votes = {};
+        var me = currentUser();
+        if (h.votes[me]) delete h.votes[me]; else h.votes[me] = 1;
+        h.updatedBy = me; flSave('已投票');
+      };
+      window.openHotelPriceModal = function (id) {
+        var h = hotelById(id); if (!h) return;
+        openModal(
+          '<h3 class="modal-title">' + esc(h.name) + '・價格</h3>' +
+          '<p style="font-size:12px;color:var(--muted);margin:0 0 8px;">' + TRIP_PEOPLE + ' 人、' + TRIP_NIGHTS + ' 晚。填一個就會自動算另一個。</p>' +
+          '<div class="field"><label>每人每晚（台幣）</label><input id="hpPpn" type="text" inputmode="numeric" value="' + esc(h.ppn || '') + '" /></div>' +
+          '<div class="field"><label>全部總價（台幣）</label><input id="hpTot" type="text" inputmode="numeric" value="' + esc(h.total || '') + '" /></div>' +
+          '<div class="modal-actions"><button type="button" class="pill" onclick="window.closeModal()">取消</button>' +
+          '<button type="button" class="primary-btn" id="hpSave">儲存並同步</button></div>'
+        );
+        fe('hpSave').onclick = function () {
+          var a = fv('hpPpn'), t = fv('hpTot');
+          if (a && t && (a !== String(h.ppn || ''))) { t = ''; }
+          h.ppn = a; h.total = t;
+          h.updatedBy = currentUser(); closeModal(); flSave('已更新旅宿價格');
+        };
+      };
+      window.openHotelCommentModal = function (id) {
+        var h = hotelById(id); if (!h) return;
+        var cm = Array.isArray(h.comments) ? h.comments : [];
+        openModal(
+          '<h3 class="modal-title">' + esc(h.name) + '・留言</h3>' +
+          '<div class="cm-list">' + (cm.length ? cm.map(function (c) {
+            return '<div class="cm-item">' + avatarHtml(c.by, 22) + '<div><b>' + esc(c.by) + '</b> <span class="cm-t">' + esc(timeAgo(c.at)) + '</span><div>' + esc(c.text) + '</div></div></div>';
+          }).join('') : '<div class="fl-empty">還沒有留言。</div>') + '</div>' +
+          '<div class="field"><label>新留言</label><input id="hcText" type="text" placeholder="說說你的想法" /></div>' +
+          '<div class="modal-actions"><button type="button" class="pill" onclick="window.closeModal()">關閉</button>' +
+          '<button type="button" class="primary-btn" id="hcSave">送出</button></div>'
+        );
+        fe('hcSave').onclick = function () {
+          var t = fv('hcText'); if (!t) { toast('請輸入留言'); return; }
+          if (!Array.isArray(h.comments)) h.comments = [];
+          h.comments.push({ by: currentUser(), text: t, at: new Date().toISOString() });
+          h.updatedBy = currentUser(); closeModal(); flSave('已留言');
+        };
+      };
+
+
+      /* ===== 自動找代表性照片（新增行程／旅宿時自動抓；也可手動按「🔎 自動找」） ===== */
+      var __apBusy = {};
+      function apClean(s) { return String(s || '').replace(/[（(][^）)]*[）)]/g, ' ').replace(/\s+/g, ' ').trim(); }
+
+      function apToDataUrl(url) {
+        return new Promise(function (resolve) {
+          var img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = function () {
+            try {
+              var w = img.naturalWidth, h = img.naturalHeight;
+              if (w < 200) { resolve(null); return; }
+              var maxW = 640;
+              if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+              var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+              cv.getContext('2d').drawImage(img, 0, 0, w, h);
+              var d = cv.toDataURL('image/jpeg', 0.65);
+              if (d.length > 750000) d = cv.toDataURL('image/jpeg', 0.45);
+              resolve(d.length > 900000 ? null : d);
+            } catch (e) { resolve(null); }
+          };
+          img.onerror = function () { resolve(null); };
+          img.src = url;
+        });
+      }
+
+      function apWiki(lang, q) {
+        var u = 'https://' + lang + '.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=800&gsrsearch=' + encodeURIComponent(q);
+        return fetch(u).then(function (r) { return r.json(); }).then(function (j) {
+          var pages = j && j.query && j.query.pages; if (!pages) return null;
+          var k = Object.keys(pages)[0];
+          return pages[k] && pages[k].thumbnail ? pages[k].thumbnail.source : null;
+        }).catch(function () { return null; });
+      }
+
+      function apGoogle(q) {
+        if (!GMAPS_KEY) return Promise.resolve(null);
+        return fetch('https://places.googleapis.com/v1/places:searchText', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': GMAPS_KEY, 'X-Goog-FieldMask': 'places.photos' },
+          body: JSON.stringify({ textQuery: q, languageCode: 'zh-TW', maxResultCount: 1 })
+        }).then(function (r) { return r.json(); }).then(function (j) {
+          var ph = j && j.places && j.places[0] && j.places[0].photos && j.places[0].photos[0];
+          return ph ? 'https://places.googleapis.com/v1/' + ph.name + '/media?maxWidthPx=800&key=' + encodeURIComponent(GMAPS_KEY) : null;
+        }).catch(function () { return null; });
+      }
+
+      function apFind(names) {
+        var qs = []; names.forEach(function (n) { n = apClean(n); if (n && qs.indexOf(n) < 0) qs.push(n); });
+        var i = 0;
+        function nextQ() {
+          if (i >= qs.length) return Promise.resolve(null);
+          var q = qs[i++];
+          return apGoogle(q + ' Chiang Mai').then(function (gu) {
+            return gu ? apToDataUrl(gu) : null;
+          }).then(function (d) {
+            if (d) return d;
+            return apWiki('zh', q).then(function (u) { return u || apWiki('en', q); }).then(function (u) { return u ? apToDataUrl(u) : null; });
+          }).then(function (d) { return d || nextQ(); });
+        }
+        return nextQ();
+      }
+
+      function apStore(key, dataUrl, apply) {
+        var ts = Date.now();
+        window.__photoCache = window.__photoCache || {};
+        if (typeof window.__savePhotoDoc === 'function') window.__savePhotoDoc(key, dataUrl, ts);
+        window.__photoCache[key] = dataUrl;
+        apply(ts);
+        persistAndSync('已自動加入代表照片');
+        renderView(false);
+      }
+
+      window.autoPhotoHotel = function (id, quiet) {
+        var h = hotelById(id); if (!h || __apBusy[id]) return;
+        __apBusy[id] = 1; if (!quiet) toast('正在找照片…');
+        apFind([h.name, h.name + ' Chiang Mai', h.mapQuery]).then(function (d) {
+          delete __apBusy[id];
+          var h2 = hotelById(id); if (!h2) return;
+          if (!d) { if (!quiet) toast('找不到合適的照片，請手動上傳'); return; }
+          if (h2.photoId || h2.photo) return;
+          apStore('hotel-' + id, d, function (ts) { delete h2.photo; h2.hasPhoto = true; h2.photoId = 'hotel-' + id; h2.photoUpdatedAt = ts; h2.updatedBy = currentUser(); });
+        });
+      };
+
+      window.autoPhotoSpot = function (dIdx, sIdx, quiet) {
+        var day = sharedData.itinerary[dIdx], s = day && day.spots[sIdx]; if (!s) return;
+        var sid = s.sid || (dIdx + '-' + sIdx); if (__apBusy[sid]) return;
+        __apBusy[sid] = 1; if (!quiet) toast('正在找照片…');
+        apFind([s.name, s.query]).then(function (d) {
+          delete __apBusy[sid];
+          var day2 = sharedData.itinerary[dIdx], s2 = day2 && day2.spots[sIdx];
+          if (!s2 || (s.sid && s2.sid !== s.sid)) return;
+          if (!d) { if (!quiet) toast('找不到合適的照片，請手動上傳'); return; }
+          if (s2.photoId || s2.photo || s2.coverPhoto) return;
+          var key = 'spot-' + dIdx + '-' + sIdx;
+          apStore(key, d, function (ts) { delete s2.photo; delete s2.coverPhoto; s2.hasPhoto = true; s2.photoId = key; s2.photoUpdatedAt = ts; s2.updatedBy = currentUser(); });
+        });
+      };
+
+      /* 新增時自動觸發（只由新增的人那支手機執行） */
+      window.__autoPhotoOnAdd = function (c) {
+        try {
+          var it = c.item;
+          if (it.photo || it.photoId || it.coverPhoto) return;
+          if (c.kind === 'hotel') {
+            setTimeout(function () { window.autoPhotoHotel(it.id, true); }, 300);
+          } else if (c.kind === 'spot') {
+            setTimeout(function () {
+              for (var d = 0; d < sharedData.itinerary.length; d++) {
+                var i = sharedData.itinerary[d].spots.indexOf(it);
+                if (i >= 0) { window.autoPhotoSpot(d, i, true); return; }
+              }
+            }, 300);
+          }
+        } catch (e) {}
+      };
       function toast(msg) {
         var el = document.getElementById('toast');
         if (!el) return;
@@ -3234,6 +3667,7 @@ window.openEditHotelModal = function (hotelId) {
               '<div class="bp-mid">✈ ── 回程 ── ▶<div class="bp-note">' + esc(fl.inboundNote) + '</div></div>' +
               '<div style="text-align:right"><div class="bp-code">TPE</div><div class="bp-city">返回台北</div></div>' +
             '</div>' +
+            flightPlanHtml(fl) +
             (fl.updatedBy ? '<div style="margin-top:8px;">' + whoChip(fl.updatedBy, fl.updatedAt, '更新班機') + '</div>' : '') +
           '</section>' +
 
@@ -3256,12 +3690,14 @@ window.openEditHotelModal = function (hotelId) {
       };
 
       window.saveFlights = function () {
-        sharedData.flights = {
+        sharedData.flights = Object.assign({}, sharedData.flights, {
+
           status: (document.getElementById('flStatus').value || '').trim() || '待補班機',
           outboundNote: (document.getElementById('flOut').value || '').trim() || '尚未填寫航班號 / 時間',
           inboundNote: (document.getElementById('flIn').value || '').trim() || '尚未填寫航班號 / 時間',
           updatedBy: currentUser()
-        };
+        });
+
         closeModal();
         persistAndSync('班機資訊已同步');
         renderView();
@@ -3312,7 +3748,7 @@ window.openEditHotelModal = function (hotelId) {
         var head =
           '<section class="card tl-head">' +
             '<div class="tl-day">Day ' + esc(String(day.day)) + '・' + esc(day.dateLabel || '') + '</div>' +
-            '<div class="tl-title">' + esc(day.title || ('第' + (localState.dayIndex + 1) + '天')) + '</div>' +
+            '<div class="tl-title">' + esc(autoDayTitle(spots, day)) + '</div>' +
             '<div class="tl-chips">' + chips + '</div>' +
             '<div class="ov-box">' + dayOverviewHtml(spots) + '</div>' +
             '<div class="tl-head-actions">' +
@@ -3335,7 +3771,8 @@ window.openEditHotelModal = function (hotelId) {
           var photoBtns = displaySpotPhoto
             ? '<button type="button" class="it-mini-pill" onclick="event.stopPropagation();window.triggerSpotPhotoUpload(' + idx + ')">換照片</button>' +
               '<button type="button" class="it-mini-pill danger" onclick="event.stopPropagation();window.confirmRemoveSpotPhotoModal(' + idx + ')">刪照片</button>'
-            : '<button type="button" class="it-mini-pill" onclick="event.stopPropagation();window.triggerSpotPhotoUpload(' + idx + ')">📷 加照片</button>';
+            : '<button type="button" class="it-mini-pill" onclick="event.stopPropagation();window.triggerSpotPhotoUpload(' + idx + ')">📷 加照片</button>' +
+              '<button type="button" class="it-mini-pill" onclick="event.stopPropagation();window.autoPhotoSpot(' + localState.dayIndex + ',' + idx + ')">🔎 自動找</button>';
 
           var stop =
             '<div class="tl-row' + (idx === localState.spotIndex ? ' active' : '') + (isFirst ? ' first' : '') + '" onclick="window.selectSpot(' + idx + ')">' +
@@ -3735,7 +4172,8 @@ window.openEditHotelModal = function (hotelId) {
                 '<span class="status-badge">' + esc(h.status || '待確認') + '</span>' +
               '</div>' +
               '<div class="hotel-area">區域：' + esc(h.area) + '</div>' +
-              '<p class="hotel-summary">' + esc(h.summary) + '</p>' +
+              '<p class="hotel-summary">' + esc(h.summary) + '</p>' + hotelExtraHtml(h) +
+
               '<div class="hotel-footer">' +
                 '<button type="button" class="pill" onclick="window.openEditHotelModal(\'' + h.id + '\')">編輯 / 詳情</button>' +
                 '<button type="button" class="pill danger" onclick="window.confirmDeleteHotelModal(\'' + h.id + '\')">刪除</button>' +
