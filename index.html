@@ -1931,18 +1931,6 @@
         }
       };
 
-      window.updateModalAutoDurationPreview = function () {
-        var durEl = document.getElementById('spNextDur');
-        if (!durEl || !modalSpotCoords) return;
-        var day = sharedData.itinerary[localState.dayIndex];
-        if (!day || !Array.isArray(day.spots)) return;
-        if (modalSpotIndex >= 0 && modalSpotIndex < day.spots.length - 1) {
-          var nextSpot = day.spots[modalSpotIndex + 1];
-          var nextCoords = getSpotCoords(nextSpot, modalSpotIndex + 1);
-          durEl.value = estimateTravelDuration(modalSpotCoords.lat, modalSpotCoords.lng, nextCoords[0], nextCoords[1]);
-        }
-      };
-
       function currentUser() {
         return window.selectedRole || 'LIAO';
       }
@@ -2245,101 +2233,159 @@
       }
       window.closeModal = closeModal;
 window.openEditHotelModal = function (hotelId) {
-  var list = (window.sharedData && window.sharedData.hotels) || [];
-  var h = list.find(function (item) { return item.id === hotelId; });
-  if (!h) return;
+        var list = (sharedData && sharedData.hotels) || [];
+        var h = list.find(function (item) { return item.id === hotelId; });
+        if (!h) {
+          console.warn('openEditHotelModal: 找不到 hotelId =', hotelId);
+          return;
+        }
 
-  var escAttr = function (v) {
-    return String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  };
-  var escText = function (v) {
-    return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  };
+        var escAttr = function (v) {
+          return String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        };
+        var escText = function (v) {
+          return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        };
 
-  var html =
-    '<div class="modal-header"><h3>編輯住宿／詳情</h3></div>' +
-    '<div class="modal-body">' +
-      '<label>名稱<input id="editHotelName" type="text" value="' + escAttr(h.name) + '"></label>' +
-      '<label>區域<input id="editHotelArea" type="text" value="' + escAttr(h.area) + '"></label>' +
-      '<label>狀態<input id="editHotelStatus" type="text" value="' + escAttr(h.status || '待確認') + '"></label>' +
-      '<label>摘要<textarea id="editHotelSummary" rows="4">' + escText(h.summary) + '</textarea></label>' +
-    '</div>' +
-    '<div class="modal-footer">' +
-      '<button type="button" class="primary-btn" id="saveEditHotelBtn">儲存</button>' +
-      '<button type="button" class="pill" onclick="window.closeModal && window.closeModal()">取消</button>' +
-    '</div>';
+        var html =
+          '<h3 class="modal-title">編輯住宿／詳情</h3>' +
+          '<div class="field"><label>名稱</label><input id="editHotelName" type="text" value="' + escAttr(h.name) + '" /></div>' +
+          '<div class="field"><label>區域</label><input id="editHotelArea" type="text" value="' + escAttr(h.area) + '" /></div>' +
+          '<div class="field"><label>狀態</label><input id="editHotelStatus" type="text" value="' + escAttr(h.status || '待確認') + '" /></div>' +
+          '<div class="field"><label>摘要</label><textarea id="editHotelSummary" rows="4">' + escText(h.summary) + '</textarea></div>' +
+          '<div class="modal-actions">' +
+            '<button type="button" class="pill" onclick="window.closeModal()">取消</button>' +
+            '<button type="button" class="primary-btn" id="saveEditHotelBtn">儲存並同步</button>' +
+          '</div>';
 
-  if (typeof openModal === 'function') {
-    openModal(html);
-  } else {
-    var box = document.getElementById('modalBox');
-    var bg = document.getElementById('modalBackdrop');
-    if (box) box.innerHTML = html;
-    if (bg) bg.classList.add('open');
-  }
+        openModal(html);
 
-  var saveBtn = document.getElementById('saveEditHotelBtn');
-  if (saveBtn) {
-    saveBtn.onclick = function () {
-      h.name = (document.getElementById('editHotelName').value || '').trim() || h.name;
-      h.area = (document.getElementById('editHotelArea').value || '').trim();
-      h.status = (document.getElementById('editHotelStatus').value || '').trim() || '待確認';
-      h.summary = (document.getElementById('editHotelSummary').value || '').trim();
-      h.updatedBy = (typeof currentUser === 'function' && currentUser()) || (typeof getRole === 'function' && getRole()) || h.updatedBy || 'LIAO';
-      if (typeof persistAndSync === 'function') persistAndSync('已更新住宿資訊');
-      if (typeof renderView === 'function') renderView(false);
-      if (typeof window.closeModal === 'function') window.closeModal();
-    };
-  }
-};
-      window.openAddHotelModal = function () {
-  var list = (window.sharedData && window.sharedData.hotels) || [];
-  var html =
-    '<div class="modal-header"><h3>新增住宿</h3></div>' +
-    '<div class="modal-body">' +
-      '<label>名稱<input id="addHotelName" type="text" placeholder="例如：Introvert Haus"></label>' +
-      '<label>區域<input id="addHotelArea" type="text" placeholder="例如：尼曼區靜巷"></label>' +
-      '<label>狀態<input id="addHotelStatus" type="text" value="待確認"></label>' +
-      '<label>摘要<textarea id="addHotelSummary" rows="4" placeholder="房型、特色或備註"></textarea></label>' +
-    '</div>' +
-    '<div class="modal-footer">' +
-      '<button type="button" class="primary-btn" id="saveAddHotelBtn">新增</button>' +
-      '<button type="button" class="pill" onclick="window.closeModal && window.closeModal()">取消</button>' +
-    '</div>';
-
-  if (typeof openModal === 'function') openModal(html);
-
-  var saveBtn = document.getElementById('saveAddHotelBtn');
-  if (saveBtn) {
-    saveBtn.onclick = function () {
-      var name = (document.getElementById('addHotelName').value || '').trim();
-      if (!name) return;
-      var newHotel = {
-        id: 'h-' + Date.now(),
-        name: name,
-        area: (document.getElementById('addHotelArea').value || '').trim(),
-        status: (document.getElementById('addHotelStatus').value || '').trim() || '待確認',
-        summary: (document.getElementById('addHotelSummary').value || '').trim(),
-        updatedBy: (typeof currentUser === 'function' && currentUser()) || (typeof getRole === 'function' && getRole()) || 'LIAO'
+        var saveBtn = document.getElementById('saveEditHotelBtn');
+        if (saveBtn) {
+          saveBtn.onclick = function () {
+            h.name = (document.getElementById('editHotelName').value || '').trim() || h.name;
+            h.area = (document.getElementById('editHotelArea').value || '').trim();
+            h.status = (document.getElementById('editHotelStatus').value || '').trim() || '待確認';
+            h.summary = (document.getElementById('editHotelSummary').value || '').trim();
+            h.updatedBy = currentUser();
+            persistAndSync('已更新住宿資訊並同步');
+            closeModal();
+            renderView(false);
+          };
+        }
       };
-      if (!window.sharedData.hotels) window.sharedData.hotels = [];
-      window.sharedData.hotels.push(newHotel);
-      if (typeof persistAndSync === 'function') persistAndSync('已新增住宿');
-      if (typeof renderView === 'function') renderView(false);
-      if (typeof window.closeModal === 'function') window.closeModal();
-    };
-  }
-};
 
-window.confirmDeleteHotelModal = function (hotelId) {
-  var list = (window.sharedData && window.sharedData.hotels) || [];
-  var h = list.find(function (item) { return item.id === hotelId; });
-  if (!h) return;
-  if (!confirm('確定要刪除「' + (h.name || '這間住宿') + '」嗎？')) return;
-  window.sharedData.hotels = list.filter(function (item) { return item.id !== hotelId; });
-  if (typeof persistAndSync === 'function') persistAndSync('已刪除住宿');
-  if (typeof renderView === 'function') renderView(false);
-};
+      window.openAddHotelModal = function () {
+        var html =
+          '<h3 class="modal-title">新增住宿</h3>' +
+          '<div class="field"><label>名稱</label><input id="addHotelName" type="text" placeholder="例如：Introvert Haus" /></div>' +
+          '<div class="field"><label>區域</label><input id="addHotelArea" type="text" placeholder="例如：尼曼區靜巷" /></div>' +
+          '<div class="field"><label>狀態</label><input id="addHotelStatus" type="text" value="待確認" /></div>' +
+          '<div class="field"><label>摘要</label><textarea id="addHotelSummary" rows="4" placeholder="房型、特色或備註"></textarea></div>' +
+          '<div class="modal-actions">' +
+            '<button type="button" class="pill" onclick="window.closeModal()">取消</button>' +
+            '<button type="button" class="primary-btn" id="saveAddHotelBtn">新增並同步</button>' +
+          '</div>';
+
+        openModal(html);
+
+        var saveBtn = document.getElementById('saveAddHotelBtn');
+        if (saveBtn) {
+          saveBtn.onclick = function () {
+            var name = (document.getElementById('addHotelName').value || '').trim();
+            if (!name) { toast('請輸入住宿名稱'); return; }
+            if (!Array.isArray(sharedData.hotels)) sharedData.hotels = [];
+            sharedData.hotels.push({
+              id: uid('h'),
+              name: name,
+              area: (document.getElementById('addHotelArea').value || '').trim() || '清邁市區',
+              mapQuery: name + ' Chiang Mai',
+              status: (document.getElementById('addHotelStatus').value || '').trim() || '待確認',
+              photo: '',
+              summary: (document.getElementById('addHotelSummary').value || '').trim() || '尚未填寫詳細介紹。',
+              createdBy: currentUser(),
+              updatedBy: currentUser()
+            });
+            persistAndSync('已新增住宿並同步');
+            closeModal();
+            renderView(false);
+          };
+        }
+      };
+
+      window.confirmDeleteHotelModal = function (hotelId) {
+        var list = (sharedData && sharedData.hotels) || [];
+        var h = list.find(function (item) { return item.id === hotelId; });
+        if (!h) {
+          console.warn('confirmDeleteHotelModal: 找不到 hotelId =', hotelId);
+          return;
+        }
+        openModal(
+          '<h3 class="modal-title">確定要刪除這間住宿嗎？</h3>' +
+          '<p style="font-size:13px;color:var(--muted);margin:0;">確定要刪除「<strong style="color:var(--navy);">' + esc(h.name) + '</strong>」嗎？刪除後會同步給所有旅伴。</p>' +
+          '<div class="modal-actions">' +
+            '<button type="button" class="pill" onclick="window.closeModal()">取消</button>' +
+            '<button type="button" class="pill danger" id="confirmDelHotelBtn">確定刪除</button>' +
+          '</div>'
+        );
+        var delBtn = document.getElementById('confirmDelHotelBtn');
+        if (delBtn) {
+          delBtn.onclick = function () {
+            var photoKey = h.photoId || ('hotel-' + hotelId);
+            sharedData.hotels = (sharedData.hotels || []).filter(function (item) { return item.id !== hotelId; });
+            if (window.__photoCache) {
+              delete window.__photoCache[photoKey];
+              delete window.__photoCache[hotelId];
+            }
+            if (typeof window.__deletePhotoDoc === 'function') {
+              window.__deletePhotoDoc(photoKey);
+            }
+            persistAndSync('已刪除住宿並同步');
+            closeModal();
+            renderView(false);
+          };
+        }
+      };
+      window.confirmRemovePhotoModal = function (hotelId) {
+        var list = (sharedData && sharedData.hotels) || [];
+        var h = list.find(function (item) { return item.id === hotelId; });
+        if (!h) return;
+        openModal(
+          '<h3 class="modal-title">移除這張住宿照片？</h3>' +
+          '<p style="font-size:13px;color:var(--muted);margin:0;">確定要移除「<strong style="color:var(--navy);">' + esc(h.name) + '</strong>」的照片嗎？移除後會同步給所有旅伴。</p>' +
+          '<div class="modal-actions">' +
+            '<button type="button" class="pill" onclick="window.closeModal()">取消</button>' +
+            '<button type="button" class="pill danger" id="confirmRemoveHotelPhotoBtn">確定移除</button>' +
+          '</div>'
+        );
+        var btn = document.getElementById('confirmRemoveHotelPhotoBtn');
+        if (btn) {
+          btn.onclick = function () {
+            var photoKey = h.photoId || ('hotel-' + hotelId);
+            delete h.photo;
+            delete h.photoId;
+            h.hasPhoto = false;
+            h.photoUpdatedAt = Date.now();
+            h.updatedBy = currentUser();
+            if (window.__photoCache) {
+              delete window.__photoCache[photoKey];
+              delete window.__photoCache['hotel-' + hotelId];
+              delete window.__photoCache[hotelId];
+            }
+            if (sharedData && sharedData.photos) {
+              delete sharedData.photos[photoKey];
+              delete sharedData.photos['hotel-' + hotelId];
+              delete sharedData.photos[hotelId];
+            }
+            if (typeof window.__deletePhotoDoc === 'function') {
+              window.__deletePhotoDoc(photoKey);
+            }
+            persistAndSync('已移除住宿照片並同步');
+            closeModal();
+            renderView(false);
+          };
+        }
+      };
       /* ===== 各分頁渲染 ===== */
       function renderOverview() {
         var daysLeft = calcDaysLeft();
@@ -2466,10 +2512,13 @@ window.confirmDeleteHotelModal = function (hotelId) {
               var timeBadge = s.time ? '<span class="meta-badge" style="padding:1px 7px;font-size:10px;margin-right:6px;">' + esc(s.time) + '</span>' : '';
               var actor = s.updatedBy || s.createdBy;
 
-              var photoBlock = s.photo
+              var spotCache = window.__photoCache || {};
+              var spotKey = 'spot-' + localState.dayIndex + '-' + idx;
+              var displaySpotPhoto = (s.photoId && spotCache[s.photoId]) || spotCache[spotKey] || s.photo || s.coverPhoto || '';
+              var photoBlock = displaySpotPhoto
                 ? (
-'<div class="it-photo-wrap" onclick="event.stopPropagation();window.openSpotLightbox(' + idx + ');">' +
-  '<img src="' + esc(s.photo || s.coverPhoto || '') + '" alt="' + esc(s.name || '') + '" loading="lazy" />' +
+                    '<div class="it-photo-wrap" onclick="event.stopPropagation();window.openSpotLightbox(' + idx + ');">' +
+                      '<img src="' + esc(displaySpotPhoto) + '" alt="' + esc(s.name || '') + '" loading="lazy" />' +
                       '<div class="hotel-photo-actions">' +
                         '<button type="button" class="photo-mini-btn" onclick="event.stopPropagation();window.triggerSpotPhotoUpload(' + idx + ')">更換</button>' +
                         '<button type="button" class="photo-mini-btn del" onclick="event.stopPropagation();window.confirmRemoveSpotPhotoModal(' + idx + ')">移除</button>' +
@@ -2535,7 +2584,9 @@ window.confirmDeleteHotelModal = function (hotelId) {
               '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;margin-left:auto;">' +
                 '<button type="button" class="primary-btn" style="padding:7px 11px;font-size:12px;white-space:nowrap;flex-shrink:0;" onclick="window.openAddSpotModal()">+ 新增行程</button>' +
               '</div>' +
-          '<section class="card">' + listHtml + '</section>'
+        '</div>' +
+'</section>' +
+'<section class="card">' + listHtml + '</section>'
         );
       }
 
@@ -2901,11 +2952,13 @@ window.confirmDeleteHotelModal = function (hotelId) {
                 canvas.getContext('2d').drawImage(img, 0, 0, w, h);
                 var dataUrl = canvas.toDataURL('image/jpeg', 0.65);
 
-                if (dataUrl.length > 350000) {
+                if (dataUrl.length > 750000) {
+                  dataUrl = canvas.toDataURL('image/jpeg', 0.45);
+                }
+                if (dataUrl.length > 900000) {
                   toast('照片檔案太大，請改選較小的圖片');
                   return;
                 }
-
                 var photoKey = 'hotel-' + targetHotelId;
                 var nowTs = Date.now();
                 window.__photoCache = window.__photoCache || {};
@@ -2914,7 +2967,7 @@ window.confirmDeleteHotelModal = function (hotelId) {
                 }
                 window.__photoCache[photoKey] = dataUrl;
 
-                for (var i = 0; i < sharedData.hotels.length; i++) {
+               for (var i = 0; i < sharedData.hotels.length; i++) {
                   if (sharedData.hotels[i].id === targetHotelId) {
                     delete sharedData.hotels[i].photo;
                     sharedData.hotels[i].hasPhoto = true;
@@ -2924,29 +2977,41 @@ window.confirmDeleteHotelModal = function (hotelId) {
                     break;
                   }
                 }
-                persistAndSync('照片已上傳並同步');
-                renderView(false);
-              } catch (err) {
-                console.error('hotel photo compress error:', err);
-                toast('照片處理失敗，請換一張再試');
-              }
-            };
-            img.src = e.target.result;
-          };
-          reader.readAsDataURL(file);
-        });
-      }
+             persistAndSync('照片已上傳並同步');
+             renderView(false);
+           } catch (err) {
+             console.error('hotel photo compress error:', err);
+             toast('照片處理失敗，請換一張再試');
+           }
+         };
+         img.src = e.target.result;
+       };
+       reader.readAsDataURL(file);
+     });
+   }
 
-      window.openLightbox = function (hotelId) {
-        var hotel = null;
-        for (var i = 0; i < sharedData.hotels.length; i++) {
-          if (sharedData.hotels[i].id === hotelId) { hotel = sharedData.hotels[i]; break; }
-        }
-        if (!hotel || !hotel.photo) return;
-        document.getElementById('lightboxImg').src = hotel.photo;
-        document.getElementById('lightboxCaption').textContent = hotel.name + '｜' + hotel.area;
-        document.getElementById('lightbox').classList.add('open');
-      };
+   window.openLightbox = function (hotelId) {
+     var hotel = null;
+     for (var i = 0; i < sharedData.hotels.length; i++) {
+       if (sharedData.hotels[i].id === hotelId) { hotel = sharedData.hotels[i]; break; }
+     }
+     if (!hotel) return;
+     var cache = window.__photoCache || {};
+     var src =
+       (hotel.photoId && cache[hotel.photoId]) ||
+       cache['hotel-' + hotel.id] ||
+       cache[hotel.id] ||
+       hotel.photo ||
+       '';
+     if (!src) return;
+     document.getElementById('lightboxImg').src = src;
+     document.getElementById('lightboxCaption').textContent = hotel.name + '｜' + hotel.area;
+     var lb = document.getElementById('lightbox');
+     if (lb) {
+       lb.style.display = '';
+       lb.classList.add('open');
+     }
+   };
       window.triggerSpotPhotoUpload = function (idxOrDayIdx, maybeSpotIdx, maybeEvent) {
         try {
           var ev = maybeEvent;
@@ -2969,7 +3034,7 @@ window.confirmDeleteHotelModal = function (hotelId) {
         }
       };
 
-      window.handleSpotPhotoChange = function (evt) {
+     window.handleSpotPhotoChange = function (evt) {
         try {
           var file = evt && evt.target && evt.target.files && evt.target.files[0];
           if (!file || !pendingSpotPhotoTarget) return;
@@ -2980,7 +3045,7 @@ window.confirmDeleteHotelModal = function (hotelId) {
             var img = new Image();
             img.onload = function () {
               try {
-                var maxW = 800;
+                var maxW = 640;
                 var w = img.width;
                 var h = img.height;
                 if (w > maxW) {
@@ -2991,12 +3056,31 @@ window.confirmDeleteHotelModal = function (hotelId) {
                 canvas.width = w;
                 canvas.height = h;
                 canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                var dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+                var dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+
+                if (dataUrl.length > 750000) {
+                  dataUrl = canvas.toDataURL('image/jpeg', 0.45);
+                }
+                if (dataUrl.length > 900000) {
+                  toast('站點照片太大，請改選較小的圖片');
+                  return;
+                }
+
+                var photoKey = 'spot-' + dIdx + '-' + sIdx;
+                var nowTs = Date.now();
+                window.__photoCache = window.__photoCache || {};
+                if (typeof window.__savePhotoDoc === 'function') {
+                  window.__savePhotoDoc(photoKey, dataUrl, nowTs);
+                }
+                window.__photoCache[photoKey] = dataUrl;
 
                 var day = sharedData.itinerary[dIdx];
                 if (day && day.spots && day.spots[sIdx]) {
-                  day.spots[sIdx].photo = dataUrl;
-                  day.spots[sIdx].coverPhoto = dataUrl;
+                  delete day.spots[sIdx].photo;
+                  delete day.spots[sIdx].coverPhoto;
+                  day.spots[sIdx].hasPhoto = true;
+                  day.spots[sIdx].photoId = photoKey;
+                  day.spots[sIdx].photoUpdatedAt = nowTs;
                   day.spots[sIdx].updatedBy = currentUser();
                   persistAndSync('站點封面照已上傳並同步');
                   renderView(false);
@@ -3013,12 +3097,14 @@ window.confirmDeleteHotelModal = function (hotelId) {
           console.error('handleSpotPhotoChange error:', err);
         }
       };
-
-      window.openSpotLightbox = function (idx) {
+    window.openSpotLightbox = function (idx) {
         try {
           var day = sharedData.itinerary[localState.dayIndex];
           var s = day && day.spots && day.spots[idx];
-          var src = s && (s.photo || s.coverPhoto);
+          if (!s) return;
+          var cache = window.__photoCache || {};
+          var key = 'spot-' + localState.dayIndex + '-' + idx;
+          var src = (s.photoId && cache[s.photoId]) || cache[key] || s.photo || s.coverPhoto || '';
           if (!src) return;
           document.getElementById('lightboxImg').src = src;
           document.getElementById('lightboxCaption').textContent = (idx + 1) + '. ' + s.name + (s.note ? ('｜' + s.note) : '');
@@ -3068,9 +3154,21 @@ window.closeLightbox = function () {
         try {
           var day = sharedData.itinerary[localState.dayIndex];
           if (day && day.spots && day.spots[idx]) {
-            day.spots[idx].photo = '';
-            day.spots[idx].coverPhoto = '';
-            day.spots[idx].updatedBy = currentUser();
+            var s = day.spots[idx];
+            var photoKey = s.photoId || ('spot-' + localState.dayIndex + '-' + idx);
+            delete s.photo;
+            delete s.coverPhoto;
+            delete s.photoId;
+            s.hasPhoto = false;
+            s.photoUpdatedAt = Date.now();
+            s.updatedBy = currentUser();
+            if (window.__photoCache) {
+              delete window.__photoCache[photoKey];
+              delete window.__photoCache['spot-' + localState.dayIndex + '-' + idx];
+            }
+            if (typeof window.__deletePhotoDoc === 'function') {
+              window.__deletePhotoDoc(photoKey);
+            }
             closeModal();
             persistAndSync('封面照已移除並同步');
             renderView(false);
@@ -3310,8 +3408,19 @@ window.closeLightbox = function () {
       }
     }
 
-    const origSetItem = localStorage.setItem.bind(localStorage);
+   const origSetItem = localStorage.setItem.bind(localStorage);
     let pushTimer = null;
+    window.__cloudPush = (payloadOrLabel) => {
+      if (payloadOrLabel && typeof payloadOrLabel === 'object') {
+        try {
+          origSetItem(STORAGE_KEY, JSON.stringify(payloadOrLabel));
+        } catch (e) {}
+      }
+      clearTimeout(pushTimer);
+      pushTimer = setTimeout(() => {
+        pushCurrentLocalToCloud(typeof payloadOrLabel === 'string' ? payloadOrLabel : (getRole() + ' 剛更新'));
+      }, 250);
+    };
     localStorage.setItem = function (key, value) {
       origSetItem(key, value);
       if (key === STORAGE_KEY && !isApplyingRemote) {
@@ -3374,10 +3483,10 @@ window.closeLightbox = function () {
       } else {
         window.__photoCache[photoId] = dataUrl;
       }
-      if (document.getElementById('mainApp')?.style.display === 'block') {
+     if (document.getElementById('mainApp')?.style.display === 'block') {
         const activeTab = document.querySelector('.tab-btn.active')?.getAttribute('data-tab');
-        if (activeTab === 'hotels' && typeof window.switchTab === 'function') {
-          window.switchTab('hotels');
+        if ((activeTab === 'hotels' || activeTab === 'itinerary') && typeof window.switchTab === 'function') {
+          window.switchTab(activeTab);
         }
       }
     };
