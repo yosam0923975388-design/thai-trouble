@@ -3099,5 +3099,130 @@
   }, true);
 })();
 </script>
+  <!-- Firebase Firestore 即時共編（房間 chiangmai-2027-03） -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC3d9B6JyH3nwdJmqysRaIBVf46V5YBW7s",
+      authDomain: "thai-trouble.firebaseapp.com",
+      projectId: "thai-trouble",
+      storageBucket: "thai-trouble.firebasestorage.app",
+      messagingSenderId: "110540091562",
+      appId: "1:110540091562:web:84efd3a7de4784ea34a0d3",
+      measurementId: "G-M183RNNJHE"
+    };
+
+    const ROOM_ID = 'chiangmai-2027-03';
+    const STORAGE_KEY = 'chiangmai_journal_v4';
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const tripRef = doc(db, 'trips', ROOM_ID);
+
+    let isApplyingRemote = false;
+    let lastClientTs = 0;
+
+    function setSyncPill(state, text, meta) {
+      const pill = document.getElementById('syncPill');
+      const syncText = document.getElementById('syncText');
+      const syncMeta = document.getElementById('syncMeta');
+      if (pill) pill.className = 'sync-pill ' + state;
+      if (syncText) syncText.textContent = text;
+      if (syncMeta && meta) syncMeta.textContent = meta;
+    }
+
+    function getRole() {
+      return window.selectedRole || localStorage.getItem('chiangmai_role') || 'LIAO';
+    }
+
+    function readLocalPayload() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function pushCurrentLocalToCloud(label) {
+      if (isApplyingRemote) return;
+      const payload = readLocalPayload();
+      if (!payload) return;
+      try {
+        setSyncPill('syncing', '雲端同步中...', '');
+        const clientTs = Date.now();
+        lastClientTs = clientTs;
+        await setDoc(tripRef, {
+          data: JSON.parse(JSON.stringify(payload)),
+          updatedBy: getRole(),
+          clientTs,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        setSyncPill('online', '已連線即時共編', label || ('房間 ' + ROOM_ID));
+      } catch (err) {
+        console.error('Firestore sync error:', err);
+        setSyncPill('offline', '雲端同步失敗（已存本機）', '');
+      }
+    }
+
+    const origSetItem = localStorage.setItem.bind(localStorage);
+    let pushTimer = null;
+    localStorage.setItem = function (key, value) {
+      origSetItem(key, value);
+      if (key === STORAGE_KEY && !isApplyingRemote) {
+        clearTimeout(pushTimer);
+        pushTimer = setTimeout(() => {
+          pushCurrentLocalToCloud(getRole() + ' 剛更新');
+        }, 300);
+      }
+    };
+
+    onSnapshot(tripRef, (snap) => {
+      if (!snap.exists()) {
+        if (readLocalPayload()) {
+          pushCurrentLocalToCloud('初始化雲端行程');
+        }
+        return;
+      }
+      const remote = snap.data();
+      if (!remote || !remote.data) return;
+      if (remote.clientTs && remote.clientTs === lastClientTs) return;
+
+      lastClientTs = remote.clientTs || Date.now();
+      isApplyingRemote = true;
+      try {
+        origSetItem(STORAGE_KEY, JSON.stringify(remote.data));
+        const who = remote.updatedBy ? (remote.updatedBy + ' 剛更新') : '雲端已更新';
+        setSyncPill('online', '已連線即時共編', who);
+        if (document.getElementById('mainApp')?.style.display === 'block') {
+          const activeTab = document.querySelector('.tab-btn.active')?.getAttribute('data-tab');
+          if (activeTab && typeof window.switchTab === 'function') {
+            window.switchTab(activeTab);
+          }
+        }
+      } finally {
+        setTimeout(() => { isApplyingRemote = false; }, 180);
+      }
+    }, (err) => {
+      console.error('Firestore snapshot error:', err);
+      setSyncPill('offline', '離線快取模式（可隨時編輯）', '');
+    });
+
+    (async () => {
+      try {
+        const snap = await getDoc(tripRef);
+        if (snap.exists() && snap.data()?.data) {
+          isApplyingRemote = true;
+          origSetItem(STORAGE_KEY, JSON.stringify(snap.data().data));
+          const who = snap.data().updatedBy ? (snap.data().updatedBy + ' 剛更新') : ('房間 ' + ROOM_ID);
+          setSyncPill('online', '已連線即時共編', who);
+          setTimeout(() => { isApplyingRemote = false; }, 180);
+        }
+      } catch (e) {
+        setSyncPill('offline', '離線快取模式（可隨時編輯）', '');
+      }
+    })();
+  </script>
 </body>
 </html>
