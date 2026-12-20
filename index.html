@@ -3259,6 +3259,59 @@ window.closeLightbox = function () {
         setSyncPill('offline', '離線快取模式（可隨時編輯）', '');
       }
     })();
+    window.__savePhotoDoc = async (photoId, dataUrl, updatedAtTs) => {
+      if (!photoId || !dataUrl) return;
+      try {
+        const photoRef = doc(db, 'trips', ROOM_ID, 'photos', photoId);
+        await setDoc(photoRef, {
+          photoId,
+          dataUrl,
+          updatedBy: getRole(),
+          updatedAtTs: updatedAtTs || Date.now(),
+          updatedAt: serverTimestamp()
+        });
+      } catch (err) {
+        console.error('Firestore photo save error:', err?.code, err?.message, err);
+      }
+    };
+
+    window.__deletePhotoDoc = async (photoId) => {
+      if (!photoId) return;
+      try {
+        const photoRef = doc(db, 'trips', ROOM_ID, 'photos', photoId);
+        await setDoc(photoRef, {
+          photoId,
+          dataUrl: '',
+          deleted: true,
+          updatedBy: getRole(),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      } catch (err) {
+        console.error('Firestore photo delete error:', err?.code, err?.message, err);
+      }
+    };
+
+    (async () => {
+      try {
+        const { collection, onSnapshot: onSubSnap } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+        const photosCol = collection(db, 'trips', ROOM_ID, 'photos');
+        onSubSnap(photosCol, (qSnap) => {
+          qSnap.docChanges().forEach((chg) => {
+            const d = chg.doc.data();
+            if (!d || !d.photoId) return;
+            if (chg.type === 'removed' || d.deleted || !d.dataUrl) {
+              if (typeof window.__applyRemotePhoto === 'function') {
+                window.__applyRemotePhoto(d.photoId, '');
+              }
+            } else if (typeof window.__applyRemotePhoto === 'function') {
+              window.__applyRemotePhoto(d.photoId, d.dataUrl);
+            }
+          });
+        });
+      } catch (e) {
+        console.warn('Photo subcollection listener skipped:', e);
+      }
+    })();
   </script>
 </body>
 </html>
