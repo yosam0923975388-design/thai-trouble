@@ -2777,32 +2777,51 @@
         photoInputEl.addEventListener('change', function (evt) {
           var file = evt.target.files && evt.target.files[0];
           if (!file || !pendingPhotoHotelId) return;
+          var targetHotelId = pendingPhotoHotelId;
           var reader = new FileReader();
           reader.onload = function (e) {
             var img = new Image();
             img.onload = function () {
-              var maxW = 800;
-              var w = img.width;
-              var h = img.height;
-              if (w > maxW) {
-                h = Math.round(h * (maxW / w));
-                w = maxW;
-              }
-              var canvas = document.createElement('canvas');
-              canvas.width = w;
-              canvas.height = h;
-              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-              var dataUrl = canvas.toDataURL('image/jpeg', 0.75);
-
-              for (var i = 0; i < sharedData.hotels.length; i++) {
-                if (sharedData.hotels[i].id === pendingPhotoHotelId) {
-                  sharedData.hotels[i].photo = dataUrl;
-                  sharedData.hotels[i].updatedBy = currentUser();
-                  break;
+              try {
+                var maxW = 640;
+                var w = img.width;
+                var h = img.height;
+                if (w > maxW) {
+                  h = Math.round(h * (maxW / w));
+                  w = maxW;
                 }
+                var canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                var dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+
+                if (dataUrl.length > 350000) {
+                  toast('照片檔案太大，請改選較小的圖片');
+                  return;
+                }
+
+                var photoKey = 'hotel-' + targetHotelId;
+                var nowTs = Date.now();
+                window.__photoCache = window.__photoCache || {};
+                window.__photoCache[photoKey] = dataUrl;
+
+                for (var i = 0; i < sharedData.hotels.length; i++) {
+                  if (sharedData.hotels[i].id === targetHotelId) {
+                    delete sharedData.hotels[i].photo;
+                    sharedData.hotels[i].hasPhoto = true;
+                    sharedData.hotels[i].photoId = photoKey;
+                    sharedData.hotels[i].photoUpdatedAt = nowTs;
+                    sharedData.hotels[i].updatedBy = currentUser();
+                    break;
+                  }
+                }
+                persistAndSync('照片已上傳並同步');
+                renderView(false);
+              } catch (err) {
+                console.error('hotel photo compress error:', err);
+                toast('照片處理失敗，請換一張再試');
               }
-              persistAndSync('照片已上傳並同步');
-              renderView();
             };
             img.src = e.target.result;
           };
