@@ -2373,8 +2373,8 @@
 
               var photoBlock = s.photo
                 ? (
-                    '<div class="it-photo-wrap" onclick="event.stopPropagation();window.openSpotLightbox(' + idx + ')">' +
-                      '<img src="' + s.photo + '" alt="' + esc(s.name) + '" />' +
+'<div class="it-photo-wrap" onclick="event.stopPropagation();window.openSpotLightbox(' + idx + ');">' +
+  '<img src="' + esc(s.photo || s.coverPhoto || '') + '" alt="' + esc(s.name || '') + '" loading="lazy" />' +
                       '<div class="hotel-photo-actions">' +
                         '<button type="button" class="photo-mini-btn" onclick="event.stopPropagation();window.triggerSpotPhotoUpload(' + idx + ')">更換</button>' +
                         '<button type="button" class="photo-mini-btn del" onclick="event.stopPropagation();window.confirmRemoveSpotPhotoModal(' + idx + ')">移除</button>' +
@@ -2436,18 +2436,10 @@
           '<div class="day-tabs">' + dayTabsHtml + '</div>' +
           '<section class="card">' +
             '<div class="section-header" style="align-items:center;gap:8px;flex-wrap:wrap;">' +
-              '<h2 class="section-title" style="min-width:0;flex:1 1 180px;">' + esc(day.title) + '</h2>' +
+'<h2 class="section-title" style="min-width:0;flex:1 1 180px;">' + '第' + (localState.dayIndex + 1) + '天' + '</h2>' +
               '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;margin-left:auto;">' +
-                '<span class="meta-badge" style="white-space:nowrap;flex-shrink:0;">第 ' + (day.spots.length ? (localState.spotIndex + 1) : 0) + ' 站</span>' +
                 '<button type="button" class="primary-btn" style="padding:7px 11px;font-size:12px;white-space:nowrap;flex-shrink:0;" onclick="window.openAddSpotModal()">+ 新增行程</button>' +
               '</div>' +
-            '</div>' +
-            '<div class="map-frame-wrap">' +
-              '<div id="leafletMap"></div>' +
-            '</div>' +
-            '<div class="route-capsule-bar">' + capsulesHtml + '</div>' +
-            '<a class="full-route-btn" href="' + fullRouteUrl + '" target="_blank" rel="noopener noreferrer">🗺️ 在 Google 地圖開啟整日多點導航</a>' +
-          '</section>' +
           '<section class="card">' + listHtml + '</section>'
         );
       }
@@ -2903,12 +2895,30 @@
           if (!src) return;
           document.getElementById('lightboxImg').src = src;
           document.getElementById('lightboxCaption').textContent = (idx + 1) + '. ' + s.name + (s.note ? ('｜' + s.note) : '');
-          document.getElementById('lightbox').classList.add('open');
+          var lb = document.getElementById('lightbox');
+          if (lb) {
+            lb.style.display = '';
+            lb.classList.add('open');
+          }
         } catch (err) {
           console.error('openSpotLightbox error:', err);
         }
       };
-
+window.closeLightbox = function () {
+        try {
+          var lb = document.getElementById('lightbox');
+          var img = document.getElementById('lightboxImg');
+          var cap = document.getElementById('lightboxCaption');
+          if (lb) {
+            lb.classList.remove('open');
+            lb.style.display = 'none';
+          }
+          if (img) img.src = '';
+          if (cap) cap.textContent = '';
+        } catch (err) {
+          console.error('closeLightbox error:', err);
+        }
+      };
       window.confirmRemoveSpotPhotoModal = function (idx) {
         try {
           var day = sharedData.itinerary[localState.dayIndex];
