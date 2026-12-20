@@ -2995,6 +2995,7 @@
   var ctx = null;
   var bgmTimer = null;
   var step = 0;
+  var userMuted = false;
   window.__bgmPlaying = false;
 
   // 輕快五聲音階循環旋律（清邁 Chill 像素風）
@@ -3005,6 +3006,23 @@
     if (!ctx) ctx = new AudioCtx();
     if (ctx.state === 'suspended') ctx.resume();
     return ctx;
+  }
+
+  function playNote(freq) {
+    try {
+      var c = ensureCtx();
+      if (!c) return;
+      var osc = c.createOscillator();
+      var gain = c.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, c.currentTime);
+      gain.gain.setValueAtTime(0.12, c.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.36);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start();
+      osc.stop(c.currentTime + 0.37);
+    } catch (e) {}
   }
 
   // 按鍵音效
@@ -3026,36 +3044,52 @@
     } catch (e) {}
   };
 
-  // 背景音樂開關
-  window.toggleBGM = function () {
+  function startBGM() {
+    if (window.__bgmPlaying) return;
     var c = ensureCtx();
     if (!c) return;
+    window.__bgmPlaying = true;
+    userMuted = false;
+    playNote(melody[step % melody.length]);
+    step++;
+    bgmTimer = setInterval(function () {
+      if (!window.__bgmPlaying) return;
+      playNote(melody[step % melody.length]);
+      step++;
+    }, 420);
+  }
+
+  function stopBGM(byUser) {
+    clearInterval(bgmTimer);
+    bgmTimer = null;
+    window.__bgmPlaying = false;
+    if (byUser) userMuted = true;
+  }
+
+  // 背景音樂開關（silent = true 時不重開彈窗）
+  window.toggleBGM = function (silent) {
     if (window.__bgmPlaying) {
-      clearInterval(bgmTimer);
-      bgmTimer = null;
-      window.__bgmPlaying = false;
+      stopBGM(true);
     } else {
-      window.__bgmPlaying = true;
-      bgmTimer = setInterval(function () {
-        if (!window.__bgmPlaying) return;
-        var freq = melody[step % melody.length];
-        step++;
-        var osc = c.createOscillator();
-        var gain = c.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, c.currentTime);
-        gain.gain.setValueAtTime(0.03, c.currentTime);
-        gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.35);
-        osc.connect(gain);
-        gain.connect(c.destination);
-        osc.start();
-        osc.stop(c.currentTime + 0.36);
-      }, 420);
+      startBGM();
     }
-    if (typeof window.openToolsModal === 'function') {
+    if (!silent && typeof window.openToolsModal === 'function') {
       window.openToolsModal();
     }
   };
+
+  // 首次互動自動起播（不跳窗；若使用者手動關過就不再自動開）
+  function autoStartOnce() {
+    if (userMuted || window.__bgmPlaying) return;
+    var c = ensureCtx();
+    if (!c) return;
+    startBGM();
+    document.removeEventListener('pointerdown', autoStartOnce, true);
+    document.removeEventListener('keydown', autoStartOnce, true);
+  }
+
+  document.addEventListener('pointerdown', autoStartOnce, true);
+  document.addEventListener('keydown', autoStartOnce, true);
 
   // 全站按鈕點擊自動觸發音效
   document.addEventListener('click', function (e) {
