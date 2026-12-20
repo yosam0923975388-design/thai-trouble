@@ -2944,16 +2944,20 @@
 
       /* ===== BGM / 自檢 / 一鍵安全重置 Modal ===== */
       window.openToolsModal = function () {
-        openModal(
-          '<h3 class="modal-title">BGM / 自檢與資料管理</h3>' +
-          '<p style="font-size:13px;color:var(--muted);margin:0 0 12px;">離線快取金鑰：<strong>' + STORAGE_KEY + '</strong><br/>目前角色：<strong>' + esc(currentUser()) + '</strong><br/>雲端共編房間：<strong>chiangmai-2027-03</strong></p>' +
-          '<div class="modal-actions" style="justify-content:space-between;">' +
-            '<button type="button" class="pill danger" onclick="window.resetAllData()">一鍵安全重置</button>' +
-            '<button type="button" class="primary-btn" onclick="window.closeModal()">關閉</button>' +
-          '</div>'
-        );
-      };
-
+  var bgmLabel = window.__bgmPlaying ? '🔇 關閉 BGM' : '🎵 開啟 BGM';
+  openModal(
+    '<h3 class="modal-title">BGM / 自檢與資料管理</h3>' +
+    '<p style="font-size:13px;color:var(--muted);margin:0 0 12px;">離線快取金鑰：<strong>' + STORAGE_KEY + '</strong><br/>目前角色：<strong>' + esc(currentUser()) + '</strong><br/>雲端共編房間：<strong>chiangmai-2027-03</strong></p>' +
+    '<div style="display:flex;gap:8px;margin-bottom:14px;">' +
+      '<button type="button" class="pill" style="flex:1;justify-content:center;" onclick="window.toggleBGM()">' + bgmLabel + '</button>' +
+      '<button type="button" class="pill" style="flex:1;justify-content:center;" onclick="window.playClickSfx(true)">測試按鍵音</button>' +
+    '</div>' +
+    '<div class="modal-actions" style="justify-content:space-between;">' +
+      '<button type="button" class="pill danger" onclick="window.resetAllData()">一鍵安全重置</button>' +
+      '<button type="button" class="primary-btn" onclick="window.closeModal()">關閉</button>' +
+    '</div>'
+  );
+};
       window.resetAllData = function () {
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         sharedData = cloneDefaults();
@@ -2985,5 +2989,81 @@
 
   <!-- Leaflet JS CDN（放在主要 App 邏輯之後，載入慢也不阻擋進站） -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+(function () {
+  var AudioCtx = window.AudioContext || window.webkitAudioContext;
+  var ctx = null;
+  var bgmTimer = null;
+  var step = 0;
+  window.__bgmPlaying = false;
+
+  // 輕快五聲音階循環旋律（清邁 Chill 像素風）
+  var melody = [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, 392.00];
+
+  function ensureCtx() {
+    if (!AudioCtx) return null;
+    if (!ctx) ctx = new AudioCtx();
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+
+  // 按鍵音效
+  window.playClickSfx = function (force) {
+    try {
+      var c = ensureCtx();
+      if (!c) return;
+      var osc = c.createOscillator();
+      var gain = c.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(force ? 880 : 660, c.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(320, c.currentTime + 0.06);
+      gain.gain.setValueAtTime(0.08, c.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.07);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start();
+      osc.stop(c.currentTime + 0.07);
+    } catch (e) {}
+  };
+
+  // 背景音樂開關
+  window.toggleBGM = function () {
+    var c = ensureCtx();
+    if (!c) return;
+    if (window.__bgmPlaying) {
+      clearInterval(bgmTimer);
+      bgmTimer = null;
+      window.__bgmPlaying = false;
+    } else {
+      window.__bgmPlaying = true;
+      bgmTimer = setInterval(function () {
+        if (!window.__bgmPlaying) return;
+        var freq = melody[step % melody.length];
+        step++;
+        var osc = c.createOscillator();
+        var gain = c.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, c.currentTime);
+        gain.gain.setValueAtTime(0.03, c.currentTime);
+        gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start();
+        osc.stop(c.currentTime + 0.36);
+      }, 420);
+    }
+    if (typeof window.openToolsModal === 'function') {
+      window.openToolsModal();
+    }
+  };
+
+  // 全站按鈕點擊自動觸發音效
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest('button')) {
+      window.playClickSfx(false);
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
