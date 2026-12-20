@@ -2809,13 +2809,21 @@ window.confirmDeleteHotelModal = function (hotelId) {
       };
 
       function renderHotels() {
-        var cards = sharedData.hotels.map(function (h) {
-         var cachedHotelPhoto = (window.__photoCache && h.photoId && window.__photoCache[h.photoId]) || '';
-          var displayHotelPhoto = h.photo || cachedHotelPhoto;
-          var photoBlock = displayHotelPhoto
-            ? (
-                '<div class="hotel-photo-wrap" onclick="window.openLightbox(\'' + h.id + '\')">' +
-                  '<img src="' + displayHotelPhoto + '" alt="' + esc(h.name) + '" />' +
+       var photoCache = window.__photoCache || {};
+  var photosMap = (typeof sharedData !== 'undefined' && sharedData.photos) || {};
+  var cards = sharedData.hotels.map(function (h) {
+    var cachedHotelPhoto =
+      (h.photoId && photoCache[h.photoId]) ||
+      photoCache['hotel-' + h.id] ||
+      photoCache[h.id] ||
+      photosMap['hotel-' + h.id] ||
+      photosMap[h.id] ||
+      '';
+    var displayHotelPhoto = cachedHotelPhoto || h.photo || '';
+    var photoBlock = displayHotelPhoto
+      ? (
+          '<div class="hotel-photo-wrap" onclick="window.openLightbox(\'' + esc(h.id) + '\')">' +
+          '<img src="' + esc(displayHotelPhoto) + '" alt="' + esc(h.name) + '" />' +
                   '<div class="hotel-photo-actions">' +
                     '<button type="button" class="photo-mini-btn" onclick="event.stopPropagation();window.triggerPhotoUpload(\'' + h.id + '\')">更換</button>' +
                     '<button type="button" class="photo-mini-btn del" onclick="event.stopPropagation();window.confirmRemovePhotoModal(\'' + h.id + '\')">移除</button>' +
