@@ -1311,6 +1311,203 @@
     #toast.show {
       opacity: 1;
     }
+    /* ===== 階段1：頭像 / 上線狀態 / 動態通知 ===== */
+    .av { border-radius: 50%; object-fit: cover; display: inline-block; vertical-align: middle; background: #E8EEF5; flex-shrink: 0; }
+    .av-txt { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #E8EEF5; color: #233B5D; font-weight: 800; flex-shrink: 0; }
+    .who-chip { display: inline-flex; align-items: center; gap: 5px; background: var(--navy-soft); color: var(--navy); border-radius: 999px; padding: 2px 9px 2px 3px; font-size: 10px; font-weight: 700; }
+    .who-chip.no-av { padding: 2px 9px; }
+    .who-chip .who-time { color: var(--muted); font-weight: 600; }
+    .bell-btn { position: relative; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: var(--card); border: 1px solid var(--border); border-radius: 50%; cursor: pointer; padding: 0; }
+    .bell-badge { position: absolute; top: -5px; right: -5px; min-width: 16px; height: 16px; padding: 0 4px; background: var(--danger); color: #fff; border-radius: 999px; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center; }
+    .av-wrap { position: relative; display: inline-flex; }
+    .av-wrap .dot { position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 50%; background: #94A3B8; border: 2px solid var(--card); }
+    .av-wrap .dot.on { background: #22C55E; }
+    .partner-row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--border); }
+    .section-header + .partner-row { border-top: none; }
+    .partner-name { font-weight: 800; font-size: 14px; color: var(--navy); }
+    .pres-text { margin-left: auto; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .pres-text.on { color: var(--green); }
+    .act-list { max-height: 55vh; overflow-y: auto; }
+    .act-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--border); }
+    .act-row:first-child { border-top: none; }
+    .act-text { font-size: 13px; color: var(--text); line-height: 1.45; }
+    .act-time { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* ===== 視覺升級：清邁夜市 · 掌機風（只改外觀，不動資料與功能） ===== */
+    :root {
+      --night: #0D1726;
+      --night-2: #14233A;
+      --paper: #FFFDF8;
+      --glow: #F3A280;
+      --clay-hi: #E58A62;
+      --clay-lo: #9E4F2E;
+    }
+    html, body { background-color: var(--night); }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(420px 320px at 92% -4%, rgba(243,162,128,0.26), transparent 70%),
+        radial-gradient(380px 300px at -8% 18%, rgba(70,110,170,0.28), transparent 70%),
+        radial-gradient(1.2px 1.2px at 12% 8%, rgba(255,255,255,0.7), transparent 60%),
+        radial-gradient(1.2px 1.2px at 38% 4%, rgba(255,255,255,0.55), transparent 60%),
+        radial-gradient(1.5px 1.5px at 64% 10%, rgba(255,255,255,0.65), transparent 60%),
+        radial-gradient(1.2px 1.2px at 82% 6%, rgba(255,255,255,0.5), transparent 60%),
+        linear-gradient(180deg, #0D1726 0%, #12213A 100%);
+    }
+    #mainApp { position: relative; z-index: 1; padding: calc(16px + env(safe-area-inset-top)) 14px calc(120px + env(safe-area-inset-bottom)); }
+
+    .brand-eyebrow { color: var(--glow); letter-spacing: 2px; }
+    .brand-title { color: #FFFFFF; font-size: 24px; letter-spacing: 0.5px; text-shadow: 0 2px 12px rgba(243,162,128,0.35); }
+    .chip-btn, .user-pill, .bell-btn {
+      background: rgba(255,255,255,0.09); color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.16); box-shadow: none;
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    }
+    .chip-btn:active, .user-pill:active, .bell-btn:active { background: rgba(255,255,255,0.2); }
+    .bell-btn svg { stroke: #FFFFFF; }
+    .bell-badge { border: 2px solid var(--night); }
+    .user-pill { padding: 3px 12px 3px 4px; }
+    .sync-meta { color: #9FB0C8; }
+    .sync-pill { box-shadow: 0 0 0 1px rgba(21,128,61,0.25); }
+
+    /* 底部懸浮導覽列（像遊戲主選單） */
+    .tab-nav {
+      position: fixed; z-index: 900;
+      left: 50%; transform: translateX(-50%);
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      width: min(calc(100% - 24px), 496px);
+      margin: 0; padding: 8px; gap: 4px;
+      background: rgba(13,23,38,0.9);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 28px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .tab-btn {
+      background: transparent; border: none; box-shadow: none;
+      color: #A9B8CE; border-radius: 20px; padding: 9px 4px 8px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .tab-btn svg .st-main { stroke: #A9B8CE; }
+    .tab-btn svg .st-accent { stroke: var(--glow); }
+    .tab-btn.active {
+      background: linear-gradient(180deg, var(--clay-hi), #C96F4A);
+      border: none; color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--clay-lo), 0 10px 18px rgba(201,111,74,0.38);
+      transform: translateY(-5px);
+    }
+    .tab-btn.active svg .st-main { stroke: #FFFFFF; }
+    .tab-btn.active svg .st-accent { stroke: #FFE6D8; }
+
+    /* 卡片：紙質面板 + 疊層陰影 */
+    .card {
+      background: var(--paper); border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 22px; padding: 18px; margin-bottom: 16px;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 12px 30px rgba(0,0,0,0.32);
+    }
+    .section-title { font-size: 17px; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
+    .section-title::before { content: ""; flex: 0 0 auto; width: 4px; height: 16px; border-radius: 3px; background: linear-gradient(180deg, var(--clay-hi), #C96F4A); }
+
+    /* 遊戲按鈕：有厚度、按下會陷進去 */
+    .primary-btn {
+      background: linear-gradient(180deg, var(--clay-hi), #C96F4A);
+      border-radius: 14px; padding: 9px 16px; letter-spacing: 0.3px;
+      box-shadow: 0 3px 0 var(--clay-lo), 0 6px 12px rgba(201,111,74,0.28);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .primary-btn:active { opacity: 1; transform: translateY(2px); box-shadow: 0 1px 0 var(--clay-lo); }
+    .pill { border-radius: 999px; }
+    .status-badge { letter-spacing: 0.4px; }
+
+    /* 倒數橫幅 */
+    .card.hero-card { padding: 0; border-radius: 24px; }
+    .hero-card { border: 1px solid rgba(243,162,128,0.4); box-shadow: 0 0 0 1px rgba(243,162,128,0.12), 0 16px 40px rgba(0,0,0,0.45), 0 0 36px rgba(243,162,128,0.16); }
+    .countdown-banner { background: linear-gradient(135deg, #16294A 0%, #2F4F7A 100%); padding: 16px 18px; }
+    .countdown-days-box { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); border-radius: 16px; padding: 6px 14px; }
+    .countdown-num { font-size: 32px; font-variant-numeric: tabular-nums; text-shadow: 0 0 18px rgba(251,211,182,0.7); }
+
+    /* 登機證：左側色條 + 票券感 */
+    .boarding-pass {
+      background: linear-gradient(90deg, #FFF3E8, #FFFDF8 45%);
+      border: 1px dashed #E8CDB9; border-left: 5px solid var(--orange); border-radius: 14px;
+    }
+
+    /* 日期膠囊（直接放在深色底上） */
+    .day-pill { background: rgba(255,255,255,0.08); color: #C9D6E8; border: 1px solid rgba(255,255,255,0.16); padding: 8px 15px; }
+    .day-pill.active { background: linear-gradient(180deg, var(--clay-hi), #C96F4A); color: #FFFFFF; border-color: transparent; box-shadow: 0 3px 0 var(--clay-lo); }
+
+    /* 直接放在深色底上的標題要用淺色 */
+    #viewContainer > .section-header .section-title, #viewContainer > .section-title { color: #FFFFFF; }
+    .map-frame-wrap { border-radius: 18px; border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 6px 16px rgba(0,0,0,0.18); }
+    .modal-box { border-radius: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+    #toast { bottom: calc(104px + env(safe-area-inset-bottom)); background: rgba(13,23,38,0.95); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+    @media (prefers-reduced-motion: reduce) { .tab-btn, .primary-btn { transition: none; } }
+
+    /* ===== 行程時間軸（Google 地圖行程風）===== */
+    .card.tl-head { background: linear-gradient(135deg, #16294A 0%, #2F4F7A 100%); border: 1px solid rgba(243,162,128,0.4); color: #FFFFFF; box-shadow: 0 14px 34px rgba(0,0,0,0.4), 0 0 30px rgba(243,162,128,0.12); }
+    .tl-day { font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: #F3A280; }
+    .tl-title { font-size: 21px; font-weight: 900; margin-top: 2px; line-height: 1.3; }
+    .tl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tl-chip { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; color: #FFFFFF; }
+    .tl-head-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
+    .tl-route-all { display: inline-flex; align-items: center; gap: 4px; padding: 8px 14px; border-radius: 14px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); color: #FFFFFF; font-size: 13px; font-weight: 800; text-decoration: none; }
+    .tl-head .primary-btn { padding: 9px 14px; font-size: 13px; }
+
+    .card.tl-card-wrap { padding: 16px 12px 14px 10px; }
+    .tl-row { display: grid; grid-template-columns: 44px 30px minmax(0, 1fr); align-items: stretch; }
+    .tl-time { text-align: right; padding: 7px 8px 0 0; font-size: 11px; font-weight: 800; color: var(--muted); line-height: 1.3; }
+    .tl-rail { position: relative; display: flex; flex-direction: column; align-items: center; }
+    .tl-rail::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: #E9C7B5; border-radius: 2px; }
+    .tl-row.first .tl-rail::before { top: 17px; }
+    .tl-leg.walk .tl-rail::before { width: 4px; background: radial-gradient(circle, #C96F4A 1.6px, transparent 2px) 0 0 / 4px 9px repeat-y; }
+    .tl-end .tl-rail::before { bottom: auto; height: 17px; background: #E9C7B5; opacity: 0.6; }
+    .tl-node { position: relative; z-index: 1; margin-top: 3px; width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF; border: 3px solid var(--orange); color: var(--orange); font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .tl-row.active .tl-node { background: var(--orange); color: #FFFFFF; box-shadow: 0 0 0 4px rgba(201,111,74,0.22); }
+    .tl-node-add { border-style: dashed; font-size: 16px; line-height: 1; }
+    .tl-leg-ico { position: relative; z-index: 1; margin: 8px 0; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; border: 2px solid #E9C7B5; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+    .tl-card { margin: 0 0 4px 4px; background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; padding: 12px; box-shadow: 0 2px 8px rgba(35,59,93,0.06); cursor: pointer; }
+    .tl-row.active .tl-card { border-color: var(--orange); box-shadow: 0 0 0 2px rgba(201,111,74,0.18), 0 6px 16px rgba(201,111,74,0.16); }
+    .tl-card-main { display: flex; gap: 10px; align-items: flex-start; }
+    .tl-card-text { flex: 1; min-width: 0; }
+    .tl-name { font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.35; }
+    .tl-note { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+    .tl-thumb { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: #E2E8F0; }
+    .tl-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+    .tl-move { margin-left: auto; display: inline-flex; gap: 4px; }
+    .tl-leg-body { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 0 6px 6px; }
+    .tl-add-btn { margin: 0 0 0 4px; align-self: flex-start; background: transparent; border: 2px dashed #E3C6B6; color: var(--orange); border-radius: 14px; padding: 10px 14px; font-size: 13px; font-weight: 800; cursor: pointer; text-align: left; }
+    .tl-add-btn:active { background: var(--orange-soft); }
+    .boarding-pass { cursor: pointer; }
+    .tl.no-time .tl-row { grid-template-columns: 30px minmax(0, 1fr); }
+    .tl.no-time .tl-time { display: none; }
+
+    /* 交通方式晶片 */
+    .tl-leg-body { display: block; padding: 6px 0 8px 6px; }
+    .tp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tp-chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: #FFFFFF; color: var(--navy); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .tp-chip .tp-min { color: var(--muted); font-weight: 800; }
+    .tp-chip.on { background: linear-gradient(180deg, var(--clay-hi), #C96F4A); border-color: transparent; color: #FFFFFF; box-shadow: 0 2px 0 var(--clay-lo); }
+    .tp-chip.on .tp-min { color: #FFF3EA; }
+    .tp-g { font-size: 9px; font-weight: 900; background: #1A73E8; color: #fff; border-radius: 4px; padding: 0 3px; }
+    .tp-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-top: 7px; font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    /* 全日總覽（交通列 + 目的地 1 2 3…） */
+    .ov-box { margin-top: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 10px; }
+    .ov-modes { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.14); }
+    .ov-mode { flex: 1 0 auto; min-width: 54px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 8px; border-radius: 14px; border: 1px solid transparent; background: transparent; color: #fff; cursor: pointer; }
+    .ov-mode .ov-ico { font-size: 18px; }
+    .ov-mode .ov-min { font-size: 11px; font-weight: 800; color: #DCE6F5; }
+    .ov-mode.on { background: linear-gradient(180deg, var(--clay-hi), #C96F4A); box-shadow: 0 2px 0 var(--clay-lo); }
+    .ov-mode.on .ov-min { color: #fff; }
+    .ov-mode.off { opacity: 0.4; cursor: default; }
+    .ov-stops { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .ov-stops li { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: #fff; }
+    .ov-num { flex: 0 0 22px; height: 22px; border-radius: 50%; background: #fff; color: var(--navy); font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .ov-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .tp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .tp-time { font-weight: 800; }
   </style>
 </head>
 <body>
@@ -1339,7 +1536,7 @@
         localStorage.setItem('chiangmai_role', window.selectedRole);
       } catch (e) {}
       var btn = document.getElementById('activeUserBtn');
-      if (btn) btn.textContent = '👤 ' + window.selectedRole;
+      if (btn) { if (window.__renderUserPill) { window.__renderUserPill(); } else { btn.textContent = '👤 ' + window.selectedRole; } }
     };
 
     window.enterApp = function () {
@@ -1351,7 +1548,7 @@
         localStorage.setItem('chiangmai_role', window.selectedRole);
       } catch (e) {}
       var btn = document.getElementById('activeUserBtn');
-      if (btn) btn.textContent = '👤 ' + window.selectedRole;
+      if (btn) { if (window.__renderUserPill) { window.__renderUserPill(); } else { btn.textContent = '👤 ' + window.selectedRole; } }
       if (window.initMainAppOnce) {
         try {
           window.initMainAppOnce();
@@ -1516,7 +1713,11 @@
         <h1 class="brand-title">泰麻煩 🇹🇭 清邁</h1>
       </div>
       <div class="header-actions">
-        <button type="button" class="user-pill" id="activeUserBtn" onclick="window.openCharModal()" title="切換角色">👤 LIAO</button>
+        <button type="button" class="bell-btn" id="bellBtn" onclick="window.openActivityModal()" aria-label="動態通知">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#233B5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span id="bellBadge" class="bell-badge" style="display:none">0</span>
+        </button>
+        <button type="button" class="user-pill" id="activeUserBtn" onclick="window.openProfileModal()" title="我的頭像與設定">👤 LIAO</button>
         <button type="button" class="chip-btn" onclick="window.openToolsModal()">BGM / 自檢</button>
       </div>
     </header>
@@ -1958,7 +2159,8 @@
             photo: (h && h.photo) ? String(h.photo) : '',
             summary: (h && h.summary) ? String(h.summary) : '尚未填寫詳細介紹。',
             createdBy: (h && h.createdBy) ? String(h.createdBy) : null,
-            updatedBy: (h && h.updatedBy) ? String(h.updatedBy) : null
+            updatedBy: (h && h.updatedBy) ? String(h.updatedBy) : null,
+            updatedAt: (h && h.updatedAt) ? String(h.updatedAt) : null
           };
         });
       }
@@ -1999,6 +2201,7 @@
       }
 
       function persistAndSync(msg) {
+        if (window.__stampAndLog) window.__stampAndLog();
         sharedData.updatedBy = currentUser();
         sharedData.updatedAt = new Date().toISOString();
         saveLocalCache();
@@ -2054,6 +2257,588 @@
         return d;
       };
 
+      /* ===== 階段1：頭像、上線狀態、多久前編輯、動態通知 ===== */
+      var MEMBERS = ['LIAO', '小尚', '志成', '文彥', 'EATING'];
+      var AV_FILES = { 'LIAO': 'data:image/jpeg;base64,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', '小尚': 'data:image/jpeg;base64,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', '志成': 'data:image/jpeg;base64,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', '文彥': 'data:image/jpeg;base64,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', 'EATING': 'data:image/jpeg;base64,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' };
+      window.__memberPhotos = window.__memberPhotos || {};
+      window.__presence = window.__presence || {};
+      window.__activity = window.__activity || [];
+
+      function avatarSrc(role) { return window.__memberPhotos[role] || AV_FILES[role] || ''; }
+
+      function avatarHtml(role, size) {
+        size = size || 24;
+        var src = avatarSrc(role);
+        if (!src) {
+          return '<span class="av-txt" style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * 0.45) + 'px;">' + esc(String(role || '?').charAt(0)) + '</span>';
+        }
+        return '<img class="av" src="' + esc(src) + '" width="' + size + '" height="' + size + '" alt="' + esc(role) + '" />';
+      }
+
+      function timeAgo(ts) {
+        if (!ts) return '';
+        var t = (typeof ts === 'number') ? ts : Date.parse(ts);
+        if (isNaN(t)) return '';
+        var m = Math.floor(Math.max(0, Date.now() - t) / 60000);
+        if (m < 1) return '剛剛';
+        if (m < 60) return m + ' 分鐘前';
+        var h = Math.floor(m / 60);
+        if (h < 24) return h + ' 小時前';
+        function p(x) { return x < 10 ? '0' + x : '' + x; }
+        var d = new Date(t), n = new Date();
+        var hm = p(d.getHours()) + ':' + p(d.getMinutes());
+        var yest = new Date(n.getFullYear(), n.getMonth(), n.getDate() - 1).getTime();
+        if (new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() === yest) return '昨天 ' + hm;
+        return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + hm;
+      }
+
+      function whoChip(role, ts, label) {
+        if (!role) return '';
+        var t = timeAgo(ts);
+        var timeHtml = t ? '<span class="who-time" data-ts="' + esc(String(ts)) + '">' + t + '</span>' : '';
+        if (MEMBERS.indexOf(role) < 0) {
+          return '<span class="who-chip no-av"><span>' + esc(role) + (label ? ' ' + esc(label) : '') + '</span>' + timeHtml + '</span>';
+        }
+        return '<span class="who-chip">' + avatarHtml(role, 18) + '<span>' + esc(role) + (label ? ' ' + esc(label) : '') + '</span>' + timeHtml + '</span>';
+      }
+
+      window.__renderUserPill = function () {
+        var btn = document.getElementById('activeUserBtn');
+        if (!btn) return;
+        btn.innerHTML = avatarHtml(currentUser(), 22) + '<span>' + esc(currentUser()) + '</span>';
+      };
+
+      function renderSyncMeta() {
+        var el = document.getElementById('syncMeta');
+        if (!el) return;
+        if (sharedData.updatedBy && sharedData.updatedAt) {
+          el.textContent = sharedData.updatedBy + ' 編輯於 ' + timeAgo(sharedData.updatedAt);
+        }
+      }
+
+      /* ----- 上線狀態 ----- */
+      function isOnline(role) {
+        var p = window.__presence[role];
+        return !!(p && p.state === 'online' && (Date.now() - p.lastSeen) < 100000);
+      }
+
+      function presenceText(role) {
+        if (role === currentUser()) return '上線中（你）';
+        var p = window.__presence[role];
+        if (!p || !p.lastSeen) return '尚未上線';
+        if (isOnline(role)) return '上線中';
+        return timeAgo(p.lastSeen) + ' 上線';
+      }
+
+      function renderPartners() {
+        var onCount = 0;
+        var rows = MEMBERS.map(function (r) {
+          var on = (r === currentUser()) || isOnline(r);
+          if (on) onCount++;
+          return '<div class="partner-row">' +
+            '<span class="av-wrap">' + avatarHtml(r, 40) + '<span class="dot' + (on ? ' on' : '') + '"></span></span>' +
+            '<span class="partner-name">' + esc(r) + '</span>' +
+            '<span class="pres-text' + (on ? ' on' : '') + '" data-role="' + esc(r) + '">' + presenceText(r) + '</span>' +
+          '</div>';
+        }).join('');
+        return '<section class="card">' +
+          '<div class="section-header"><h2 class="section-title">同行夥伴（5 人）</h2><span class="meta-badge">' + onCount + ' 人上線</span></div>' +
+          rows +
+        '</section>';
+      }
+
+      /* ----- 自動刷新「多久前」與上線狀態 ----- */
+      function onlineSig() { return MEMBERS.map(function (r) { return isOnline(r) ? 1 : 0; }).join(''); }
+      var __onSig = '';
+
+      function refreshTimes() {
+        var els = document.querySelectorAll('.who-time[data-ts]');
+        for (var i = 0; i < els.length; i++) {
+          var v = els[i].getAttribute('data-ts');
+          els[i].textContent = timeAgo(/^\d+$/.test(v) ? Number(v) : v);
+        }
+        var ps = document.querySelectorAll('.pres-text[data-role]');
+        for (var j = 0; j < ps.length; j++) ps[j].textContent = presenceText(ps[j].getAttribute('data-role'));
+        renderSyncMeta();
+      }
+
+      function tick() {
+        refreshTimes();
+        var s = onlineSig();
+        if (s !== __onSig) {
+          __onSig = s;
+          var app = document.getElementById('mainApp');
+          if (localState.tab === 'overview' && app && app.style.display === 'block') renderView(false);
+        }
+      }
+      setInterval(tick, 20000);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
+      window.__onPresence = tick;
+
+      window.__onMembers = function () {
+        if (window.__renderUserPill) window.__renderUserPill();
+        var app = document.getElementById('mainApp');
+        if (app && app.style.display === 'block') renderView(false);
+      };
+
+      /* ----- 自動記錄「誰新增 / 編輯 / 刪除了什麼」 ----- */
+      var IGN = { updatedAt: 1, updatedBy: 1, createdBy: 1, createdAt: 1, nextDuration: 1, travelMode: 1, photoUpdatedAt: 1, photo: 1, sid: 1 };
+      var KIND_LABEL = { spot: '行程', hotel: '住宿', check: '清單項目' };
+
+      function sigOf(o, extra) {
+        var c = {};
+        Object.keys(o || {}).forEach(function (k) { if (!IGN[k] && !(extra && extra[k])) c[k] = o[k]; });
+        return JSON.stringify(c);
+      }
+
+      function hashStr(s) {
+        var h = 0;
+        for (var i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+        return Math.abs(h).toString(36);
+      }
+
+      function collectItems(data, legacy) {
+        var out = {}, taken = {};
+        (data.itinerary || []).forEach(function (day) {
+          (day.spots || []).forEach(function (s) { if (s.sid) taken[s.sid] = 1; });
+        });
+        (data.itinerary || []).forEach(function (day) {
+          (day.spots || []).forEach(function (s) {
+            if (!s.sid) {
+              var sid;
+              if (legacy) {
+                var base = 's-' + day.day + '-' + hashStr(String(s.name || '')), n = 1;
+                sid = base;
+                while (taken[sid]) { n++; sid = base + '-' + n; }
+              } else {
+                sid = 's-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+              }
+              s.sid = sid;
+              taken[sid] = 1;
+            }
+            out['s:' + s.sid] = { kind: 'spot', item: s, label: 'Day ' + day.day + '・' + (s.name || ''), sig: sigOf(s), logSig: sigOf(s), day: day.day };
+          });
+        });
+        (data.hotels || []).forEach(function (h) {
+          out['h:' + h.id] = { kind: 'hotel', item: h, label: h.name || '', sig: sigOf(h), logSig: sigOf(h) };
+        });
+        (data.checklist || []).forEach(function (c) {
+          out['c:' + c.id] = { kind: 'check', item: c, label: c.text || '', sig: sigOf(c), logSig: sigOf(c, { done: 1 }) };
+        });
+        if (data.flights) {
+          out['f:flights'] = { kind: 'flight', item: data.flights, label: '班機資訊', sig: sigOf(data.flights), logSig: sigOf(data.flights) };
+        }
+        return out;
+      }
+
+      function cleanUndo(c) {
+        try {
+          var it = JSON.parse(JSON.stringify(c.item));
+          if (it.photo && it.photo.length > 20000) it.photo = '';
+          return { kind: c.kind, day: c.day || null, item: it };
+        } catch (e) { return null; }
+      }
+
+      function emitEvents(ev) {
+        if (!ev.length || !window.__logActivity) return;
+        if (ev.length > 15) {
+          window.__logActivity({ kind: 'bulk', text: '一次更新了大量內容（' + ev.length + ' 項）' });
+          return;
+        }
+        ev.forEach(function (e) {
+          var c = e.c, text;
+          if (c.kind === 'flight') {
+            text = '更新了班機資訊';
+          } else {
+            text = (e.kind === 'add' ? '新增了' : (e.kind === 'edit' ? '編輯了' : '移除了')) + KIND_LABEL[c.kind] + '「' + c.label + '」';
+          }
+          var a = { kind: c.kind + '-' + e.kind, text: text };
+          if (e.kind === 'del') a.undo = cleanUndo(c);
+          window.__logActivity(a);
+        });
+      }
+
+      var __prev = null;
+      try { __prev = collectItems(sharedData, true); } catch (e0) {}
+
+      window.__stampAndLog = function () {
+        try {
+          var cur = collectItems(sharedData, false);
+          if (__prev) {
+            var me = currentUser(), now = new Date().toISOString(), ev = [];
+            Object.keys(cur).forEach(function (k) {
+              var c = cur[k], p = __prev[k];
+              if (!p) {
+                c.item.createdBy = c.item.createdBy || me;
+                c.item.updatedBy = me;
+                c.item.updatedAt = now;
+                ev.push({ kind: 'add', c: c });
+              } else if (p.sig !== c.sig) {
+                c.item.updatedBy = me;
+                c.item.updatedAt = now;
+                if (p.logSig !== c.logSig) ev.push({ kind: 'edit', c: c });
+              }
+            });
+            Object.keys(__prev).forEach(function (k) { if (!cur[k]) ev.push({ kind: 'del', c: __prev[k] }); });
+            emitEvents(ev);
+          }
+          __prev = cur;
+        } catch (err) { console.error('stampAndLog error:', err); }
+      };
+
+      var __origApply = window.__applyCloudData;
+      window.__applyCloudData = function (data) {
+        if (__origApply) __origApply(data);
+        try { __prev = collectItems(sharedData, true); } catch (e1) {}
+        renderSyncMeta();
+      };
+
+      /* ----- 動態通知（鈴鐺） ----- */
+      function unreadCount() {
+        var me = currentUser(), seen = Number(localStorage.getItem('cm_act_seen') || 0), n = 0;
+        window.__activity.forEach(function (a) { if (a.who !== me && a.ts > seen) n++; });
+        return n;
+      }
+
+      window.__onActivity = function () {
+        var b = document.getElementById('bellBadge');
+        if (!b) return;
+        var n = unreadCount();
+        b.textContent = n > 9 ? '9+' : String(n);
+        b.style.display = n > 0 ? 'block' : 'none';
+      };
+
+      window.__onNewActivity = function (a) { toast(a.who + ' ' + a.text); };
+
+      window.openActivityModal = function () {
+        var items = window.__activity.slice(0, 40);
+        var rows = items.map(function (a) {
+          return '<div class="act-row">' + avatarHtml(a.who, 32) +
+            '<div><div class="act-text"><b>' + esc(a.who) + '</b> ' + esc(a.text) + '</div>' +
+            '<div class="act-time who-time" data-ts="' + a.ts + '">' + timeAgo(a.ts) + '</div></div></div>';
+        }).join('') || '<div style="font-size:13px;color:var(--muted);padding:14px 0;text-align:center;">還沒有動態</div>';
+        openModal(
+          '<h3 class="modal-title">最近動態</h3>' +
+          '<div class="act-list">' + rows + '</div>' +
+          '<div class="modal-actions"><button type="button" class="pill" onclick="window.closeModal()">關閉</button></div>'
+        );
+        var newest = 0;
+        items.forEach(function (a) { if (a.ts > newest) newest = a.ts; });
+        try { localStorage.setItem('cm_act_seen', String(newest || Date.now())); } catch (e2) {}
+        window.__onActivity();
+      };
+
+      window.__onAppEnter = function () {
+        try {
+          if (!localStorage.getItem('cm_act_seen')) localStorage.setItem('cm_act_seen', String(Date.now()));
+          var k = 'cm_enter_' + currentUser();
+          var last = Number(localStorage.getItem(k) || 0);
+          if (window.__logActivity && Date.now() - last > 30 * 60000) {
+            localStorage.setItem(k, String(Date.now()));
+            window.__logActivity({ kind: 'enter', text: '進入了 app' });
+          }
+        } catch (e3) {}
+        if (window.__beat) window.__beat('online');
+        window.__onActivity();
+      };
+
+      /* ----- 我的設定（換頭像） ----- */
+      window.openProfileModal = function () {
+        var me = currentUser();
+        openModal(
+          '<h3 class="modal-title">我的設定</h3>' +
+          '<div style="display:flex;align-items:center;gap:14px;margin-bottom:6px;">' + avatarHtml(me, 64) +
+            '<div><div style="font-weight:800;font-size:16px;color:var(--navy);">' + esc(me) + '</div>' +
+            '<div style="font-size:12px;color:var(--muted);margin-top:2px;">頭像會顯示在行程、住宿與動態上</div></div></div>' +
+          '<div class="modal-actions" style="flex-wrap:wrap;">' +
+            '<button type="button" class="primary-btn" onclick="window.pickAvatarPhoto()">更換頭像照片</button>' +
+            '<button type="button" class="pill" onclick="window.resetAvatarPhoto()">還原預設角色</button>' +
+            '<button type="button" class="pill" onclick="window.closeModal();window.openCharModal()">切換角色</button>' +
+            '<button type="button" class="pill" onclick="window.closeModal()">關閉</button>' +
+          '</div>'
+        );
+      };
+
+      window.pickAvatarPhoto = function () {
+        var inp = document.createElement('input');
+        inp.type = 'file';
+        inp.accept = 'image/*';
+        inp.onchange = function () {
+          var f = inp.files && inp.files[0];
+          if (!f) return;
+          var rd = new FileReader();
+          rd.onload = function () {
+            var img = new Image();
+            img.onload = function () {
+              var S = 160, c = document.createElement('canvas');
+              c.width = S; c.height = S;
+              var m = Math.min(img.width, img.height);
+              c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, S, S);
+              var url = c.toDataURL('image/jpeg', 0.82);
+              window.__memberPhotos[currentUser()] = url;
+              if (window.__saveMemberPhoto) window.__saveMemberPhoto(currentUser(), url);
+              toast('頭像已更新');
+              closeModal();
+              window.__onMembers();
+            };
+            img.src = rd.result;
+          };
+          rd.readAsDataURL(f);
+        };
+        inp.click();
+      };
+
+      window.resetAvatarPhoto = function () {
+        delete window.__memberPhotos[currentUser()];
+        if (window.__saveMemberPhoto) window.__saveMemberPhoto(currentUser(), '');
+        toast('已還原預設角色');
+        closeModal();
+        window.__onMembers();
+      };
+      /* ===== 自動交通：依兩站位置列出「這段真的有的交通」並預估時間 ===== */
+      /* 之後若要改用 Google 地圖試算實際路況時間，把 Google Maps 金鑰貼進下面這對引號即可（不貼也能運作，會用內建預估） */
+      var GMAPS_KEY = '';
+
+      var TP_MODES = {
+        walking:   { ico: '🚶', name: '步行' },
+        driving:   { ico: '🚗', name: '汽車' },
+        charter:   { ico: '🚐', name: '包車' },
+        songthaew: { ico: '🛻', name: '雙條車' },
+        bike:      { ico: '🛵', name: '機車' },
+        transit:   { ico: '🚌', name: '大眾運輸' },
+        flight:    { ico: '✈️', name: '飛機' }
+      };
+
+      function hasCoords(s) {
+        return !!s && typeof s.lat === 'number' && typeof s.lng === 'number' && !isNaN(s.lat) && !isNaN(s.lng);
+      }
+
+      function regionOf(lat, lng) {
+        if (lat >= 21.7 && lat <= 25.5 && lng >= 119.3 && lng <= 122.2) return 'TW';
+        if (lat >= 5.5 && lat <= 20.6 && lng >= 97.3 && lng <= 105.7) return 'TH';
+        return 'OTHER';
+      }
+
+      function roundMin(m) {
+        m = Math.max(1, m);
+        return m >= 30 ? Math.round(m / 5) * 5 : Math.round(m);
+      }
+
+      function fmtShort(min) {
+        min = Math.round(min);
+        if (min >= 60) {
+          var h = Math.floor(min / 60), m = min % 60;
+          return h + ' 小時' + (m ? ' ' + m + ' 分' : '');
+        }
+        return min + ' 分';
+      }
+
+      function transportOptions(a, b) {
+        var km = haversineKm(a.lat, a.lng, b.lat, b.lng);
+        var ra = regionOf(a.lat, a.lng), rb = regionOf(b.lat, b.lng);
+        var road = km * 1.3;
+        var opts = [];
+        if (ra !== rb || km > 700) {
+          opts.push({ mode: 'flight', min: roundMin(40 + km / 780 * 60 + 20), label: '飛機' });
+          return { km: km, rec: 'flight', opts: opts, intl: true };
+        }
+        var th = ra === 'TH';
+        if (km <= (th ? 3.5 : 3)) opts.push({ mode: 'walking', min: roundMin(km * 1.25 / 4.5 * 60), label: '步行' });
+        if (km <= 450) {
+          var drv = road <= 20 ? road / 22 * 60 + (th ? 5 : 4) : 8 + road / (th ? 55 : 75) * 60;
+          opts.push({ mode: 'driving', min: roundMin(drv), label: '汽車' });
+          if (km >= 2) opts.push({ mode: 'charter', min: roundMin(drv + 3), label: '包車' });
+        }
+        if (th && km >= 0.8 && km <= 12) opts.push({ mode: 'songthaew', min: roundMin(8 + road / 15 * 60), label: '雙條車' });
+        if (th && km >= 0.8 && km <= 40) opts.push({ mode: 'bike', min: roundMin(2 + road / 26 * 60), label: '機車' });
+        if (th ? (km >= 60 && km <= 800) : (km >= 4 && km <= 800)) {
+          var tmin, tl;
+          if (th) { tmin = 25 + road / 50 * 60; tl = '大眾運輸'; }
+          else if (km >= 40) { tmin = 25 + road * 1.1 / 130 * 60; tl = '大眾運輸'; }
+          else { tmin = 12 + road / 20 * 60; tl = '大眾運輸'; }
+          opts.push({ mode: 'transit', min: roundMin(tmin), label: tl });
+        }
+        if (km >= 300) opts.push({ mode: 'flight', min: roundMin(40 + km / 780 * 60 + 20), label: '飛機' });
+        var has = function (m) { return opts.some(function (o) { return o.mode === m; }); };
+        var rec;
+        if (opts.length === 1) rec = opts[0].mode;
+        else if (km <= 1.0 && has('walking')) rec = 'walking';
+        else if (!th && km >= 40 && has('transit')) rec = 'transit';
+        else if (km >= 300 && has('flight')) rec = 'flight';
+        else rec = has('driving') ? 'driving' : opts[0].mode;
+        return { km: km, rec: rec, opts: opts, intl: false };
+      }
+
+      /* ----- Google 路線試算（只有填了金鑰才會啟用；結果只暫存在這支手機上） ----- */
+      var __gCache = {}, __gQueue = [], __gBusy = false, __gLoading = false, __gChanged = false;
+      var G_MODE = { walking: 'WALKING', driving: 'DRIVING', transit: 'TRANSIT' };
+
+      function gKey(a, b, mode) {
+        return [a.lat, a.lng, b.lat, b.lng].map(function (v) { return Math.round(v * 10000); }).join(',') + ':' + mode;
+      }
+
+      function gGet(a, b, mode) {
+        var v = __gCache[gKey(a, b, mode)];
+        return (typeof v === 'number' && v > 0) ? v : 0;
+      }
+
+      function gReady() {
+        return typeof window.google !== 'undefined' && window.google.maps && typeof window.google.maps.DirectionsService === 'function';
+      }
+
+      function gLoad() {
+        if (gReady() || __gLoading || !GMAPS_KEY) return;
+        __gLoading = true;
+        window.__gmapsReady = function () { __gLoading = false; gPump(); };
+        var sc = document.createElement('script');
+        sc.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(GMAPS_KEY) + '&callback=__gmapsReady&language=zh-TW';
+        sc.async = true;
+        sc.onerror = function () { __gLoading = false; };
+        document.head.appendChild(sc);
+      }
+
+      function gPump() {
+        if (__gBusy || !gReady()) return;
+        var job = __gQueue.shift();
+        if (!job) {
+          if (__gChanged) {
+            __gChanged = false;
+            var app = document.getElementById('mainApp');
+            if (localState.tab === 'itinerary' && app && app.style.display === 'block') renderView(false);
+          }
+          return;
+        }
+        __gBusy = true;
+        var done = function () { __gBusy = false; setTimeout(gPump, 220); };
+        try {
+          new window.google.maps.DirectionsService().route({
+            origin: { lat: job.a.lat, lng: job.a.lng },
+            destination: { lat: job.b.lat, lng: job.b.lng },
+            travelMode: window.google.maps.TravelMode[G_MODE[job.mode]]
+          }, function (res, status) {
+            var sec = 0;
+            try { if (status === 'OK' && res.routes[0].legs[0].duration) sec = res.routes[0].legs[0].duration.value; } catch (e) {}
+            __gCache[job.key] = sec > 0 ? sec / 60 : -1;
+            if (sec > 0) __gChanged = true;
+            done();
+          });
+        } catch (e) { __gCache[job.key] = -1; done(); }
+      }
+
+      function gRequestDay(day) {
+        if (!GMAPS_KEY || !day || !Array.isArray(day.spots)) return;
+        for (var i = 0; i < day.spots.length - 1; i++) {
+          var a = day.spots[i], b = day.spots[i + 1];
+          if (!hasCoords(a) || !hasCoords(b)) continue;
+          transportOptions(a, b).opts.forEach(function (o) {
+            if (!G_MODE[o.mode]) return;
+            var k = gKey(a, b, o.mode);
+            if (typeof __gCache[k] === 'number') return;
+            __gCache[k] = 0;
+            __gQueue.push({ a: { lat: a.lat, lng: a.lng }, b: { lat: b.lat, lng: b.lng }, mode: o.mode, key: k });
+          });
+        }
+        if (gReady()) gPump(); else gLoad();
+      }
+
+      /* ----- 這一段要用哪種交通、花多久（沒有座標的站點維持原本文字） ----- */
+      function legPlan(s, nxt) {
+        if (!hasCoords(s) || !hasCoords(nxt)) return null;
+        var p = transportOptions(s, nxt);
+        var want = s.travelMode || 'auto';
+        var ok = p.opts.some(function (o) { return o.mode === want; });
+        p.sel = ok ? want : p.rec;
+        p.auto = !ok;
+        p.opts.forEach(function (o) {
+          var g = gGet(s, nxt, o.mode);
+          if (g) { o.min = roundMin(g); o.g = true; }
+        });
+        p.cur = p.opts.filter(function (o) { return o.mode === p.sel; })[0];
+        return p;
+      }
+
+      function recalcDayTravelTimes(day) {
+        if (!day || !Array.isArray(day.spots)) return;
+        for (var i = 0; i < day.spots.length; i++) {
+          var cur = day.spots[i];
+          if (i === day.spots.length - 1) { cur.nextDuration = ''; continue; }
+          var plan = legPlan(cur, day.spots[i + 1]);
+          if (!plan) continue;
+          cur.nextDuration = '約 ' + fmtShort(plan.cur.min).replace(/ 分$/, ' 分鐘');
+        }
+      }
+
+      window.setSpotTravelMode = function (idx, mode) {
+        try {
+          var day = sharedData.itinerary[localState.dayIndex];
+          if (!day || !day.spots[idx]) return;
+          var m = TP_MODES[mode] ? mode : 'driving';
+          day.spots[idx].travelMode = m;
+          day.spots[idx].updatedBy = currentUser();
+          recalcDayTravelTimes(day);
+          persistAndSync('已選擇交通：' + TP_MODES[m].name);
+          renderView(false);
+        } catch (err) {
+          console.error('setSpotTravelMode error:', err);
+        }
+      };
+
+
+      /* 全日總覽：每種交通整天要花多久（像 Google 地圖頂端的交通列） */
+      function dayModeTotals(spots) {
+        var out = {}, legs = 0;
+        var order = ['driving', 'charter', 'bike', 'transit', 'walking', 'songthaew', 'flight'];
+        order.forEach(function (m) { out[m] = 0; });
+        var fail = {}, sup = {};
+        for (var i = 0; i < spots.length - 1; i++) {
+          var p = legPlan(spots[i], spots[i + 1]);
+          if (!p) { return null; }
+          legs++;
+          order.forEach(function (m) {
+            var o = p.opts.filter(function (x) { return x.mode === m; })[0];
+            if (o) { out[m] += o.min; sup[m] = (sup[m] || 0) + 1; }
+            else out[m] += p.opts.filter(function (x) { return x.mode === p.rec; })[0].min;
+          });
+        }
+        order.forEach(function (m) { if (!sup[m]) fail[m] = 1; });
+        if (!legs) return null;
+        return { order: order, total: out, fail: fail };
+      }
+
+      window.setDayTravelMode = function (mode) {
+        try {
+          var day = sharedData.itinerary[localState.dayIndex];
+          if (!day) return;
+          for (var i = 0; i < day.spots.length - 1; i++) {
+            var p = legPlan(day.spots[i], day.spots[i + 1]);
+            if (p && p.opts.some(function (o) { return o.mode === mode; })) day.spots[i].travelMode = mode;
+          }
+          recalcDayTravelTimes(day);
+          persistAndSync('全日交通改為：' + TP_MODES[mode].name);
+          renderView(false);
+        } catch (err) { console.error('setDayTravelMode error:', err); }
+      };
+
+      function dayOverviewHtml(spots) {
+        var dm = dayModeTotals(spots);
+        var bar = '';
+        if (dm) {
+          var cur = {};
+          spots.forEach(function (s, i) { if (i < spots.length - 1) { var p = legPlan(s, spots[i + 1]); if (p) cur[p.sel] = (cur[p.sel] || 0) + 1; } });
+          bar = '<div class="ov-modes">' + dm.order.map(function (m) {
+            if (m === 'flight' && dm.fail[m]) return '';
+            if (m === 'songthaew' && dm.fail[m]) return '';
+            var ok = !dm.fail[m];
+            var allOn = ok && cur[m] >= 1 && cur[m] + (cur.flight && m !== 'flight' ? cur.flight : 0) === spots.length - 1;
+            return '<button type="button" class="ov-mode' + (allOn ? ' on' : '') + (ok ? '' : ' off') + '"' + (ok ? ' onclick="window.setDayTravelMode(\'' + m + '\')"' : ' disabled') + '>' +
+              '<span class="ov-ico">' + TP_MODES[m].ico + '</span><span class="ov-min">' + (ok ? fmtShort(dm.total[m]) : '—') + '</span></button>';
+          }).join('') + '</div>';
+        }
+        var list = '<ol class="ov-stops">' + spots.map(function (s, i) {
+          return '<li><span class="ov-num">' + (i + 1) + '</span><span class="ov-name">' + esc(s.name || '') + '</span></li>';
+        }).join('') + '</ol>';
+        return bar + list;
+      }
       function toast(msg) {
         var el = document.getElementById('toast');
         if (!el) return;
@@ -2200,8 +2985,8 @@
         if (!localState.initialized) {
           localState.initialized = true;
         }
-        var btn = document.getElementById('activeUserBtn');
-        if (btn) btn.textContent = '👤 ' + currentUser();
+        if (window.__renderUserPill) window.__renderUserPill();
+        if (window.__onAppEnter) window.__onAppEnter();
         renderView(true);
       };
 
@@ -2439,29 +3224,20 @@ window.openEditHotelModal = function (hotelId) {
               '<h2 class="section-title">登機證航班速查</h2>' +
               '<button type="button" class="status-badge btn" onclick="window.openEditFlightsModal()">' + esc(fl.status || '待補班機') + '</button>' +
             '</div>' +
-            '<div class="boarding-pass">' +
+            '<div class="boarding-pass" role="button" tabindex="0" onclick="window.openEditFlightsModal()">' +
               '<div><div class="bp-code">TPE</div><div class="bp-city">台北出發・3/2</div></div>' +
               '<div class="bp-mid">✈ ── 去程 ── ▶<div class="bp-note">' + esc(fl.outboundNote) + '</div></div>' +
               '<div style="text-align:right"><div class="bp-code">CNX</div><div class="bp-city">清邁抵達</div></div>' +
             '</div>' +
-            '<div class="boarding-pass">' +
+            '<div class="boarding-pass" role="button" tabindex="0" onclick="window.openEditFlightsModal()">' +
               '<div><div class="bp-code">CNX</div><div class="bp-city">清邁出發・3/6</div></div>' +
               '<div class="bp-mid">✈ ── 回程 ── ▶<div class="bp-note">' + esc(fl.inboundNote) + '</div></div>' +
               '<div style="text-align:right"><div class="bp-code">TPE</div><div class="bp-city">返回台北</div></div>' +
             '</div>' +
-            (fl.updatedBy ? '<div style="margin-top:8px;"><span class="meta-badge">👤 ' + esc(fl.updatedBy) + ' 更新班機</span></div>' : '') +
+            (fl.updatedBy ? '<div style="margin-top:8px;">' + whoChip(fl.updatedBy, fl.updatedAt, '更新班機') + '</div>' : '') +
           '</section>' +
 
-          '<section class="card">' +
-            '<div class="section-header"><h2 class="section-title">同行夥伴（5 人）</h2></div>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
-              '<span class="meta-badge">📷 LIAO</span>' +
-              '<span class="meta-badge">🕶️ 小尚</span>' +
-              '<span class="meta-badge">🔦 志成</span>' +
-              '<span class="meta-badge">🐶 文彥</span>' +
-              '<span class="meta-badge">☕ EATING</span>' +
-            '</div>' +
-          '</section>'
+          renderPartners()
         );
       }
 
@@ -2491,102 +3267,162 @@ window.openEditHotelModal = function (hotelId) {
         renderView();
       };
 
+      /* ===== 行程分頁：Google 地圖式路線時間軸 ===== */
+      function parseMins(str) {
+        if (!str) return 0;
+        var s = String(str);
+        var h = s.match(/(\d+(?:\.\d+)?)\s*小時/);
+        var m = s.match(/(\d+)\s*分/);
+        return (h ? Math.round(parseFloat(h[1]) * 60) : 0) + (m ? parseInt(m[1], 10) : 0);
+      }
+
+      function fmtMins(n) {
+        if (!n || n <= 0) return '';
+        var h = Math.floor(n / 60), m = n % 60;
+        return (h ? h + ' 小時' : '') + (h && m ? ' ' : '') + (m ? m + ' 分' : '');
+      }
+
+      function legInfo(s) {
+        var d = String(s.nextDuration || '');
+        var mode = s.travelMode || 'auto';
+        if (d.indexOf('飛') >= 0) return { icon: '✈️', walk: false };
+        if (d.indexOf('高鐵') >= 0 || d.indexOf('火車') >= 0) return { icon: '🚄', walk: false };
+        if (mode === 'walking' || (mode === 'auto' && d.indexOf('步行') >= 0)) return { icon: '🚶', walk: true };
+        return { icon: '🚗', walk: false };
+      }
+
       function renderItinerary() {
         var day = sharedData.itinerary[localState.dayIndex] || sharedData.itinerary[0];
-        var fullRouteUrl = buildFullDayRouteUrl(day.spots);
+        var spots = Array.isArray(day.spots) ? day.spots : [];
+        var fullRouteUrl = buildFullDayRouteUrl(spots);
 
         var dayTabsHtml = sharedData.itinerary.map(function (d, idx) {
           return '<button type="button" class="day-pill ' + (idx === localState.dayIndex ? 'active' : '') + '" onclick="window.selectDay(' + idx + ')">Day ' + d.day + '・' + d.dateLabel + '</button>';
         }).join('');
 
-        var capsulesHtml = day.spots.map(function (s, idx) {
-          var arrow = idx < day.spots.length - 1 ? '<span class="route-arrow">→</span>' : '';
-          return '<button type="button" class="route-step-btn ' + (idx === localState.spotIndex ? 'active' : '') + '" onclick="window.selectSpot(' + idx + ')">' + (idx + 1) + '</button>' + arrow;
-        }).join('');
+        var totalMin = 0, firstTime = '', lastTime = '';
+        spots.forEach(function (s, i) {
+          if (i < spots.length - 1) { var pl = legPlan(s, spots[i + 1]); totalMin += pl ? pl.cur.min : parseMins(s.nextDuration); }
+          if (s.time) { if (!firstTime) firstTime = s.time; lastTime = s.time; }
+        });
+        var chips = '<span class="tl-chip">' + spots.length + ' 站</span>' +
+          (totalMin ? '<span class="tl-chip">移動約 ' + fmtMins(totalMin) + '</span>' : '') +
+          (firstTime ? '<span class="tl-chip">' + esc(firstTime) + (lastTime && lastTime !== firstTime ? ' – ' + esc(lastTime) : '') + '</span>' : '');
 
-        var listHtml = day.spots.length === 0
-          ? '<div style="font-size:13px;color:var(--muted);padding:12px 0;text-align:center;">今日尚未安排行程，點擊右上角「+ 新增行程」加入站點。</div>'
-          : day.spots.map(function (s, idx) {
-              var isFirst = idx === 0;
-              var isLast = idx === day.spots.length - 1;
-              var timeBadge = s.time ? '<span class="meta-badge" style="padding:1px 7px;font-size:10px;margin-right:6px;">' + esc(s.time) + '</span>' : '';
-              var actor = s.updatedBy || s.createdBy;
+        var head =
+          '<section class="card tl-head">' +
+            '<div class="tl-day">Day ' + esc(String(day.day)) + '・' + esc(day.dateLabel || '') + '</div>' +
+            '<div class="tl-title">' + esc(day.title || ('第' + (localState.dayIndex + 1) + '天')) + '</div>' +
+            '<div class="tl-chips">' + chips + '</div>' +
+            '<div class="ov-box">' + dayOverviewHtml(spots) + '</div>' +
+            '<div class="tl-head-actions">' +
+              '<a class="tl-route-all" href="' + fullRouteUrl + '" target="_blank" rel="noopener noreferrer">🗺️ 全日路線</a>' +
+              '<button type="button" class="primary-btn" onclick="window.openAddSpotModal()">+ 新增行程</button>' +
+            '</div>' +
+          '</section>';
 
-              var spotCache = window.__photoCache || {};
-              var spotKey = 'spot-' + localState.dayIndex + '-' + idx;
-              var displaySpotPhoto = (s.photoId && spotCache[s.photoId]) || spotCache[spotKey] || s.photo || s.coverPhoto || '';
-              var photoBlock = displaySpotPhoto
-                ? (
-                    '<div class="it-photo-wrap" onclick="event.stopPropagation();window.openSpotLightbox(' + idx + ');">' +
-                      '<img src="' + esc(displaySpotPhoto) + '" alt="' + esc(s.name || '') + '" loading="lazy" />' +
-                      '<div class="hotel-photo-actions">' +
-                        '<button type="button" class="photo-mini-btn" onclick="event.stopPropagation();window.triggerSpotPhotoUpload(' + idx + ')">更換</button>' +
-                        '<button type="button" class="photo-mini-btn del" onclick="event.stopPropagation();window.confirmRemoveSpotPhotoModal(' + idx + ')">移除</button>' +
-                      '</div>' +
-                    '</div>'
-                  )
-                : (
-                    '<button type="button" class="it-photo-empty" onclick="event.stopPropagation();window.triggerSpotPhotoUpload(' + idx + ')">' +
-                      '<span>📷 點擊新增封面照</span>' +
-                    '</button>'
-                  );
+        var rows = spots.map(function (s, idx) {
+          var isFirst = idx === 0;
+          var isLast = idx === spots.length - 1;
+          var actor = s.updatedBy || s.createdBy;
 
-              var connectorHtml = '';
-              if (!isLast) {
-                var nextSpot = day.spots[idx + 1];
-                var curMode = s.travelMode || 'auto';
-                var tmParam = curMode === 'walking' ? '&travelmode=walking' : (curMode === 'driving' ? '&travelmode=driving' : '');
-                var routeHref = 'https://www.google.com/maps/dir/?api=1&origin=' +
-                  encodeURIComponent(s.query || s.name) +
-                  '&destination=' +
-                  encodeURIComponent(nextSpot.query || nextSpot.name) +
-                  tmParam;
-                var durLabel = s.nextDuration ? ('↓ ' + esc(s.nextDuration)) : '↓ 點擊填寫移動時間';
-                connectorHtml = (
-                  '<div class="it-connector" style="flex-wrap:wrap;">' +
-                    '<button type="button" class="it-time-pill" onclick="event.stopPropagation();window.openEditSpotModal(' + idx + ')">' + durLabel + '</button>' +
-                    '<div class="mode-switch-group">' +
-                      '<button type="button" class="mode-btn ' + (curMode === 'walking' ? 'active' : '') + '" onclick="event.stopPropagation();window.setSpotTravelMode(' + idx + ', \'walking\')">🚶 步行</button>' +
-                      '<button type="button" class="mode-btn ' + (curMode === 'driving' ? 'active' : '') + '" onclick="event.stopPropagation();window.setSpotTravelMode(' + idx + ', \'driving\')">🚗 汽車</button>' +
-                    '</div>' +
-                    '<a class="it-route-link" href="' + routeHref + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🗺️ 路線圖</a>' +
-                  '</div>'
-                );
-              }
+          var spotCache = window.__photoCache || {};
+          var spotKey = 'spot-' + localState.dayIndex + '-' + idx;
+          var displaySpotPhoto = (s.photoId && spotCache[s.photoId]) || spotCache[spotKey] || s.photo || s.coverPhoto || '';
+          var thumb = displaySpotPhoto
+            ? '<div class="tl-thumb" onclick="event.stopPropagation();window.openSpotLightbox(' + idx + ');"><img src="' + esc(displaySpotPhoto) + '" alt="' + esc(s.name || '') + '" loading="lazy" /></div>'
+            : '';
+          var photoBtns = displaySpotPhoto
+            ? '<button type="button" class="it-mini-pill" onclick="event.stopPropagation();window.triggerSpotPhotoUpload(' + idx + ')">換照片</button>' +
+              '<button type="button" class="it-mini-pill danger" onclick="event.stopPropagation();window.confirmRemoveSpotPhotoModal(' + idx + ')">刪照片</button>'
+            : '<button type="button" class="it-mini-pill" onclick="event.stopPropagation();window.triggerSpotPhotoUpload(' + idx + ')">📷 加照片</button>';
 
-              return (
-                '<div class="itinerary-item ' + (idx === localState.spotIndex ? 'active' : '') + '" onclick="window.selectSpot(' + idx + ')">' +
-                  '<div class="it-idx">' + (idx + 1) + '</div>' +
-                  '<div class="it-info">' +
-                    '<div style="font-size:14px;font-weight:800;color:var(--navy);">' + timeBadge + esc(s.name) + '</div>' +
-                    '<div style="font-size:12px;color:var(--muted);margin-top:2px;">' + esc(s.note) + '</div>' +
-                    photoBlock +
-                    '<div class="it-card-actions">' +
-                      '<button type="button" class="it-mini-pill" onclick="event.stopPropagation();window.openEditSpotModal(' + idx + ')">編輯</button>' +
-                      '<button type="button" class="it-mini-pill danger" onclick="event.stopPropagation();window.confirmDeleteSpotModal(' + idx + ')">移除</button>' +
-                      (actor ? '<span class="meta-badge" style="font-size:10px;padding:2px 8px;">👤 ' + esc(actor) + '</span>' : '') +
-                    '</div>' +
-                  '</div>' +
-                  '<div class="it-move-actions">' +
+          var stop =
+            '<div class="tl-row' + (idx === localState.spotIndex ? ' active' : '') + (isFirst ? ' first' : '') + '" onclick="window.selectSpot(' + idx + ')">' +
+              '<div class="tl-time">' + (s.time ? esc(s.time) : '') + '</div>' +
+              '<div class="tl-rail"><div class="tl-node">' + (idx + 1) + '</div></div>' +
+              '<div class="tl-card">' +
+                '<div class="tl-card-main">' +
+                  '<div class="tl-card-text">' +
+                    '<div class="tl-name">' + esc(s.name) + '</div>' +
+                    '<div class="tl-note">' + esc(s.note) + '</div>' +
+                  '</div>' + thumb +
+                '</div>' +
+                '<div class="tl-actions">' +
+                  '<button type="button" class="it-mini-pill" onclick="event.stopPropagation();window.openEditSpotModal(' + idx + ')">編輯</button>' +
+                  '<button type="button" class="it-mini-pill danger" onclick="event.stopPropagation();window.confirmDeleteSpotModal(' + idx + ')">移除</button>' +
+                  photoBtns +
+                  (actor ? whoChip(actor, s.updatedAt) : '') +
+                  '<span class="tl-move">' +
                     '<button type="button" class="it-move-btn" ' + (isFirst ? 'disabled ' : '') + 'onclick="event.stopPropagation();window.moveSpot(' + idx + ', -1)" aria-label="上移站點">▲</button>' +
                     '<button type="button" class="it-move-btn" ' + (isLast ? 'disabled ' : '') + 'onclick="event.stopPropagation();window.moveSpot(' + idx + ', 1)" aria-label="下移站點">▼</button>' +
-                  '</div>' +
+                  '</span>' +
                 '</div>' +
-                connectorHtml
-              );
-            }).join('');
+              '</div>' +
+            '</div>';
 
+          var leg = '';
+          if (!isLast) {
+            var nextSpot = spots[idx + 1];
+            var plan = legPlan(s, nextSpot);
+            var curMode = s.travelMode || 'auto';
+            var li, legBody;
+            if (plan) {
+              li = { icon: TP_MODES[plan.sel].ico, walk: plan.sel === 'walking' };
+              var chipsHtml = plan.opts.map(function (o) {
+                var on = o.mode === plan.sel;
+                return '<button type="button" class="tp-chip' + (on ? ' on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="event.stopPropagation();window.setSpotTravelMode(' + idx + ', \'' + o.mode + '\')">' +
+                  '<span class="tp-ico">' + TP_MODES[o.mode].ico + '</span><span class="tp-name">' + esc(o.label) + '</span>' + (o.g ? '<span class="tp-g">G</span>' : '') +
+                  '</button>';
+              }).join('');
+              var dest = encodeURIComponent(nextSpot.query || nextSpot.name);
+              var orig = encodeURIComponent(s.query || s.name);
+              var linkHtml;
+              if (plan.sel === 'flight') {
+                linkHtml = '<a class="it-route-link" href="https://www.google.com/travel/flights?q=' + encodeURIComponent('Flights from ' + (s.query || s.name) + ' to ' + (nextSpot.query || nextSpot.name)) + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">✈️ 查航班</a>';
+              } else {
+                var gm = plan.sel === 'walking' ? 'walking' : (plan.sel === 'transit' ? 'transit' : 'driving');
+                linkHtml = '<a class="it-route-link" href="https://www.google.com/maps/dir/?api=1&origin=' + orig + '&destination=' + dest + '&travelmode=' + gm + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🗺️ 路線圖</a>';
+              }
+              var note = plan.intl ? '跨國只有飛機，已自動帶入' : (plan.auto ? '已自動選擇「' + esc(plan.cur.label) + '」' : '');
+              legBody =
+                '<div class="tp-row"><span class="it-time-pill tp-time" style="margin-left:0;">約 ' + fmtShort(plan.cur.min) + '</span><div class="tp-chips">' + chipsHtml + '</div></div>' +
+                '<div class="tp-meta"><span>距離約 ' + (plan.km < 10 ? plan.km.toFixed(1) : Math.round(plan.km)) + ' 公里' + (note ? '・' + note : '') + '</span>' + linkHtml + '</div>';
+            } else {
+              li = legInfo(s);
+              var tmParam = curMode === 'walking' ? '&travelmode=walking' : (curMode === 'driving' ? '&travelmode=driving' : '');
+              var routeHref = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(s.query || s.name) + '&destination=' + encodeURIComponent(nextSpot.query || nextSpot.name) + tmParam;
+              var durLabel = s.nextDuration ? esc(s.nextDuration) : '點擊填寫移動時間';
+              legBody =
+                '<button type="button" class="it-time-pill" style="margin-left:0;" onclick="event.stopPropagation();window.openEditSpotModal(' + idx + ')">' + durLabel + '</button>' +
+                '<div class="mode-switch-group">' +
+                  '<button type="button" class="mode-btn ' + (curMode === 'walking' ? 'active' : '') + '" onclick="event.stopPropagation();window.setSpotTravelMode(' + idx + ', \'walking\')">🚶 步行</button>' +
+                  '<button type="button" class="mode-btn ' + (curMode === 'driving' ? 'active' : '') + '" onclick="event.stopPropagation();window.setSpotTravelMode(' + idx + ', \'driving\')">🚗 汽車</button>' +
+                '</div>' +
+                '<a class="it-route-link" href="' + routeHref + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🗺️ 路線圖</a>';
+            }
+            leg =
+              '<div class="tl-row tl-leg' + (li.walk ? ' walk' : '') + '">' +
+                '<div class="tl-time"></div>' +
+                '<div class="tl-rail"><span class="tl-leg-ico">' + li.icon + '</span></div>' +
+                '<div class="tl-leg-body">' + legBody + '</div>' +
+              '</div>';
+          }
+          return stop + leg;
+        }).join('');
+
+        var addRow =
+          '<div class="tl-row tl-end">' +
+            '<div class="tl-time"></div>' +
+            '<div class="tl-rail"><div class="tl-node tl-node-add">+</div></div>' +
+            '<button type="button" class="tl-add-btn" onclick="window.openAddSpotModal()">' + (spots.length ? '新增下一站' : '今天還沒有行程，新增第一站') + '</button>' +
+          '</div>';
+
+        if (GMAPS_KEY) setTimeout(function () { gRequestDay(day); }, 0);
         return (
           '<div class="day-tabs">' + dayTabsHtml + '</div>' +
-          '<section class="card">' +
-            '<div class="section-header" style="align-items:center;gap:8px;flex-wrap:wrap;">' +
-'<h2 class="section-title" style="min-width:0;flex:1 1 180px;">' + '第' + (localState.dayIndex + 1) + '天' + '</h2>' +
-              '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;margin-left:auto;">' +
-                '<button type="button" class="primary-btn" style="padding:7px 11px;font-size:12px;white-space:nowrap;flex-shrink:0;" onclick="window.openAddSpotModal()">+ 新增行程</button>' +
-              '</div>' +
-        '</div>' +
-'</section>' +
-'<section class="card">' + listHtml + '</section>'
+          head +
+          '<section class="card tl-card-wrap"><div class="tl' + (firstTime ? '' : ' no-time') + '">' + rows + addRow + '</div></section>'
         );
       }
 
@@ -2795,7 +3631,7 @@ window.openEditHotelModal = function (hotelId) {
 
       function renderChecklist() {
         var rows = sharedData.checklist.map(function (item) {
-          var byText = item.createdBy ? ('由 ' + esc(item.createdBy) + ' 建立') : '';
+          var byText = item.createdBy ? whoChip(item.updatedBy || item.createdBy, item.updatedAt) : '';
           return (
             '<div class="check-row">' +
               '<label class="check-label ' + (item.done ? 'done' : '') + '">' +
@@ -2904,7 +3740,7 @@ window.openEditHotelModal = function (hotelId) {
                 '<button type="button" class="pill" onclick="window.openEditHotelModal(\'' + h.id + '\')">編輯 / 詳情</button>' +
                 '<button type="button" class="pill danger" onclick="window.confirmDeleteHotelModal(\'' + h.id + '\')">刪除</button>' +
                 '<a class="pill" href="' + mapHref + '" target="_blank" rel="noopener noreferrer">開地圖</a>' +
-                (actor ? '<span class="meta-badge">👤 ' + esc(actor) + ' 更新</span>' : '') +
+                (actor ? whoChip(actor, h.updatedAt, '更新') : '') +
               '</div>' +
             '</article>'
           );
@@ -3446,6 +4282,7 @@ window.closeLightbox = function () {
       isApplyingRemote = true;
       try {
         origSetItem(STORAGE_KEY, JSON.stringify(remote.data));
+        if (typeof window.__applyCloudData === 'function') window.__applyCloudData(remote.data);
         const who = remote.updatedBy ? (remote.updatedBy + ' 剛更新') : '雲端已更新';
         setSyncPill('online', '已連線即時共編', who);
         if (document.getElementById('mainApp')?.style.display === 'block') {
@@ -3468,6 +4305,7 @@ window.closeLightbox = function () {
         if (snap.exists() && snap.data()?.data) {
           isApplyingRemote = true;
           origSetItem(STORAGE_KEY, JSON.stringify(snap.data().data));
+          if (typeof window.__applyCloudData === 'function') window.__applyCloudData(snap.data().data);
           const who = snap.data().updatedBy ? (snap.data().updatedBy + ' 剛更新') : ('房間 ' + ROOM_ID);
           setSyncPill('online', '已連線即時共編', who);
           setTimeout(() => { isApplyingRemote = false; }, 180);
@@ -3541,6 +4379,78 @@ window.closeLightbox = function () {
         });
       } catch (e) {
         console.warn('Photo subcollection listener skipped:', e);
+      }
+    })();
+
+    /* ===== 階段1：上線狀態 / 頭像照片 / 動態通知（新增集合：presence、members、activity） ===== */
+    (async () => {
+      try {
+        const fs = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+        const { collection, query, orderBy, limit, addDoc, onSnapshot: onSnap } = fs;
+
+        window.__beat = (state) => {
+          const inApp = document.getElementById('mainApp')?.style.display === 'block';
+          if (!inApp) return;
+          setDoc(doc(db, 'trips', ROOM_ID, 'presence', getRole()), {
+            role: getRole(), state, lastSeen: serverTimestamp()
+          }).catch(() => {});
+        };
+        setInterval(() => { if (!document.hidden) window.__beat('online'); }, 45000);
+        document.addEventListener('visibilitychange', () => window.__beat(document.hidden ? 'away' : 'online'));
+        window.addEventListener('pagehide', () => window.__beat('away'));
+
+        onSnap(collection(db, 'trips', ROOM_ID, 'presence'), (snap) => {
+          const m = {};
+          snap.forEach((d) => {
+            const v = d.data({ serverTimestamps: 'estimate' });
+            const ls = v.lastSeen && v.lastSeen.toMillis ? v.lastSeen.toMillis() : Date.now();
+            m[d.id] = { state: v.state, lastSeen: ls };
+          });
+          window.__presence = m;
+          if (typeof window.__onPresence === 'function') window.__onPresence();
+        });
+
+        onSnap(collection(db, 'trips', ROOM_ID, 'members'), (snap) => {
+          const m = {};
+          snap.forEach((d) => { const v = d.data(); if (v && v.photo) m[d.id] = v.photo; });
+          window.__memberPhotos = m;
+          if (typeof window.__onMembers === 'function') window.__onMembers();
+        });
+        window.__saveMemberPhoto = (role, dataUrl) =>
+          setDoc(doc(db, 'trips', ROOM_ID, 'members', role), {
+            role, photo: dataUrl || '', updatedAt: serverTimestamp()
+          }).catch((e) => console.error('member photo error:', e));
+
+        const actCol = collection(db, 'trips', ROOM_ID, 'activity');
+        window.__logActivity = (a) =>
+          addDoc(actCol, {
+            who: getRole(), kind: a.kind || 'info', text: a.text,
+            undo: a.undo ? JSON.parse(JSON.stringify(a.undo)) : null,
+            clientTs: Date.now(), ts: serverTimestamp()
+          }).catch((e) => console.error('activity error:', e));
+
+        let firstLoad = true;
+        onSnap(query(actCol, orderBy('clientTs', 'desc'), limit(60)), (snap) => {
+          const arr = [];
+          snap.forEach((d) => {
+            const v = d.data();
+            arr.push({ id: d.id, who: v.who, text: v.text, kind: v.kind, ts: v.clientTs || Date.now(), undo: v.undo || null });
+          });
+          window.__activity = arr;
+          if (!firstLoad) {
+            snap.docChanges().forEach((ch) => {
+              if (ch.type !== 'added') return;
+              const v = ch.doc.data();
+              if (v.who !== getRole() && typeof window.__onNewActivity === 'function') {
+                window.__onNewActivity({ who: v.who, text: v.text });
+              }
+            });
+          }
+          firstLoad = false;
+          if (typeof window.__onActivity === 'function') window.__onActivity();
+        }, (err) => console.warn('activity listener:', err));
+      } catch (e) {
+        console.warn('Phase1 listeners skipped:', e);
       }
     })();
   </script>
