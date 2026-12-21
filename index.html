@@ -1558,6 +1558,65 @@
     .ov-leg { display: flex; align-items: center; gap: 10px; min-height: 22px; }
     .ov-line { flex: 0 0 22px; align-self: stretch; background: linear-gradient(#fff 0 0) center/2px 100% no-repeat; opacity: 0.35; }
     .ov-leg-txt { font-size: 11px; font-weight: 700; color: #DCE6F5; }
+
+    .partner-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+    .mood { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; font-size: 12px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 3px 9px; text-align: left; }
+    .mood.mine { cursor: pointer; border-style: dashed; }
+    .mood-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+    .mood-time { font-size: 10px; color: var(--muted); flex: none; }
+    .mood-empty { color: var(--muted); font-weight: 600; }
+    .mood-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+
+    /* 階段4 */
+    .ex-total { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .ex-total div { background: var(--bg); border-radius: 12px; padding: 8px; text-align: center; }
+    .ex-total span { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
+    .ex-total b { color: var(--navy); font-size: 13px; }
+    .ex-p { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .ex-pn { font-weight: 800; color: var(--navy); font-size: 13px; }
+    .ex-pm { font-size: 11px; color: var(--muted); flex: 1; }
+    .ex-net { font-size: 12px; font-weight: 900; color: var(--muted); }
+    .ex-net.pos { color: #15803D; } .ex-net.neg { color: #DC2626; }
+    .ex-pay { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 13px; color: var(--navy); }
+    .ex-pay span { margin-left: auto; font-weight: 900; color: var(--orange); }
+    .ex-item { padding: 8px 0; border-top: 1px solid var(--border); }
+    .ex-top { display: flex; justify-content: space-between; gap: 8px; color: var(--navy); }
+    .ex-amt { font-weight: 900; }
+    .ex-sub { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .ex-sub .pill { margin-left: auto; padding: 3px 9px; font-size: 11px; }
+    .ex-prev { font-weight: 900; color: var(--orange); margin: 0 0 8px; }
+    .ex-split { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ex-chk { font-size: 13px; color: var(--navy); }
+    .field select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border); font-size: 14px; background: #fff; color: var(--text); }
+    .td-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 10px; border-radius: 14px; background: rgba(243,162,128,0.18); border: 1px solid rgba(243,162,128,0.5); font-size: 13px; }
+    .card.td-card .td-bar { background: var(--orange-soft); color: var(--navy); }
+    .tl-head .td-bar { color: #fff; }
+    .td-badge { background: linear-gradient(180deg, var(--clay-hi), #C96F4A); color: #fff; font-weight: 900; font-size: 11px; border-radius: 999px; padding: 2px 9px; }
+    .td-btns { display: inline-flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+    .td-title { font-weight: 800; color: var(--navy); }
+    .tl-row.next .tl-card { border-color: var(--orange); box-shadow: 0 0 0 2px rgba(243,162,128,0.5); }
+    .tl-social { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .rx { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 700; color: var(--navy); cursor: pointer; }
+    .rx.on { background: var(--orange-soft); border-color: var(--orange); }
+    .rx.go { background: #15803D; color: #fff; border-color: #15803D; }
+    .wx-now { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .wx-big { font-size: 24px; font-weight: 900; color: var(--navy); }
+    .wx-aqi { font-size: 12px; font-weight: 800; background: var(--bg); border-radius: 999px; padding: 3px 10px; color: var(--navy); }
+    .wx-days { display: flex; gap: 6px; overflow-x: auto; }
+    .wx-d { flex: 1 0 auto; min-width: 54px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: var(--muted); background: var(--bg); border-radius: 12px; padding: 6px 4px; }
+    .wx-d b { color: var(--navy); font-size: 13px; }
+    .wx-i { font-size: 18px; } .wx-r { font-size: 10px; }
+    .wx-tip { font-size: 11px; color: var(--muted); margin-top: 8px; }
+    .ck-avs { display: inline-flex; gap: 3px; margin-left: 6px; vertical-align: middle; }
+    .ck-av { opacity: 0.3; filter: grayscale(1); } .ck-av.on { opacity: 1; filter: none; }
+    .ck-n { font-size: 11px; font-weight: 800; color: var(--muted); }
+    .act-restore { margin-top: 4px; padding: 3px 10px; font-size: 12px; }
+    .act-done { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .tab-nav .tab-btn span { font-size: 11px; }
+
+    .tab-nav { grid-template-columns: repeat(5, 1fr); }
+    .tab-btn { min-width: 0; }
+    .tab-btn span { font-size: 11px; white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -1813,6 +1872,13 @@
           <circle class="st-accent" cx="7.5" cy="8.5" r="1.5" stroke="#C96F4A"/>
         </svg>
         <span>住宿速查</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="expenses" onclick="window.switchTab('expenses')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect class="st-main" x="3" y="6" width="18" height="13" rx="3" stroke="#233B5D"/>
+          <path class="st-accent" d="M3 10h18M16 14.5h2" stroke="#C96F4A"/>
+        </svg>
+        <span>記帳</span>
       </button>
     </nav>
 
@@ -2383,6 +2449,38 @@
         return timeAgo(p.lastSeen) + ' 上線';
       }
 
+      function moodHtml(r) {
+        var md = (window.__memberMood || {})[r];
+        var mine = r === currentUser();
+        if (!md && !mine) return '';
+        var body = md ? '<span class="mood-text">' + esc(md.text) + '</span><span class="mood-time who-time" data-ts="' + md.at + '">' + timeAgo(md.at) + '</span>' : '<span class="mood-empty">點這裡說說現在的心情</span>';
+        return mine ? '<button type="button" class="mood mine" onclick="window.openMoodModal()">' + body + '</button>' : '<span class="mood">' + body + '</span>';
+      }
+
+      window.openMoodModal = function () {
+        var cur = ((window.__memberMood || {})[currentUser()] || {}).text || '';
+        var quick = ['😀 心情很好', '😴 好累', '🤩 超期待', '🍜 肚子餓了', '💸 錢包在哭', '🧳 還在打包', '✈️ 準備出發'];
+        openModal(
+          '<h3 class="modal-title">現在的心情</h3>' +
+          '<div class="mood-quick">' + quick.map(function (q, i) { return '<button type="button" class="pill" data-q="' + i + '">' + q + '</button>'; }).join('') + '</div>' +
+          '<div class="field"><label>自己寫（大家都看得到）</label><input id="moodInput" type="text" maxlength="30" value="' + esc(cur) + '" placeholder="例如：剛下班，好想放假" /></div>' +
+          '<div class="modal-actions"><button type="button" class="pill" id="moodClear">清除</button><button type="button" class="pill" onclick="window.closeModal()">取消</button>' +
+          '<button type="button" class="primary-btn" id="moodSave">送出</button></div>'
+        );
+        var inp = document.getElementById('moodInput');
+        var qs = document.querySelectorAll('.mood-quick [data-q]');
+        for (var i = 0; i < qs.length; i++) qs[i].onclick = function () { inp.value = quick[Number(this.getAttribute('data-q'))]; };
+        var save = function (txt) {
+          txt = String(txt || '').trim().slice(0, 30);
+          window.__memberMood = window.__memberMood || {};
+          if (txt) window.__memberMood[currentUser()] = { text: txt, at: Date.now() }; else delete window.__memberMood[currentUser()];
+          if (window.__saveMood) window.__saveMood(currentUser(), txt);
+          closeModal(); renderView(false);
+        };
+        document.getElementById('moodSave').onclick = function () { save(inp.value); };
+        document.getElementById('moodClear').onclick = function () { save(''); };
+      };
+
       function renderPartners() {
         var onCount = 0;
         var rows = MEMBERS.map(function (r) {
@@ -2390,11 +2488,11 @@
           if (on) onCount++;
           return '<div class="partner-row">' +
             '<span class="av-wrap">' + avatarHtml(r, 40) + '<span class="dot' + (on ? ' on' : '') + '"></span></span>' +
-            '<span class="partner-name">' + esc(r) + '</span>' +
+            '<span class="partner-main"><span class="partner-name">' + esc(r) + '</span>' + moodHtml(r) + '</span>' +
             '<span class="pres-text' + (on ? ' on' : '') + '" data-role="' + esc(r) + '">' + presenceText(r) + '</span>' +
           '</div>';
         }).join('');
-        return '<section class="card">' +
+        return todayCardHtml() + weatherCardHtml() + '<section class="card">' +
           '<div class="section-header"><h2 class="section-title">同行夥伴（5 人）</h2><span class="meta-badge">' + onCount + ' 人上線</span></div>' +
           rows +
         '</section>';
@@ -2435,7 +2533,7 @@
       };
 
       /* ----- 自動記錄「誰新增 / 編輯 / 刪除了什麼」 ----- */
-      var IGN = { updatedAt: 1, updatedBy: 1, createdBy: 1, createdAt: 1, nextDuration: 1, travelMode: 1, votes: 1, people: 1, hasPhoto: 1, photoId: 1, photoUpdatedAt: 1, photo: 1, sid: 1 };
+      var IGN = { updatedAt: 1, updatedBy: 1, createdBy: 1, createdAt: 1, nextDuration: 1, travelMode: 1, votes: 1, people: 1, doneBy: 1, ext: 1, reacts: 1, comments: 1, hasPhoto: 1, photoId: 1, photoUpdatedAt: 1, photo: 1, sid: 1 };
       var KIND_LABEL = { spot: '行程', hotel: '住宿', check: '清單項目' };
 
       function sigOf(o, extra) {
@@ -2562,19 +2660,21 @@
         b.style.display = n > 0 ? 'block' : 'none';
       };
 
-      window.__onNewActivity = function (a) { toast(a.who + ' ' + a.text); };
+      window.__onNewActivity = function (a) { toast(a.who + ' ' + a.text); if (window.__osNotify) window.__osNotify(a); };
 
       window.openActivityModal = function () {
         var items = window.__activity.slice(0, 40);
         var rows = items.map(function (a) {
           return '<div class="act-row">' + avatarHtml(a.who, 32) +
             '<div><div class="act-text"><b>' + esc(a.who) + '</b> ' + esc(a.text) + '</div>' +
-            '<div class="act-time who-time" data-ts="' + a.ts + '">' + timeAgo(a.ts) + '</div></div></div>';
+            '<div class="act-time who-time" data-ts="' + a.ts + '">' + timeAgo(a.ts) + '</div>' +
+            (a.undo ? (undoExists(a.undo) ? '<div class="act-done">已還原／仍存在</div>' : '<button type="button" class="pill act-restore" onclick="window.restoreActivity(\'' + a.id + '\')">↩ 還原</button>') : '') +
+            '</div></div>';
         }).join('') || '<div style="font-size:13px;color:var(--muted);padding:14px 0;text-align:center;">還沒有動態</div>';
         openModal(
           '<h3 class="modal-title">最近動態</h3>' +
           '<div class="act-list">' + rows + '</div>' +
-          '<div class="modal-actions"><button type="button" class="pill" onclick="window.closeModal()">關閉</button></div>'
+          '<div class="modal-actions"><button type="button" class="pill" onclick="window.toggleNotify()">' + (window.notifyEnabled && window.notifyEnabled() ? '🔔 手機通知：開（點此關閉）' : '🔕 手機通知：關（點此開啟）') + '</button><button type="button" class="pill" onclick="window.closeModal()">關閉</button></div>'
         );
         var newest = 0;
         items.forEach(function (a) { if (a.ts > newest) newest = a.ts; });
@@ -3272,6 +3372,299 @@
           }
         } catch (e) {}
       };
+      /* ===== 階段 4：記帳分帳、每人清單、今天模式、天氣、行程留言與表情、刪除還原、通知 ===== */
+      var TRIP_START = new Date(2027, 2, 2);
+      function ext() {
+        var f = ensureFl();
+        if (!f.ext || typeof f.ext !== 'object') f.ext = {};
+        if (!Array.isArray(f.ext.expenses)) f.ext.expenses = [];
+        if (!f.ext.visited || typeof f.ext.visited !== 'object') f.ext.visited = {};
+        return f.ext;
+      }
+      function logAct(kind, text, undo) { if (window.__logActivity) window.__logActivity({ kind: kind, text: text, undo: undo || null }); }
+      function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+      /* ----- 記帳 ----- */
+      function getRate() { try { var r = JSON.parse(lsGet('cm_rate') || 'null'); if (r && r.v > 0) return r; } catch (e) {} return { v: 0.95, at: 0, def: true }; }
+      function refreshRate() {
+        var r = getRate();
+        if (Date.now() - r.at < 6 * 3600 * 1000) return;
+        try {
+          fetch('https://open.er-api.com/v6/latest/THB').then(function (x) { return x.json(); }).then(function (j) {
+            if (j && j.rates && j.rates.TWD > 0) { lsSet('cm_rate', JSON.stringify({ v: Math.round(j.rates.TWD * 10000) / 10000, at: Date.now() })); if (localState.tab === 'expenses') renderView(false); }
+          }).catch(function () {});
+        } catch (e) {}
+      }
+      function expBalances() {
+        var list = ext().expenses, paid = {}, owe = {};
+        MEMBERS.forEach(function (m) { paid[m] = 0; owe[m] = 0; });
+        var total = 0;
+        list.forEach(function (x) {
+          var sp = (x.split && x.split.length) ? x.split : MEMBERS;
+          total += x.twd;
+          paid[x.paidBy] = (paid[x.paidBy] || 0) + x.twd;
+          sp.forEach(function (m) { owe[m] = (owe[m] || 0) + x.twd / sp.length; });
+        });
+        var bal = {}; MEMBERS.forEach(function (m) { bal[m] = (paid[m] || 0) - (owe[m] || 0); });
+        var cr = [], de = [];
+        MEMBERS.forEach(function (m) { if (bal[m] > 0.5) cr.push({ m: m, v: bal[m] }); else if (bal[m] < -0.5) de.push({ m: m, v: -bal[m] }); });
+        cr.sort(function (a, b) { return b.v - a.v; }); de.sort(function (a, b) { return b.v - a.v; });
+        var pay = [], i = 0, j = 0;
+        while (i < cr.length && j < de.length) {
+          var amt = Math.min(cr[i].v, de[j].v);
+          pay.push({ from: de[j].m, to: cr[i].m, v: amt });
+          cr[i].v -= amt; de[j].v -= amt;
+          if (cr[i].v < 0.5) i++; if (de[j].v < 0.5) j++;
+        }
+        return { total: total, paid: paid, owe: owe, bal: bal, pay: pay };
+      }
+      function renderExpenses() {
+        refreshRate();
+        var e = ext(), b = expBalances(), r = getRate();
+        var people = MEMBERS.map(function (m) {
+          var v = b.bal[m];
+          return '<div class="ex-p">' + avatarHtml(m, 28) + '<span class="ex-pn">' + esc(m) + '</span><span class="ex-pm">付 ' + money(b.paid[m]) + '・應分攤 ' + money(b.owe[m]) + '</span>' +
+            '<span class="ex-net ' + (v > 0.5 ? 'pos' : (v < -0.5 ? 'neg' : '')) + '">' + (v > 0.5 ? '應收 ' + money(v) : (v < -0.5 ? '應付 ' + money(-v) : '已平')) + '</span></div>';
+        }).join('');
+        var pay = b.pay.length ? b.pay.map(function (p) {
+          return '<div class="ex-pay">' + avatarHtml(p.from, 22) + '<b>' + esc(p.from) + '</b> → ' + avatarHtml(p.to, 22) + '<b>' + esc(p.to) + '</b><span>' + money(p.v) + '</span></div>';
+        }).join('') : '<div class="fl-empty">目前不需要互相結算。</div>';
+        var list = e.expenses.slice().reverse().map(function (x) {
+          var sp = (x.split && x.split.length) ? x.split : MEMBERS;
+          return '<div class="ex-item"><div class="ex-top"><b>' + esc(x.title) + '</b><span class="ex-amt">' + (x.cur === 'THB' ? '฿' + Math.round(x.amt).toLocaleString('en-US') + ' ≈ ' : '') + money(x.twd) + '</span></div>' +
+            '<div class="ex-sub">' + avatarHtml(x.paidBy, 18) + '<span>' + esc(x.paidBy) + ' 先付</span><span>分攤：' + (sp.length === MEMBERS.length ? '全部 5 人' : esc(sp.join('、'))) + '</span><span class="who-time" data-ts="' + esc(String(x.at)) + '">' + timeAgo(x.at) + '</span>' +
+            '<button type="button" class="pill danger" onclick="window.deleteExpense(\'' + x.id + '\')">刪除</button></div></div>';
+        }).join('') || '<div class="fl-empty">還沒有帳目，按右上角「+ 記一筆」。</div>';
+        return '<section class="card"><div class="section-header"><h2 class="section-title">記帳分帳</h2><button type="button" class="primary-btn" onclick="window.openExpenseModal()">+ 記一筆</button></div>' +
+          '<div class="ex-total"><div><span>總花費</span><b>' + money(b.total) + '</b></div><div><span>每人平均</span><b>' + money(b.total / MEMBERS.length) + '</b></div><div><span>1 泰銖 ≈</span><b>' + r.v + (r.def ? '（預設）' : '') + ' 台幣</b></div></div>' +
+          '<div class="ex-people">' + people + '</div></section>' +
+          '<section class="card"><div class="section-header"><h2 class="section-title">誰該給誰</h2></div>' + pay + '</section>' +
+          '<section class="card"><div class="section-header"><h2 class="section-title">帳目明細（' + e.expenses.length + '）</h2></div>' + list + '</section>';
+      }
+      window.openExpenseModal = function () {
+        var r = getRate();
+        openModal(
+          '<h3 class="modal-title">記一筆</h3>' +
+          '<div class="field"><label>品項</label><input id="exTitle" type="text" placeholder="例如：午餐、Grab、按摩" /></div>' +
+          '<div class="field"><label>金額</label><input id="exAmt" type="text" inputmode="decimal" placeholder="1200" /></div>' +
+          '<div class="field"><label>幣別</label><select id="exCur"><option value="THB">泰銖 THB</option><option value="TWD">台幣 TWD</option></select></div>' +
+          '<div class="field" id="exRateBox"><label>匯率（1 泰銖 = ? 台幣）</label><input id="exRate" type="text" inputmode="decimal" value="' + r.v + '" /></div>' +
+          '<div class="ex-prev" id="exPrev">≈ NT$0</div>' +
+          '<div class="field"><label>誰先付</label><select id="exPaid">' + MEMBERS.map(function (m) { return '<option value="' + esc(m) + '"' + (m === currentUser() ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('') + '</select></div>' +
+          '<div class="field"><label>誰要分攤</label><div class="ex-split">' + MEMBERS.map(function (m) { return '<label class="ex-chk"><input type="checkbox" value="' + esc(m) + '" checked /> ' + esc(m) + '</label>'; }).join('') + '</div></div>' +
+          '<div class="modal-actions"><button type="button" class="pill" onclick="window.closeModal()">取消</button><button type="button" class="primary-btn" id="exSave">儲存並同步</button></div>'
+        );
+        var calc = function () {
+          var cur = fe('exCur').value, a = fnum(fe('exAmt').value), rt = fnum(fe('exRate').value) || 0;
+          fe('exRateBox').style.display = cur === 'THB' ? '' : 'none';
+          fe('exPrev').textContent = '≈ ' + money(cur === 'THB' ? a * rt : a);
+        };
+        ['exAmt', 'exCur', 'exRate'].forEach(function (id) { fe(id).oninput = calc; fe(id).onchange = calc; });
+        calc();
+        fe('exSave').onclick = function () {
+          var title = fv('exTitle'), a = fnum(fe('exAmt').value), cur = fe('exCur').value, rt = fnum(fe('exRate').value);
+          if (!title) { toast('請輸入品項'); return; }
+          if (!(a > 0)) { toast('請輸入金額'); return; }
+          if (cur === 'THB' && !(rt > 0)) { toast('請輸入匯率'); return; }
+          var sp = [].slice.call(document.querySelectorAll('.ex-split input:checked')).map(function (x) { return x.value; });
+          if (!sp.length) { toast('至少選一位分攤'); return; }
+          var x = { id: uid('ex'), title: title, amt: a, cur: cur, rate: cur === 'THB' ? rt : 1, twd: cur === 'THB' ? a * rt : a, paidBy: fe('exPaid').value, split: sp, by: currentUser(), at: new Date().toISOString() };
+          ext().expenses.push(x);
+          if (cur === 'THB') lsSet('cm_rate', JSON.stringify({ v: rt, at: Date.now() }));
+          logAct('expense-add', '記了一筆「' + title + '」' + money(x.twd));
+          closeModal(); flSave('已記帳');
+        };
+      };
+      window.deleteExpense = function (id) {
+        var e = ext(), x = e.expenses.filter(function (y) { return y.id === id; })[0]; if (!x) return;
+        e.expenses = e.expenses.filter(function (y) { return y.id !== id; });
+        logAct('expense-del', '刪除了帳目「' + x.title + '」', { kind: 'expense', item: x });
+        flSave('已刪除帳目');
+      };
+
+      /* ----- 今天模式 ----- */
+      function todayIndex() {
+        var n = window.__todayOverride ? new Date(window.__todayOverride + 'T12:00:00') : new Date();
+        var d0 = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+        var i = Math.round((d0 - TRIP_START) / 86400000);
+        return (i >= 0 && i < sharedData.itinerary.length) ? i : -1;
+      }
+      function vKey(day, s, i) { return day.day + ':' + (s.sid || i); }
+      function nextStopIdx(di) {
+        var day = sharedData.itinerary[di]; if (!day) return -1;
+        var vis = ext().visited;
+        for (var i = 0; i < day.spots.length; i++) if (!vis[vKey(day, day.spots[i], i)]) return i;
+        return -1;
+      }
+      function navUrl(s) {
+        var dest = hasCoords(s) ? (s.lat + ',' + s.lng) : (s.query || s.name || '');
+        return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dest) + '&travelmode=driving&dir_action=navigate';
+      }
+      function grabUrl(s) {
+        return hasCoords(s) ? ('grab://open?screenType=BOOKING&dropOffLatitude=' + s.lat + '&dropOffLongitude=' + s.lng + '&dropOffName=' + encodeURIComponent(s.name || '')) : 'grab://open?screenType=BOOKING';
+      }
+      function todayBarHtml(di) {
+        var day = sharedData.itinerary[di]; if (!day) return '';
+        var ni = nextStopIdx(di);
+        if (ni < 0) return '<div class="td-bar"><span class="td-badge">今天</span><span>今天的行程都完成了 🎉</span><button type="button" class="pill" onclick="window.resetVisited(' + di + ')">重新開始</button></div>';
+        var s = day.spots[ni];
+        return '<div class="td-bar"><span class="td-badge">今天</span><span class="td-next">下一站 <b>' + esc(s.name) + '</b></span>' +
+          '<span class="td-btns"><a class="pill" href="' + navUrl(s) + '" target="_blank" rel="noopener noreferrer">🧭 導航</a>' +
+          '<a class="pill" href="' + grabUrl(s) + '">🚕 Grab</a>' +
+          '<button type="button" class="pill" onclick="window.markVisited(' + di + ',' + ni + ')">✓ 到了</button></span></div>';
+      }
+      window.markVisited = function (di, i) {
+        var day = sharedData.itinerary[di], s = day && day.spots[i]; if (!s) return;
+        ext().visited[vKey(day, s, i)] = currentUser();
+        flSave('已到達：' + s.name);
+      };
+      window.resetVisited = function (di) {
+        var day = sharedData.itinerary[di]; if (!day) return;
+        var vis = ext().visited;
+        Object.keys(vis).forEach(function (k) { if (k.indexOf(day.day + ':') === 0) delete vis[k]; });
+        flSave('已重設今天進度');
+      };
+      var __todayJumped = false;
+      function autoTodayOnce() {
+        if (__todayJumped) return;
+        __todayJumped = true;
+        var t = todayIndex();
+        if (t >= 0) localState.dayIndex = t;
+      }
+      function todayCardHtml() {
+        var t = todayIndex(); if (t < 0) return '';
+        var day = sharedData.itinerary[t];
+        return '<section class="card td-card"><div class="section-header"><h2 class="section-title">今天・Day ' + esc(String(day.day)) + '</h2><button type="button" class="pill" onclick="window.switchTab(\'itinerary\')">看全日行程</button></div>' +
+          '<div class="td-title">' + esc(autoDayTitle(day.spots, day)) + '</div>' + todayBarHtml(t) + '</section>';
+      }
+
+      /* ----- 清邁天氣（Open-Meteo，免費免金鑰） ----- */
+      var WX_ICON = { 0: '☀️', 1: '🌤️', 2: '⛅', 3: '☁️', 45: '🌫️', 48: '🌫️', 51: '🌦️', 53: '🌦️', 55: '🌧️', 61: '🌧️', 63: '🌧️', 65: '🌧️', 80: '🌦️', 81: '🌧️', 82: '⛈️', 95: '⛈️', 96: '⛈️', 99: '⛈️' };
+      function wxIcon(c) { return WX_ICON[c] || '🌡️'; }
+      function wxLoad() {
+        try { var c = JSON.parse(lsGet('cm_wx') || 'null'); if (c && c.d && !window.__wx) window.__wx = c; } catch (e) {}
+        if (window.__wx && Date.now() - window.__wx.at < 30 * 60000) return;
+        if (window.__wxBusy) return; window.__wxBusy = 1;
+        var u1 = 'https://api.open-meteo.com/v1/forecast?latitude=18.7883&longitude=98.9853&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FBangkok&forecast_days=7';
+        var u2 = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=18.7883&longitude=98.9853&current=us_aqi';
+        Promise.all([fetch(u1).then(function (r) { return r.json(); }), fetch(u2).then(function (r) { return r.json(); }).catch(function () { return null; })]).then(function (rs) {
+          window.__wxBusy = 0;
+          if (!rs[0] || !rs[0].daily) return;
+          window.__wx = { at: Date.now(), d: rs[0], aqi: rs[1] && rs[1].current ? rs[1].current.us_aqi : null };
+          lsSet('cm_wx', JSON.stringify(window.__wx));
+          var app = document.getElementById('mainApp');
+          if (localState.tab === 'overview' && app && app.style.display === 'block') renderView(false);
+        }).catch(function () { window.__wxBusy = 0; });
+      }
+      function weatherCardHtml() {
+        wxLoad();
+        var w = window.__wx;
+        var body;
+        if (!w) body = '<div class="fl-empty">天氣載入中…（需要網路）</div>';
+        else {
+          var d = w.d, cur = d.current || {};
+          var days = d.daily.time.map(function (t, i) {
+            return '<div class="wx-d"><span>' + t.slice(5).replace('-', '/') + '</span><span class="wx-i">' + wxIcon(d.daily.weather_code[i]) + '</span><b>' + Math.round(d.daily.temperature_2m_max[i]) + '°</b><span>' + Math.round(d.daily.temperature_2m_min[i]) + '°</span><span class="wx-r">☔' + (d.daily.precipitation_probability_max[i] || 0) + '%</span></div>';
+          }).join('');
+          var aq = w.aqi != null ? (w.aqi <= 50 ? '良好' : (w.aqi <= 100 ? '普通' : (w.aqi <= 150 ? '對敏感族群不佳' : '不健康，建議戴口罩'))) : '';
+          body = '<div class="wx-now"><span class="wx-big">' + wxIcon(cur.weather_code) + ' ' + Math.round(cur.temperature_2m) + '°C</span>' + (aq ? '<span class="wx-aqi">空氣品質 AQI ' + w.aqi + '・' + aq + '</span>' : '') + '</div><div class="wx-days">' + days + '</div>';
+        }
+        return '<section class="card"><div class="section-header"><h2 class="section-title">清邁天氣</h2><span class="meta-badge">' + (w ? timeAgo(w.at) + '更新' : '') + '</span></div>' + body +
+          '<div class="wx-tip">3 月是清邁燒山季，PM2.5 可能偏高、天氣炎熱乾燥，建議帶口罩和防曬。</div></section>';
+      }
+
+      /* ----- 行程留言與表情 ----- */
+      var REACTS = ['👍', '❤️', '😋', '🔥'];
+      function spotSocialHtml(s, idx, di) {
+        var rc = s.reacts || {};
+        var chips = REACTS.map(function (em) {
+          var who = rc[em] ? Object.keys(rc[em]) : [], mine = rc[em] && rc[em][currentUser()];
+          return '<button type="button" class="rx' + (mine ? ' on' : '') + '" title="' + esc(who.join('、')) + '" onclick="event.stopPropagation();window.reactSpot(' + idx + ',\'' + em + '\')">' + em + (who.length ? ' ' + who.length : '') + '</button>';
+        }).join('');
+        var cm = Array.isArray(s.comments) ? s.comments.length : 0;
+        var ni = (todayIndex() === di) ? nextStopIdx(di) : -2;
+        return '<div class="tl-social">' + chips + '<button type="button" class="rx" onclick="event.stopPropagation();window.openSpotComments(' + idx + ')">💬 ' + (cm || '') + '</button>' +
+          (ni === idx ? '<button type="button" class="rx go" onclick="event.stopPropagation();window.markVisited(' + di + ',' + idx + ')">✓ 到了</button>' : '') + '</div>';
+      }
+      window.reactSpot = function (idx, em) {
+        var s = sharedData.itinerary[localState.dayIndex].spots[idx]; if (!s) return;
+        if (!s.reacts) s.reacts = {};
+        if (!s.reacts[em]) s.reacts[em] = {};
+        var me = currentUser();
+        if (s.reacts[em][me]) delete s.reacts[em][me]; else s.reacts[em][me] = 1;
+        flSave();
+      };
+      window.openSpotComments = function (idx) {
+        var s = sharedData.itinerary[localState.dayIndex].spots[idx]; if (!s) return;
+        var cm = Array.isArray(s.comments) ? s.comments : [];
+        openModal(
+          '<h3 class="modal-title">' + esc(s.name) + '・討論</h3>' +
+          '<div class="cm-list">' + (cm.length ? cm.map(function (c) {
+            return '<div class="cm-item">' + avatarHtml(c.by, 22) + '<div><b>' + esc(c.by) + '</b> <span class="cm-t">' + esc(timeAgo(c.at)) + '</span><div>' + esc(c.text) + '</div></div></div>';
+          }).join('') : '<div class="fl-empty">還沒有留言。</div>') + '</div>' +
+          '<div class="field"><label>新留言</label><input id="scText" type="text" placeholder="想去？想吃什麼？" /></div>' +
+          '<div class="modal-actions"><button type="button" class="pill" onclick="window.closeModal()">關閉</button><button type="button" class="primary-btn" id="scSave">送出</button></div>'
+        );
+        var di = localState.dayIndex;
+        fe('scSave').onclick = function () {
+          var t = fv('scText'); if (!t) { toast('請輸入留言'); return; }
+          var sp = sharedData.itinerary[di].spots[idx]; if (!sp) return;
+          if (!Array.isArray(sp.comments)) sp.comments = [];
+          sp.comments.push({ by: currentUser(), text: t, at: new Date().toISOString() });
+          logAct('spot-comment', '在「' + sp.name + '」留言：' + t.slice(0, 20));
+          closeModal(); flSave();
+        };
+      };
+
+      /* ----- 刪除還原 ----- */
+      function undoExists(u) {
+        if (!u || !u.item) return true;
+        var it = u.item;
+        if (u.kind === 'spot') return sharedData.itinerary.some(function (d) { return d.spots.some(function (s) { return s.sid && s.sid === it.sid; }); });
+        if (u.kind === 'hotel') return (sharedData.hotels || []).some(function (h) { return h.id === it.id; });
+        if (u.kind === 'check') return (sharedData.checklist || []).some(function (c) { return c.id === it.id; });
+        if (u.kind === 'expense') return ext().expenses.some(function (x) { return x.id === it.id; });
+        return true;
+      }
+      window.restoreActivity = function (aid) {
+        var a = (window.__activity || []).filter(function (x) { return x.id === aid; })[0];
+        if (!a || !a.undo || undoExists(a.undo)) { toast('已經還原過了'); return; }
+        var u = a.undo, it = JSON.parse(JSON.stringify(u.item)), label = '';
+        if (u.kind === 'spot') {
+          var day = sharedData.itinerary.filter(function (d) { return d.day === u.day; })[0] || sharedData.itinerary[0];
+          if (/^spot-/.test(it.photoId || '')) { delete it.photoId; delete it.hasPhoto; }
+          day.spots.push(it); recalcDayTravelTimes(day); label = it.name;
+        } else if (u.kind === 'hotel') { sharedData.hotels.push(it); label = it.name; }
+        else if (u.kind === 'check') { sharedData.checklist.push(it); label = it.text; }
+        else if (u.kind === 'expense') { ext().expenses.push(it); label = it.title; }
+        else return;
+        persistAndSync('已還原「' + label + '」');
+        closeModal(); renderView(false);
+      };
+
+      /* ----- 通知（App 開著或在背景時，用手機系統通知提醒） ----- */
+      window.notifyEnabled = function () { return lsGet('cm_notify') === '1' && typeof Notification !== 'undefined' && Notification.permission === 'granted'; };
+      window.toggleNotify = function () {
+        if (typeof Notification === 'undefined') { toast('這個瀏覽器不支援通知（iPhone 需先加入主畫面）'); return; }
+        if (lsGet('cm_notify') === '1') { lsSet('cm_notify', '0'); toast('已關閉手機通知'); window.openActivityModal(); return; }
+        Notification.requestPermission().then(function (p) {
+          if (p === 'granted') { lsSet('cm_notify', '1'); toast('已開啟手機通知'); } else toast('沒有取得通知權限，請到手機設定開啟');
+          window.openActivityModal();
+        });
+      };
+      window.__osNotify = function (a) {
+        try {
+          if (!window.notifyEnabled() || !document.hidden) return;
+          var opt = { body: a.text, icon: './icon-192.JPG', tag: 'cm-act' };
+          if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(function (r) { r.showNotification('泰麻煩 ' + a.who, opt); });
+          else new Notification('泰麻煩 ' + a.who, opt);
+        } catch (e) {}
+      };
+
+      try {
+        if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('./sw.js').catch(function () {});
+      } catch (e) {}
       function toast(msg) {
         var el = document.getElementById('toast');
         if (!el) return;
@@ -3728,6 +4121,7 @@ window.openEditHotelModal = function (hotelId) {
       }
 
       function renderItinerary() {
+        autoTodayOnce();
         var day = sharedData.itinerary[localState.dayIndex] || sharedData.itinerary[0];
         var spots = Array.isArray(day.spots) ? day.spots : [];
         var fullRouteUrl = buildFullDayRouteUrl(spots);
@@ -3751,6 +4145,7 @@ window.openEditHotelModal = function (hotelId) {
             '<div class="tl-title">' + esc(autoDayTitle(spots, day)) + '</div>' +
             '<div class="tl-chips">' + chips + '</div>' +
             '<div class="ov-box">' + dayOverviewHtml(spots) + '</div>' +
+            (todayIndex() === localState.dayIndex ? todayBarHtml(localState.dayIndex) : '') +
             '<div class="tl-head-actions">' +
               '<a class="tl-route-all" href="' + fullRouteUrl + '" target="_blank" rel="noopener noreferrer">🗺️ 全日路線</a>' +
               '<button type="button" class="primary-btn" onclick="window.openAddSpotModal()">+ 新增行程</button>' +
@@ -3775,7 +4170,7 @@ window.openEditHotelModal = function (hotelId) {
               '<button type="button" class="it-mini-pill" onclick="event.stopPropagation();window.autoPhotoSpot(' + localState.dayIndex + ',' + idx + ')">🔎 自動找</button>';
 
           var stop =
-            '<div class="tl-row' + (idx === localState.spotIndex ? ' active' : '') + (isFirst ? ' first' : '') + '" onclick="window.selectSpot(' + idx + ')">' +
+            '<div class="tl-row' + (idx === localState.spotIndex ? ' active' : '') + (isFirst ? ' first' : '') + ((todayIndex() === localState.dayIndex && nextStopIdx(localState.dayIndex) === idx) ? ' next' : '') + '" onclick="window.selectSpot(' + idx + ')">' +
               '<div class="tl-time">' + (s.time ? esc(s.time) : '') + '</div>' +
               '<div class="tl-rail"><div class="tl-node">' + (idx + 1) + '</div></div>' +
               '<div class="tl-card">' +
@@ -3785,6 +4180,7 @@ window.openEditHotelModal = function (hotelId) {
                     '<div class="tl-note">' + esc(s.note) + '</div>' +
                   '</div>' + thumb +
                 '</div>' +
+                spotSocialHtml(s, idx, localState.dayIndex) +
                 '<div class="tl-actions">' +
                   '<button type="button" class="it-mini-pill" onclick="event.stopPropagation();window.openEditSpotModal(' + idx + ')">編輯</button>' +
                   '<button type="button" class="it-mini-pill danger" onclick="event.stopPropagation();window.confirmDeleteSpotModal(' + idx + ')">移除</button>' +
@@ -4067,33 +4463,80 @@ window.openEditHotelModal = function (hotelId) {
       window.executeRemoveSpot = window.deleteSpot;
 
       function renderChecklist() {
-        var rows = sharedData.checklist.map(function (item) {
+        var me = currentUser();
+        var shared = [], each = [];
+        sharedData.checklist.forEach(function (item) { (item.scope === 'each' ? each : shared).push(item); });
+        var rowShared = shared.map(function (item) {
           var byText = item.createdBy ? whoChip(item.updatedBy || item.createdBy, item.updatedAt) : '';
           return (
             '<div class="check-row">' +
               '<label class="check-label ' + (item.done ? 'done' : '') + '">' +
                 '<input type="checkbox" ' + (item.done ? 'checked' : '') + ' onchange="window.toggleCheck(\'' + item.id + '\')" />' +
-                '<div>' +
-                  '<span class="check-text">' + esc(item.text) + '</span>' +
-                  (byText ? '<span class="check-by">' + byText + '</span>' : '') +
-                '</div>' +
+                '<div><span class="check-text">' + esc(item.text) + '</span>' + (byText ? '<span class="check-by">' + byText + '</span>' : '') + '</div>' +
               '</label>' +
               '<button type="button" class="pill danger" onclick="window.deleteCheck(\'' + item.id + '\')">刪除</button>' +
             '</div>'
           );
         }).join('');
-
+        var rowEach = each.map(function (item) {
+          var db = item.doneBy || {}, mine = !!db[me], n = Object.keys(db).length;
+          var who = MEMBERS.map(function (m) { return '<span class="ck-av' + (db[m] ? ' on' : '') + '" title="' + esc(m) + '">' + avatarHtml(m, 20) + '</span>'; }).join('');
+          return (
+            '<div class="check-row">' +
+              '<label class="check-label ' + (mine ? 'done' : '') + '">' +
+                '<input type="checkbox" ' + (mine ? 'checked' : '') + ' onchange="window.toggleCheckEach(\'' + item.id + '\')" />' +
+                '<div><span class="check-text">' + esc(item.text) + '</span><span class="check-by"><span class="ck-n">' + n + '/' + MEMBERS.length + ' 已完成</span><span class="ck-avs">' + who + '</span></span></div>' +
+              '</label>' +
+              '<button type="button" class="pill danger" onclick="window.deleteCheck(\'' + item.id + '\')">刪除</button>' +
+            '</div>'
+          );
+        }).join('');
         return (
           '<section class="card">' +
-            '<div class="section-header">' +
-              '<h2 class="section-title">行前檢查清單（共用）</h2>' +
-              '<button type="button" class="primary-btn" onclick="window.openAddCheckModal()">+ 新增</button>' +
-            '</div>' +
-            (rows || '<div style="font-size:13px;color:var(--muted);">目前沒有項目，點擊右上角新增。</div>') +
+            '<div class="section-header"><h2 class="section-title">共用清單</h2>' +
+              '<button type="button" class="primary-btn" onclick="window.openAddCheckModal()">+ 新增</button></div>' +
+            (rowShared || '<div style="font-size:13px;color:var(--muted);">目前沒有共用項目。</div>') +
+          '</section>' +
+          '<section class="card">' +
+            '<div class="section-header"><h2 class="section-title">每人各自打勾</h2>' +
+              '<button type="button" class="primary-btn" onclick="window.openAddCheckEachModal()">+ 新增</button></div>' +
+            '<div style="font-size:12px;color:var(--muted);margin-bottom:6px;">像護照、充電器、個人藥品，每個人要各自確認。</div>' +
+            (rowEach || '<div style="font-size:13px;color:var(--muted);">目前沒有個人項目。</div>') +
           '</section>'
         );
       }
 
+      window.toggleCheckEach = function (id) {
+        var me = currentUser();
+        for (var i = 0; i < sharedData.checklist.length; i++) {
+          var c = sharedData.checklist[i];
+          if (c.id === id) {
+            if (!c.doneBy) c.doneBy = {};
+            if (c.doneBy[me]) delete c.doneBy[me]; else c.doneBy[me] = 1;
+            break;
+          }
+        }
+        persistAndSync();
+        renderView();
+      };
+
+      window.openAddCheckEachModal = function () {
+        openModal(
+          '<h3 class="modal-title">新增個人項目</h3>' +
+          '<div class="field"><label>項目內容（每人各自打勾）</label><input id="newCheckEachInput" type="text" placeholder="例如：護照 / 充電器" /></div>' +
+          '<div class="modal-actions"><button type="button" class="pill" onclick="window.closeModal()">取消</button>' +
+          '<button type="button" class="primary-btn" onclick="window.confirmAddCheckEach()">新增</button></div>'
+        );
+      };
+
+      window.confirmAddCheckEach = function () {
+        var val = (document.getElementById('newCheckEachInput').value || '').trim();
+        if (!val) { toast('請輸入項目內容'); return; }
+        sharedData.checklist.push({ id: uid('c'), text: val, done: false, scope: 'each', doneBy: {}, createdBy: currentUser() });
+        persistAndSync('已新增個人項目並同步');
+        closeModal();
+        renderView();
+      };
       window.toggleCheck = function (id) {
         for (var i = 0; i < sharedData.checklist.length; i++) {
           if (sharedData.checklist[i].id === id) {
@@ -4489,6 +4932,8 @@ window.closeLightbox = function () {
             container.innerHTML = renderChecklist();
           } else if (localState.tab === 'hotels') {
             container.innerHTML = renderHotels();
+          } else if (localState.tab === "expenses") {
+            container.innerHTML = renderExpenses();
           }
         } catch (err) {
           console.error('renderView error:', err);
@@ -4850,14 +5295,24 @@ window.closeLightbox = function () {
 
         onSnap(collection(db, 'trips', ROOM_ID, 'members'), (snap) => {
           const m = {};
-          snap.forEach((d) => { const v = d.data(); if (v && v.photo) m[d.id] = v.photo; });
+          const mood = {};
+          snap.forEach((d) => {
+            const v = d.data();
+            if (v && v.photo) m[d.id] = v.photo;
+            if (v && v.mood) mood[d.id] = { text: v.mood, at: v.moodAt && v.moodAt.toMillis ? v.moodAt.toMillis() : Date.now() };
+          });
+          window.__memberMood = mood;
           window.__memberPhotos = m;
           if (typeof window.__onMembers === 'function') window.__onMembers();
         });
         window.__saveMemberPhoto = (role, dataUrl) =>
           setDoc(doc(db, 'trips', ROOM_ID, 'members', role), {
             role, photo: dataUrl || '', updatedAt: serverTimestamp()
-          }).catch((e) => console.error('member photo error:', e));
+          }, { merge: true }).catch((e) => console.error('member photo error:', e));
+        window.__saveMood = (role, text) =>
+          setDoc(doc(db, 'trips', ROOM_ID, 'members', role), {
+            role, mood: text || '', moodAt: serverTimestamp()
+          }, { merge: true }).catch((e) => console.error('mood error:', e));
 
         const actCol = collection(db, 'trips', ROOM_ID, 'activity');
         window.__logActivity = (a) =>
