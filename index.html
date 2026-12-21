@@ -7165,12 +7165,12 @@ var SL = [
           try {
             const mref = docRef(db, 'trips', ROOM_ID, 'meta', 'reset');
             const ms = await getD(mref);
-            if (ms.exists() && ms.data() && ms.data().id === 'a1') return;
-            await setD(mref, { id: 'a1', at: Date.now() });
+            if (ms.exists() && ms.data() && ms.data().id === 'a2') return;
+            await setD(mref, { id: 'a2', at: Date.now() });
             const s = await getDocs(actCol); const ps = [];
             s.forEach((x) => ps.push(deleteDoc(x.ref)));
             const ms2 = await getDocs(collection(db, 'trips', ROOM_ID, 'members'));
-            ms2.forEach((x) => ps.push(setD(x.ref, { mood: '', moodAt: null, claimedBy: '', claimRv: 'c1' }, { merge: true })));
+            ms2.forEach((x) => ps.push(setD(x.ref, { mood: '', moodAt: null, photo: '', claimedBy: '', claimRv: 'c1' }, { merge: true })));
             await Promise.all(ps);
           } catch (e) { console.warn('reset skipped:', e); }
         })();
