@@ -888,7 +888,7 @@
       text-decoration: none;
     }
 
-    /* 站點間「步行 / 汽車」切換膠囊 */
+    /* 站點間「步行 / 開車」切換膠囊 */
     .mode-switch-group {
       display: inline-flex;
       align-items: center;
@@ -2194,9 +2194,9 @@
           if (dMin >= 60) {
             var dH = Math.floor(dMin / 60);
             var dM = dMin % 60;
-            return dM > 0 ? ('約 ' + dH + ' 小時 ' + dM + ' 分・汽車') : ('約 ' + dH + ' 小時・汽車');
+            return dM > 0 ? ('約 ' + dH + ' 小時 ' + dM + ' 分・開車') : ('約 ' + dH + ' 小時・開車');
           }
-          return '約 ' + dMin + ' 分・汽車';
+          return '約 ' + dMin + ' 分・開車';
         }
 
         if (km < 2) {
@@ -2241,7 +2241,7 @@
           day.spots[idx].travelMode = mode === 'walking' ? 'walking' : 'driving';
           day.spots[idx].updatedBy = currentUser();
           recalcDayTravelTimes(day);
-          persistAndSync('已切換為' + (mode === 'walking' ? '步行' : '汽車') + '並重算時間');
+          persistAndSync('已切換為' + (mode === 'walking' ? '步行' : '開車') + '並重算時間');
           renderView(false);
         } catch (err) {
           console.error('setSpotTravelMode error:', err);
@@ -2856,7 +2856,7 @@
         if (!d) { d = 'd' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); lsSet('cm_dev', d); }
         return d;
       }
-      (function () { try { if (lsGet('cm_claim_rv') !== 'c1') { lsSet('cm_locked', '0'); lsSet('cm_claimed_ok', '0'); try { localStorage.removeItem('chiangmai_role'); } catch (e) {} lsSet('cm_claim_rv', 'c1'); } } catch (e) {} })();
+      (function () { try { if (lsGet('cm_claim_rv') !== 'c2') { lsSet('cm_locked', '0'); lsSet('cm_claimed_ok', '0'); try { localStorage.removeItem('chiangmai_role'); } catch (e) {} lsSet('cm_claim_rv', 'c2'); } } catch (e) {} })();
       function isLocked() { return lsGet('cm_locked') === '1' && !!lsGet('chiangmai_role'); }
       function lgMsg(t) { var e = document.getElementById('lgMsg'); if (e) { e.textContent = t || ''; e.style.display = t ? 'block' : 'none'; } }
       function fillLoginAvatars() {
@@ -2967,8 +2967,7 @@
 
       var TP_MODES = {
         walking:   { ico: '🚶', name: '步行' },
-        driving:   { ico: '🚗', name: '汽車' },
-        charter:   { ico: '🚐', name: '包車' },
+        driving:   { ico: '🚗', name: '開車' },
         songthaew: { ico: '🛻', name: '雙條車' },
         bike:      { ico: '🛵', name: '機車' },
         transit:   { ico: '🚌', name: '大眾運輸' },
@@ -3002,7 +3001,7 @@
       function transportOptions(a, b) {
         var km = haversineKm(a.lat, a.lng, b.lat, b.lng);
         var ra = regionOf(a.lat, a.lng), rb = regionOf(b.lat, b.lng);
-        var road = km * 1.3;
+        var road = km * ((ra === 'TW' && km > 15) ? 1.42 : 1.3);
         var opts = [];
         if (ra !== rb || km > 700) {
           opts.push({ mode: 'flight', min: roundMin(40 + km / 780 * 60 + 20), label: '飛機' });
@@ -3011,9 +3010,8 @@
         var th = ra === 'TH';
         if (km <= (th ? 3.5 : 3)) opts.push({ mode: 'walking', min: roundMin(km * 1.25 / 4.5 * 60), label: '步行' });
         if (km <= 450) {
-          var drv = road <= 20 ? road / 22 * 60 + (th ? 5 : 4) : 8 + road / (th ? 55 : 75) * 60;
-          opts.push({ mode: 'driving', min: roundMin(drv), label: '汽車' });
-          if (km >= 2) opts.push({ mode: 'charter', min: roundMin(drv + 3), label: '包車' });
+          var drv = road <= 20 ? road / 22 * 60 + (th ? 5 : 4) : (th ? 8 + road / 55 * 60 : 5 + road / 100 * 60);
+          opts.push({ mode: 'driving', min: roundMin(drv), label: '開車' });
         }
         if (th && km >= 0.8 && km <= 12) opts.push({ mode: 'songthaew', min: roundMin(8 + road / 15 * 60), label: '雙條車' });
         if (th && km >= 0.8 && km <= 40) opts.push({ mode: 'bike', min: roundMin(2 + road / 26 * 60), label: '機車' });
@@ -3111,7 +3109,7 @@
       function legPlan(s, nxt) {
         if (!hasCoords(s) || !hasCoords(nxt)) return null;
         var p = transportOptions(s, nxt);
-        var want = s.travelMode || 'auto';
+        var want = s.travelMode === 'charter' ? 'driving' : (s.travelMode || 'auto');
         var ok = p.opts.some(function (o) { return o.mode === want; });
         p.sel = ok ? want : p.rec;
         p.auto = !ok;
@@ -3153,7 +3151,7 @@
       /* 全日總覽：每種交通整天要花多久（像 Google 地圖頂端的交通列） */
       function dayModeTotals(spots) {
         var out = {}, legs = 0;
-        var order = ['driving', 'charter', 'bike', 'transit', 'walking', 'songthaew', 'flight'];
+        var order = ['driving', 'bike', 'transit', 'walking', 'songthaew', 'flight'];
         order.forEach(function (m) { out[m] = 0; });
         var fail = {}, sup = {};
         for (var i = 0; i < spots.length - 1; i++) {
@@ -4498,7 +4496,7 @@ window.openEditHotelModal = function (hotelId) {
                 '<button type="button" class="it-time-pill" style="margin-left:0;" onclick="event.stopPropagation();window.openEditSpotModal(' + idx + ')">' + durLabel + '</button>' +
                 '<div class="mode-switch-group">' +
                   '<button type="button" class="mode-btn ' + (curMode === 'walking' ? 'active' : '') + '" onclick="event.stopPropagation();window.setSpotTravelMode(' + idx + ', \'walking\')">🚶 步行</button>' +
-                  '<button type="button" class="mode-btn ' + (curMode === 'driving' ? 'active' : '') + '" onclick="event.stopPropagation();window.setSpotTravelMode(' + idx + ', \'driving\')">🚗 汽車</button>' +
+                  '<button type="button" class="mode-btn ' + (curMode === 'driving' ? 'active' : '') + '" onclick="event.stopPropagation();window.setSpotTravelMode(' + idx + ', \'driving\')">🚗 開車</button>' +
                 '</div>' +
                 '<a class="it-route-link" href="' + routeHref + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🗺️ 路線圖</a>';
             }
@@ -4582,7 +4580,7 @@ window.openEditHotelModal = function (hotelId) {
             '<div class="modal-mode-row">' +
               '<button type="button" class="modal-mode-btn active" data-mode="auto" onclick="window.selectModalTravelMode(\'auto\')">自動</button>' +
               '<button type="button" class="modal-mode-btn" data-mode="walking" onclick="window.selectModalTravelMode(\'walking\')">🚶 步行</button>' +
-              '<button type="button" class="modal-mode-btn" data-mode="driving" onclick="window.selectModalTravelMode(\'driving\')">🚗 汽車</button>' +
+              '<button type="button" class="modal-mode-btn" data-mode="driving" onclick="window.selectModalTravelMode(\'driving\')">🚗 開車</button>' +
             '</div>' +
             '<input id="spNextDur" type="text" placeholder="將依相鄰兩站距離自動帶入" />' +
           '</div>' +
@@ -4653,7 +4651,7 @@ window.openEditHotelModal = function (hotelId) {
             '<div class="modal-mode-row">' +
               '<button type="button" class="modal-mode-btn ' + (modalTravelMode === 'auto' ? 'active' : '') + '" data-mode="auto" onclick="window.selectModalTravelMode(\'auto\')">自動</button>' +
               '<button type="button" class="modal-mode-btn ' + (modalTravelMode === 'walking' ? 'active' : '') + '" data-mode="walking" onclick="window.selectModalTravelMode(\'walking\')">🚶 步行</button>' +
-              '<button type="button" class="modal-mode-btn ' + (modalTravelMode === 'driving' ? 'active' : '') + '" data-mode="driving" onclick="window.selectModalTravelMode(\'driving\')">🚗 汽車</button>' +
+              '<button type="button" class="modal-mode-btn ' + (modalTravelMode === 'driving' ? 'active' : '') + '" data-mode="driving" onclick="window.selectModalTravelMode(\'driving\')">🚗 開車</button>' +
             '</div>' +
             '<input id="spNextDur" type="text" value="' + esc(s.nextDuration || '') + '" placeholder="選取地點後自動帶入" />' +
           '</div>' +
@@ -5373,7 +5371,7 @@ window.closeLightbox = function () {
       return { lv: lv, cur: cur, need: need(lv) };
     }
     function titleOf(lv) { var t = TITLES[0][1]; TITLES.forEach(function (x) { if (lv >= x[0]) t = x[1]; }); return t; }
-    var store = {}, RESET_ID = 'r20261221c';
+    var store = {}, RESET_ID = 'r20261221d';
     function blank() { return { v: 1, rv: RESET_ID, ts: 0, exp: 0, last: '', streak: 0, day: '', dayExp: {}, mins: 0, plays: {}, best: {}, adj: {}, base: null, fort: null, dex: [], quiz: null, mvp: null, tasks: {} }; }
     function lsKey(r) { return 'cm_rpg_' + r; }
     function getRemote(r) { var x = window.__rpgData && window.__rpgData[r]; return (x && x.rv === RESET_ID) ? x : null; }
@@ -5602,9 +5600,9 @@ window.closeLightbox = function () {
       fortune: { n: '今日求籤', u: '枚護符', v: function (x) { return (x.dex || []).filter(function (i) { return i < 9; }).length; } }
     };
     var BTITLES = [
-      ['tetris', 3000, '方塊工匠'], ['tetris', 10000, '方塊大師'],
-      ['snakec', 200, '蛇行高手'], ['snakec', 400, '貪食蛇王'],
-      ['bbq', 500, '夜市烤肉師'], ['bbq', 900, '烤肉之神'],
+      ['tetris', 6000, '方塊工匠'], ['tetris', 20000, '方塊大師'],
+      ['snakec', 600, '蛇行高手'], ['snakec', 1200, '貪食蛇王'],
+      ['bbq', 1500, '夜市烤肉師'], ['bbq', 3000, '烤肉之神'],
       ['quiz', 30, '清邁小百科'], ['quiz', 100, '清邁活字典'],
       ['fortune', 5, '護符行者'], ['fortune', 9, '護符收藏家']
     ];
@@ -5637,12 +5635,12 @@ window.closeLightbox = function () {
     (function () { if (!document.getElementById('tRbw')) { var d = document.createElement('div'); d.id = 'tRbw'; d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; d.innerHTML = '<svg width="0" height="0"><defs><linearGradient id="rbw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6d6d"/><stop offset=".25" stop-color="#ffd54a"/><stop offset=".5" stop-color="#6dff9c"/><stop offset=".75" stop-color="#4de3ff"/><stop offset="1" stop-color="#c06dff"/></linearGradient></defs></svg>'; (document.body || document.documentElement).appendChild(d); } })();
 function defs(id,a,b){return '<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>'}
 var T=[
-{n:'方塊工匠',s:'俄羅斯方塊 3000 分',t:'LV 1',c:['#e8a063','#8a4a1f'],em:'blocks',top:'tet',ac:'#5aa9ff'},
-{n:'方塊大師',s:'俄羅斯方塊 10000 分',t:'LV 2',c:['#9ff0ff','#3a6fd8'],em:'blocks2',top:'tet2',ac:'#4de3ff'},
-{n:'蛇行高手',s:'經典貪食蛇 200 分',t:'LV 1',c:['#8fe08a','#2a7a3a'],em:'snake',top:'none',ac:'#6dff9c'},
-{n:'貪食蛇王',s:'經典貪食蛇 400 分',t:'LV 2',c:['#ffe27a','#c98a10'],em:'snake',top:'crown',ac:'#ffd54a'},
-{n:'夜市烤肉師',s:'夜市烤肉 500 分',t:'LV 1',c:['#ff9a5a','#b03a1a'],em:'skewer',top:'flame',ac:'#ff8a3a'},
-{n:'烤肉之神',s:'夜市烤肉 900 分',t:'LV 2',c:['#ffe27a','#d2331a'],em:'skewer',top:'flame2',ac:'#ff5a2a'},
+{n:'方塊工匠',s:'俄羅斯方塊 6000 分',t:'LV 1',c:['#e8a063','#8a4a1f'],em:'blocks',top:'tet',ac:'#5aa9ff'},
+{n:'方塊大師',s:'俄羅斯方塊 20000 分',t:'LV 2',c:['#9ff0ff','#3a6fd8'],em:'blocks2',top:'tet2',ac:'#4de3ff'},
+{n:'蛇行高手',s:'經典貪食蛇 600 分',t:'LV 1',c:['#8fe08a','#2a7a3a'],em:'snake',top:'none',ac:'#6dff9c'},
+{n:'貪食蛇王',s:'經典貪食蛇 1200 分',t:'LV 2',c:['#ffe27a','#c98a10'],em:'snake',top:'crown',ac:'#ffd54a'},
+{n:'夜市烤肉師',s:'夜市烤肉 1500 分',t:'LV 1',c:['#ff9a5a','#b03a1a'],em:'skewer',top:'flame',ac:'#ff8a3a'},
+{n:'烤肉之神',s:'夜市烤肉 3000 分',t:'LV 2',c:['#ffe27a','#d2331a'],em:'skewer',top:'flame2',ac:'#ff5a2a'},
 {n:'清邁小百科',s:'猜謎答對 30 題',t:'LV 1',c:['#9bd3ff','#2a5aa8'],em:'book',top:'none',ac:'#7ab8ff'},
 {n:'清邁活字典',s:'猜謎答對 100 題',t:'LV 2',c:['#ffe27a','#3a2a9a'],em:'lantern',top:'lantern',ac:'#ffcf5a'},
 {n:'護符行者',s:'集到 5 枚護符',t:'LV 1',c:['#7fe8d0','#1a7a70'],em:'amu',top:'none',ac:'#4de8c8'},
@@ -5733,7 +5731,7 @@ function pill(t,i,sm){var c=PIL[i],bg='linear-gradient(180deg,'+c[0]+','+c[1]+')
  var deco=(!sm&&(i%2==1||i==10))?'<span class="sp">✦</span><span class="sp" style="top:auto;bottom:3px;right:28px">✧</span>':'';
  return '<span class="tpill'+(sm?' sm':'')+'" style="background:'+bg+';border-color:'+c[2]+';box-shadow:0 3px 8px #0006,'+glow+'">'+rb+'<span class="ic">'+trophy(t,i)+'</span><b>'+t.n+'</b>'+deco+'</span>'}
 
-    var TREQ = ['俄羅斯方塊 3000 分', '俄羅斯方塊 10000 分', '經典貪食蛇 200 分', '經典貪食蛇 400 分', '夜市烤肉 500 分', '夜市烤肉 900 分', '猜謎答對 30 題', '猜謎答對 100 題', '集到 5 枚護符', '集滿 9 枚護符', '隱藏：求籤抽到上上籤才有機會'];
+    var TREQ = ['俄羅斯方塊 6000 分', '俄羅斯方塊 20000 分', '經典貪食蛇 600 分', '經典貪食蛇 1200 分', '夜市烤肉 1500 分', '夜市烤肉 3000 分', '猜謎答對 30 題', '猜謎答對 100 題', '集到 5 枚護符', '集滿 9 枚護符', '隱藏：求籤抽到上上籤才有機會'];
     function tIdx(name) { for (var i = 0; i < T.length; i++) if (T[i].n === name) return i; return -1; }
     function ownedIdx(m) { return badgesOf(m).map(function (x) { return tIdx(x.name); }).filter(function (i) { return i >= 0; }); }
     function eqOf(m) {
@@ -5931,7 +5929,7 @@ function pill(t,i,sm){var c=PIL[i],bg='linear-gradient(180deg,'+c[0]+','+c[1]+')
         function lock() {
           var p = s.cur; p.m.forEach(function (r, y) { r.forEach(function (v, x) { if (v && p.y + y >= 0) s.g[p.y + y][p.x + x] = p.t; }); });
           var n = 0; for (var y = 19; y >= 0; y--) if (s.g[y].every(function (v) { return v; })) { s.g.splice(y, 1); s.g.unshift(new Array(10).fill('')); n++; y++; }
-          if (n) { s.lines += n; s.score += [0, 100, 300, 500, 800][n] * s.lv; window.__sfx(n === 4 ? 'tetris4' : 'line'); var nl = Math.floor(s.lines / 8) + 1; if (nl > s.lv) { s.lv = nl; document.getElementById('tLv').textContent = 'LV' + s.lv; } } else window.__sfx('drop');
+          if (n) { s.lines += n; s.score += [0, 100, 300, 500, 800][n] * s.lv; window.__sfx(n === 4 ? 'tetris4' : 'line'); var nl = Math.floor(s.lines / 6) + 1; if (nl > s.lv) { s.lv = nl; document.getElementById('tLv').textContent = 'LV' + s.lv; } } else window.__sfx('drop');
           spawn(); ui();
         }
         function move(dx) { if (s.over || s.paused) return; if (!hit(s.cur, dx, 0)) { s.cur.x += dx; window.__sfx('move'); } }
@@ -5951,14 +5949,14 @@ function pill(t,i,sm){var c=PIL[i],bg='linear-gradient(180deg,'+c[0]+','+c[1]+')
         function end() {
           s.over = true; window.__sfx('die'); var got = 0;
           if (R.plays('tetris') < 3) { got = R.give('game', Math.min(50, s.lines * 3 + Math.floor(s.score / 500)), '俄羅斯方塊'); R.addPlay('tetris'); }
-          R.stat('反應', .6 + (s.score >= 1500 ? .4 : 0) + (s.score >= 4000 ? .4 : 0)); var nb = R.setBest('tetris', s.score); if (s.score >= 3000) setTimeout(function () { R.praise({ tag: '太強了！', title: '方塊高手', sub: '得分 ' + s.score + '・消 ' + s.lines + ' 行', stars: s.score >= 10000 ? 5 : 3 }); }, 400);
+          R.stat('反應', .6 + (s.score >= 3000 ? .4 : 0) + (s.score >= 8000 ? .4 : 0)); var nb = R.setBest('tetris', s.score); if (s.score >= 6000) setTimeout(function () { R.praise({ tag: '太強了！', title: '方塊高手', sub: '得分 ' + s.score + '・消 ' + s.lines + ' 行', stars: s.score >= 10000 ? 5 : 3 }); }, 400);
           var card = $('<div class="gm-card"><h2>GAME OVER</h2><p>分數 <b>' + s.score + '</b>　行數 <b>' + s.lines + '</b>' + (nb ? '<br>🎉 新個人紀錄！' : '') + '</p><p>' + (got ? '獲得 +' + got + ' EXP' : (R.plays('tetris') >= 3 ? '今天的經驗值次數用完了（每天 3 次）' : '')) + '</p>' + R.board('tetris') + '<button class="rpg-btn" id="tAg">再玩一次</button></div>');
           B.appendChild(card); R.addExit(card); document.getElementById('tAg').onclick = function () { self.stop(); self.start(o, R); };
         }
         function loop(t) {
           if (!self.alive) return; self.raf = requestAnimationFrame(loop);
           if (s.over || s.paused) { draw(); return; }
-          if (!s.last) s.last = t; var iv = Math.max(90, 800 - (s.lv - 1) * 70);
+          if (!s.last) s.last = t; var iv = Math.max(60, 650 - (s.lv - 1) * 75);
           if (t - s.last > iv) { s.last = t; if (!hit(s.cur, 0, 1)) s.cur.y++; else lock(); }
           draw();
         }
@@ -6006,7 +6004,7 @@ function pill(t,i,sm){var c=PIL[i],bg='linear-gradient(180deg,'+c[0]+','+c[1]+')
         o.innerHTML = R.header(window.__gameIcon('snakec', 26) + ' 蛇・經典', '<span id="scS">0</span>') + '<div class="gm-body" id="scB"></div>';
         var B = document.getElementById('scB'); scaleBg(B);
         var bd = snakeBoard(B, cols, rows, W, H), c = bd.c;
-        var s = { b: [[7, 12], [7, 13], [7, 14]], d: 'U', nd: 'U', f: null, score: 0, over: false, sp: 190, n: 0 };
+        var s = { b: [[7, 12], [7, 13], [7, 14]], d: 'U', nd: 'U', f: null, score: 0, over: false, sp: 170, n: 0 };
         function place() { var tries = 0; do { s.f = { x: Math.floor(Math.random() * cols), y: Math.floor(Math.random() * rows), t: Math.floor(Math.random() * 4) }; tries++; } while (s.b.some(function (p) { return p[0] === s.f.x && p[1] === s.f.y; }) && tries < 200); }
         function draw() {
           drawGrid(c, cols, rows); PX[FRUIT[s.f.t]](c, s.f.x * 16, s.f.y * 16);
@@ -6015,7 +6013,7 @@ function pill(t,i,sm){var c=PIL[i],bg='linear-gradient(180deg,'+c[0]+','+c[1]+')
         function end() {
           s.over = true; window.__sfx('die'); var got = 0;
           if (R.plays('snakec') < 3) { got = R.give('game', Math.min(40, Math.floor(s.score / 10)), '貪食蛇'); R.addPlay('snakec'); }
-          R.stat('反應', .6 + (s.score >= 100 ? .5 : 0) + (s.score >= 250 ? .4 : 0)); var nb = R.setBest('snakec', s.score); if (s.score >= 200) setTimeout(function () { R.praise({ tag: '好會吃！', title: '貪食蛇高手', sub: '得分 ' + s.score + '・長度 ' + s.b.length, stars: s.score >= 400 ? 5 : 3 }); }, 400);
+          R.stat('反應', .6 + (s.score >= 300 ? .5 : 0) + (s.score >= 800 ? .4 : 0)); var nb = R.setBest('snakec', s.score); if (s.score >= 600) setTimeout(function () { R.praise({ tag: '好會吃！', title: '貪食蛇高手', sub: '得分 ' + s.score + '・長度 ' + s.b.length, stars: s.score >= 400 ? 5 : 3 }); }, 400);
           var card = $('<div class="gm-card"><h2>撞到了！</h2><p>分數 <b>' + s.score + '</b>　長度 <b>' + s.b.length + '</b>' + (nb ? '<br>🎉 新個人紀錄！' : '') + '</p><p>' + (got ? '獲得 +' + got + ' EXP' : (R.plays('snakec') >= 3 ? '今天的經驗值次數用完了（每天 3 次）' : '')) + '</p>' + R.board('snakec') + '<button class="rpg-btn" id="scAg">再玩一次</button></div>');
           B.appendChild(card); R.addExit(card); document.getElementById('scAg').onclick = function () { self.stop(); self.start(o, R); };
         }
@@ -6023,7 +6021,7 @@ function pill(t,i,sm){var c=PIL[i],bg='linear-gradient(180deg,'+c[0]+','+c[1]+')
           if (!self.alive || s.over) return; s.d = s.nd; var h = s.b[0], v = DIRS[s.d], n = [h[0] + v[0], h[1] + v[1]];
           if (n[0] < 0 || n[1] < 0 || n[0] >= cols || n[1] >= rows || s.b.some(function (p, i) { return i < s.b.length - 1 && p[0] === n[0] && p[1] === n[1]; })) { draw(); end(); return; }
           s.b.unshift(n);
-          if (n[0] === s.f.x && n[1] === s.f.y) { s.score += 10 + s.f.t * 2; s.n++; s.sp = Math.max(70, 190 - s.n * 5); window.__sfx('eat'); document.getElementById('scS').textContent = s.score; place(); } else s.b.pop();
+          if (n[0] === s.f.x && n[1] === s.f.y) { s.score += 10 + s.f.t * 2; s.n++; s.sp = Math.max(55, 170 - s.n * 6); window.__sfx('eat'); document.getElementById('scS').textContent = s.score; place(); } else s.b.pop();
           draw(); self.tm = setTimeout(tick, s.sp);
         }
         function dir(d) { var opp = { U: 'D', D: 'U', L: 'R', R: 'L' }; if (d !== opp[s.d]) s.nd = d; }
@@ -6179,7 +6177,7 @@ function pill(t,i,sm){var c=PIL[i],bg='linear-gradient(180deg,'+c[0]+','+c[1]+')
         var gb = cy + ry + 12, gap = Math.max(10, (H - 46 - gb - 72 - 112) / 3);
         var sauce = { x: W * 0.8, y: Math.round(gb + gap + 36), rx: Math.min(W * 0.17, 68), ry: 36 };
         var dish = { x: W / 2, y: Math.round(sauce.y + 36 + gap + 56), rx: Math.min(W * 0.44, 190), ry: 56 };
-        var s = { t: 0, score: 0, combo: 0, hp: 5, items: [], dish: [], fire: null, nextFire: 14, over: false, eaten: 0, perfect: 0, plateNo: 0, plateLeft: 0, callT: 0.6, noHurt: true, milk: null, nextMilk: 22, last: 0, sel: null, parts: [], snd: 0, hint: 7 };
+        var s = { t: 0, score: 0, combo: 0, hp: 3, items: [], dish: [], fire: null, nextFire: 14, over: false, eaten: 0, perfect: 0, plateNo: 0, plateLeft: 0, callT: 0.6, noHurt: true, milk: null, nextMilk: 22, last: 0, sel: null, parts: [], snd: 0, hint: 7 };
         var idc = 1;
         // ---- 預先繪製背景（花崗岩桌面、銅環鑄鐵烤盤、鋼網、藍花瓷盤） ----
         function mk() { var b = document.createElement('canvas'); b.width = W * DPR; b.height = H * DPR; var g = b.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 0, 0); return [b, g]; }
@@ -6225,9 +6223,9 @@ function pill(t,i,sm){var c=PIL[i],bg='linear-gradient(180deg,'+c[0]+','+c[1]+')
         function place(it, x, y) { var h = it; h.x = x; h.y = y; h.rot = (Math.random() - .5) * 0.5; h.side = 0; h.c1 = 0; h.c2 = 0; h.flip = 0; h.vr = Math.floor(Math.random() * 3); s.items.push(h); window.__sfx('sizzle'); for (var k = 0; k < 4; k++) puff(x, y, 's'); }
         function serve(it, dip) {
           var mx = Math.max(it.c1, it.c2), mn = Math.min(it.c1, it.c2), pts = 0, q;
-          if (mx > 130) { q = '焦了…'; hurt(it.x, it.y); }
-          else if (mn < 30) { q = '太生…'; hurt(it.x, it.y); }
-          else if (mn >= 55 && mx <= 115) { q = '完美！'; s.combo++; s.perfect++; pts = Math.round(30 * Math.min(5, 1 + Math.floor(s.combo / 2))); window.__sfx('bell'); }
+          if (mx > 118) { q = '焦了…'; hurt(it.x, it.y); }
+          else if (mn < 45) { q = '太生…'; hurt(it.x, it.y); }
+          else if (mn >= 70 && mx <= 105) { q = '完美！'; s.combo++; s.perfect++; pts = Math.round(30 * Math.min(5, 1 + Math.floor(s.combo / 2))); window.__sfx('bell'); }
           else { q = '還行'; pts = 12; window.__sfx('ok'); }
           if (pts > 0 && s.t >= 105) { pts *= 2; q += ' ×2'; } s.score = Math.max(0, s.score + pts); s.eaten++;
           flash(q + (pts ? ' +' + pts : ''), it.x, it.y, pts ? '#ffe14a' : '#ff9a8a'); window.__sfx('eat');
@@ -6239,7 +6237,7 @@ function pill(t,i,sm){var c=PIL[i],bg='linear-gradient(180deg,'+c[0]+','+c[1]+')
         function pos(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
         cv.addEventListener('pointerdown', function (e) {
           if (s.over) return; var p = pos(e), x = p[0], y = p[1]; try { cv.setPointerCapture(e.pointerId); } catch (z) {}
-          if (s.milk && Math.hypot(x - s.milk.x, y - s.milk.y) < 48) { s.milk = null; if (s.hp < 5) { s.hp++; flash('泰奶回血 +1 ❤', x, y, '#ff9ab0'); } else { s.score += 20; ui(); flash('泰奶 +20', x, y, '#ffb36b'); } window.__sfx('coin'); return; }
+          if (s.milk && Math.hypot(x - s.milk.x, y - s.milk.y) < 48) { s.milk = null; if (s.hp < 3) { s.hp++; flash('泰奶回血 +1 ❤', x, y, '#ff9ab0'); } else { s.score += 20; ui(); flash('泰奶 +20', x, y, '#ffb36b'); } window.__sfx('coin'); return; }
           if (s.fire && Math.hypot(x - s.fire.x, y - s.fire.y) < 48) { s.fire = null; s.score += 5; ui(); window.__sfx('ok'); flash('滅火 +5', x, y); return; }
           for (var i = s.items.length - 1; i >= 0; i--) { var it = s.items[i]; if (Math.hypot(x - it.x, (y - it.y) * 1.2) < 54) { drag = { it: it, from: 'g', sx: x, sy: y, ox: it.x, oy: it.y, moved: false }; return; } }
           for (i = 0; i < s.dish.length; i++) { var sp = slot(i, s.dish.length); if (Math.hypot(x - sp.x, (y - sp.y) * 1.2) < 54) { drag = { it: s.dish[i], from: 't', sx: x, sy: y, moved: false, x: sp.x, y: sp.y }; return; } }
@@ -6260,7 +6258,7 @@ function pill(t,i,sm){var c=PIL[i],bg='linear-gradient(180deg,'+c[0]+','+c[1]+')
         }
         cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', function () { drag = null; });
         function end() {
-          if (s.over) return; s.over = true; var stars = s.score >= 1200 ? 3 : s.score >= 800 ? 2 : s.score >= 500 ? 1 : 0, got = 0;
+          if (s.over) return; s.over = true; var stars = s.score >= 3000 ? 3 : s.score >= 1800 ? 2 : s.score >= 1000 ? 1 : 0, got = 0;
           if (R.plays('bbq') < 3) { got = R.give('game', [10, 20, 35, 50][stars], '夜市烤肉'); R.addPlay('bbq'); R.stat('穩定', .6 + .3 * stars); }
           var nb = R.setBest('bbq', s.score); window.__sfx(stars ? 'win' : 'die'); if (stars >= 2) setTimeout(function () { R.praise({ tag: stars >= 3 ? '這真是太厲害了！' : '烤得太棒了！', title: stars >= 3 ? '夜市烤肉大師' : '烤肉達人', sub: '得分 ' + s.score + '・完美 ' + s.perfect + ' 塊', stars: stars + 1 }); }, 400);
           var d = document.createElement('div'); d.className = 'gm-card gm-gold'; d.style.cssText = 'position:absolute;left:12px;top:40px;transform:none;width:calc(100% - 24px);margin:0;box-sizing:border-box;max-height:' + (H - 60) + 'px;overflow:auto;z-index:5';
@@ -6291,7 +6289,7 @@ function pill(t,i,sm){var c=PIL[i],bg='linear-gradient(180deg,'+c[0]+','+c[1]+')
           c.textAlign = 'left'; c.lineWidth = 3; c.strokeStyle = '#000'; c.font = 'bold 15px sans-serif';
           var tl = Math.max(0, Math.ceil(120 - s.t)), hud = '⏱ ' + tl + 's　第 ' + (s.plateNo || 1) + ' 盤・剩 ' + (s.plateLeft) + ' 塊';
           c.strokeText(hud, 10, 22); c.fillStyle = '#fff'; c.fillText(hud, 10, 22);
-          var hp = ''; for (var h = 0; h < 5; h++) hp += h < s.hp ? '❤' : '♡'; c.textAlign = 'right'; c.fillStyle = '#ff6a6a'; c.strokeText(hp, W - 10, 22); c.fillText(hp, W - 10, 22);
+          var hp = ''; for (var h = 0; h < 3; h++) hp += h < s.hp ? '❤' : '♡'; c.textAlign = 'right'; c.fillStyle = '#ff6a6a'; c.strokeText(hp, W - 10, 22); c.fillText(hp, W - 10, 22);
           c.textAlign = 'left'; c.font = 'bold 13px sans-serif'; c.fillStyle = '#ffe14a'; var cb = '連擊 ×' + Math.min(5, 1 + Math.floor(s.combo / 2)) + '　火力波次 ' + (wave() + 1); c.strokeText(cb, 10, 42); c.fillText(cb, 10, 42);
           if (s.fire) { var fx = s.fire.x, fy = s.fire.y, k = 0.8 + 0.2 * Math.sin(s.t * 20); c.fillStyle = 'rgba(255,120,20,.55)'; c.beginPath(); c.arc(fx, fy, 38 * k, 0, 7); c.fill(); c.font = '36px sans-serif'; c.textAlign = 'center'; c.fillText('🔥', fx, fy + 12); c.font = 'bold 12px sans-serif'; c.fillStyle = '#fff'; c.strokeText('點我滅火', fx, fy + 36); c.fillText('點我滅火', fx, fy + 36); }
           // 烤盤上的肉
@@ -7128,7 +7126,7 @@ var SL = [
             if (v && v.mood) mood[d.id] = { text: v.mood, at: v.moodAt && v.moodAt.toMillis ? v.moodAt.toMillis() : Date.now() };
           });
           const claims = {};
-          snap.forEach((d) => { const v = d.data(); claims[d.id] = (v && v.claimRv === 'c1' && v.claimedBy) || ''; });
+          snap.forEach((d) => { const v = d.data(); claims[d.id] = (v && v.claimRv === 'c2' && v.claimedBy) || ''; });
           if (!(snap.metadata && snap.metadata.fromCache)) { window.__claims = claims; window.__claimsReady = true; }
           const rp = {}; snap.forEach((d) => { const v = d.data(); if (v && v.rpg) rp[d.id] = v.rpg; });
           window.__rpgData = rp;
@@ -7144,9 +7142,9 @@ var SL = [
         window.__rpgSave = (role, obj) =>
           setDoc(doc(db, 'trips', ROOM_ID, 'members', role), { role, rpg: obj }, { merge: true }).catch((e) => console.error('rpg save error:', e));
         window.__claimRole = (role, dev) =>
-          setDoc(doc(db, 'trips', ROOM_ID, 'members', role), { role, claimedBy: dev, claimRv: 'c1', claimedAt: serverTimestamp() }, { merge: true }).catch((e) => console.error('claim error:', e));
+          setDoc(doc(db, 'trips', ROOM_ID, 'members', role), { role, claimedBy: dev, claimRv: 'c2', claimedAt: serverTimestamp() }, { merge: true }).catch((e) => console.error('claim error:', e));
         window.__releaseRole = (role) =>
-          setDoc(doc(db, 'trips', ROOM_ID, 'members', role), { role, claimedBy: '', claimRv: 'c1' }, { merge: true }).catch((e) => console.error('release error:', e));
+          setDoc(doc(db, 'trips', ROOM_ID, 'members', role), { role, claimedBy: '', claimRv: 'c2' }, { merge: true }).catch((e) => console.error('release error:', e));
         window.__saveMood = (role, text) =>
           setDoc(doc(db, 'trips', ROOM_ID, 'members', role), {
             role, mood: text || '', moodAt: serverTimestamp()
@@ -7165,12 +7163,12 @@ var SL = [
           try {
             const mref = docRef(db, 'trips', ROOM_ID, 'meta', 'reset');
             const ms = await getD(mref);
-            if (ms.exists() && ms.data() && ms.data().id === 'a2') return;
-            await setD(mref, { id: 'a2', at: Date.now() });
+            if (ms.exists() && ms.data() && ms.data().id === 'a3') return;
+            await setD(mref, { id: 'a3', at: Date.now() });
             const s = await getDocs(actCol); const ps = [];
             s.forEach((x) => ps.push(deleteDoc(x.ref)));
             const ms2 = await getDocs(collection(db, 'trips', ROOM_ID, 'members'));
-            ms2.forEach((x) => ps.push(setD(x.ref, { mood: '', moodAt: null, photo: '', claimedBy: '', claimRv: 'c1' }, { merge: true })));
+            ms2.forEach((x) => ps.push(setD(x.ref, { mood: '', moodAt: null, photo: '', claimedBy: '', claimRv: 'c2' }, { merge: true })));
             await Promise.all(ps);
           } catch (e) { console.warn('reset skipped:', e); }
         })();
